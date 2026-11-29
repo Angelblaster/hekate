@@ -2063,9 +2063,9 @@ static void _create_tab_options_general(lv_theme_t *th, lv_obj_t *parent)
 	label_txt2 = lv_label_create(sw_h2, NULL);
 	lv_label_set_recolor(label_txt2, true);
 	lv_label_set_static_text(label_txt2,
-		"퓨즈를 확인하여 상위 펌웨어인 경우 패치를 자동으로\n"
-		"적용합니다. 이제 전역 설정이며 기본값은\n"
-		"자동입니다. (ON: 자동)\n\n\n");
+		"퓨즈를 확인해 상위 펌웨어면 패치를 자동 적용합니다.\n"
+		"전역 설정이며 기본값은 자동입니다. (ON: 자동)\n"
+		"\n\n\n");
 	lv_obj_set_style(label_txt2, &hint_small_style);
 	lv_obj_align(label_txt2, btn2, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI / 4, LV_DPI / 12);
 

@@ -225,11 +225,11 @@
 <  Auto NoGC
 >  NoGC 자동 적용
 < It checks fuses and applies the patch automatically\n
-> 퓨즈를 확인하여 상위 펌웨어인 경우 패치를 자동으로\n
+> 퓨즈를 확인해 상위 펌웨어면 패치를 자동 적용합니다.\n
 < if higher firmware. It is now a global config and set\n
-> 적용합니다. 이제 전역 설정이며 기본값은\n
+> 전역 설정이며 기본값은 자동입니다. (ON: 자동)\n
 < at auto by default. (ON: Auto)\n\n\n
-> 자동입니다. (ON: 자동)\n\n\n
+> \n\n\n
 <  Auto HOS Power Off
 >  HOS 종료 시 자동 전원 끄기
 < When Shutdown is used from HOS, the device wakes up after\n
