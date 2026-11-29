@@ -147,3 +147,6 @@
 >  기기 정보
 <  Options
 >  옵션
+# Main menu big button only (user preference); other emuMMC mentions stay as the proper noun.
+<  emuMMC#
+>  에뮤낸드#
