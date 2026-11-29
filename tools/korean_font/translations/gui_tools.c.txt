@@ -222,3 +222,5 @@
 > 아카이브 비트{SP}
 <  Touch{SP}
 >  터치{SP}
+<   USB Tools
+>   USB 도구
