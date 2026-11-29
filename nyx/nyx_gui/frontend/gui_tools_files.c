@@ -159,7 +159,7 @@ static void _fm_msg(const char *text)
 	lv_obj_set_style(dark_bg, &mbox_darken);
 	lv_obj_set_size(dark_bg, LV_HOR_RES, LV_VER_RES);
 
-	static const char *mbox_btn_map[] = { "\251", "\222OK", "\251", "" };
+	static const char *mbox_btn_map[] = { "\251", "\222확인", "\251", "" };
 	lv_obj_t *mbox = lv_mbox_create(dark_bg, NULL);
 	lv_mbox_set_recolor_text(mbox, true);
 	lv_mbox_set_text(mbox, text);
@@ -324,14 +324,14 @@ static void _fm_update_status(void)
 	char clip[FM_PATH_SIZE + 16];
 
 	if (fm.has_clip)
-		s_printf(clip, "%s %s", fm.clip_cut ? "Move:" : "Copy:", fm.clip);
+		s_printf(clip, "%s %s", fm.clip_cut ? "이동:" : "복사:", fm.clip);
 	else
-		strcpy(clip, "Clipboard empty");
+		strcpy(clip, "클립보드 비어 있음");
 
 	if (fm.has_sel)
-		s_printf(buf, "#C7EA46 Selected:# %s%s   #888888 |#   %s", fm.sel, fm.sel_is_dir ? "/" : "", clip);
+		s_printf(buf, "#C7EA46 선택됨:# %s%s   #888888 |#   %s", fm.sel, fm.sel_is_dir ? "/" : "", clip);
 	else
-		s_printf(buf, "No selection   #888888 |#   %s", clip);
+		s_printf(buf, "선택 없음   #888888 |#   %s", clip);
 
 	lv_label_set_text(fm.status_lbl, buf);
 }
@@ -419,7 +419,7 @@ static lv_res_t _fm_view_save(lv_obj_t *kb)
 	bool ok = _fm_write_file(fm_view_path, lv_ta_get_text(fm_view_ta));
 
 	_fm_view_exit_edit();
-	_fm_msg(ok ? "#96FF00 File saved.#" : "#FFDD00 Save failed!#");
+	_fm_msg(ok ? "#96FF00 파일을 저장했습니다.#" : "#FFDD00 저장 실패!#");
 
 	return LV_RES_INV;
 }
@@ -444,7 +444,7 @@ static void _fm_view_toggle_edit(void)
 
 	if (fm_view_truncated)
 	{
-		_fm_msg("#FFDD00 File too large to edit.#");
+		_fm_msg("#FFDD00 파일이 너무 커서 편집할 수 없습니다.#");
 		return;
 	}
 
@@ -510,7 +510,7 @@ static void _fm_view_text(void)
 {
 	if (sd_mount())
 	{
-		_fm_msg("#FFDD00 Failed to init SD!#");
+		_fm_msg("#FFDD00 SD 초기화 실패!#");
 		return;
 	}
 
@@ -522,7 +522,7 @@ static void _fm_view_text(void)
 	if (res != FR_OK)
 	{
 		free(fp);
-		_fm_msg("#FFDD00 Failed to open file!#");
+		_fm_msg("#FFDD00 파일을 열지 못했습니다!#");
 		return;
 	}
 
@@ -551,7 +551,7 @@ static void _fm_view_text(void)
 
 	text[total] = 0;
 	if (truncated)
-		strcpy(&text[total], "\n\n[... file truncated ...]");
+		strcpy(&text[total], "\n\n[... 파일 일부만 표시됨 ...]");
 
 	fm_view_truncated = truncated;
 
@@ -562,7 +562,7 @@ static void _fm_view_text(void)
 	lv_obj_set_hidden(status_bar.line_bottom, true);
 
 	lv_obj_t *win = nyx_create_standard_window(title, _fm_view_close);
-	lv_win_add_btn(win, NULL, SYMBOL_EDIT" Edit", _fm_view_edit_btn);
+	lv_win_add_btn(win, NULL, SYMBOL_EDIT" 편집", _fm_view_edit_btn);
 	fm_view_win = win;
 	fm_view_kb = NULL;
 	fm_view_editing = false;
@@ -704,7 +704,7 @@ static void _fm_refresh(void)
 
 	if (sd_mount())
 	{
-		lv_label_set_text(fm.path_lbl, "#FFDD00 Failed to init SD!#");
+		lv_label_set_text(fm.path_lbl, "#FFDD00 SD 초기화 실패!#");
 		_fm_update_status();
 		return;
 	}
@@ -764,7 +764,7 @@ static lv_res_t _fm_kb_ok_action(lv_obj_t *kb)
 
 	if (!_fm_name_valid(name))
 	{
-		_fm_msg("#FFDD00 Invalid name.#");
+		_fm_msg("#FFDD00 잘못된 이름입니다.#");
 		return LV_RES_INV;
 	}
 
@@ -796,11 +796,11 @@ static lv_res_t _fm_kb_ok_action(lv_obj_t *kb)
 		free(path);
 
 		if (res != FR_OK)
-			_fm_msg("#FFDD00 Operation failed!#");
+			_fm_msg("#FFDD00 작업 실패!#");
 	}
 	else
 	{
-		_fm_msg("#FFDD00 Failed to init SD!#");
+		_fm_msg("#FFDD00 SD 초기화 실패!#");
 	}
 
 	_fm_refresh();
@@ -862,7 +862,7 @@ static lv_res_t _fm_open_action(lv_obj_t *btn)
 {
 	if (!fm.has_sel)
 	{
-		_fm_msg("#FFDD00 Nothing selected.#");
+		_fm_msg("#FFDD00 선택된 항목이 없습니다.#");
 		return LV_RES_OK;
 	}
 
@@ -871,7 +871,7 @@ static lv_res_t _fm_open_action(lv_obj_t *btn)
 		if (_fm_is_text(fm.sel))
 			_fm_view_text();
 		else
-			_fm_msg("#FFDD00 Not a folder or text file.#");
+			_fm_msg("#FFDD00 폴더나 텍스트 파일이 아닙니다.#");
 
 		return LV_RES_OK;
 	}
@@ -887,7 +887,7 @@ static lv_res_t _fm_open_action(lv_obj_t *btn)
 
 static lv_res_t _fm_newfolder_action(lv_obj_t *btn)
 {
-	_fm_open_keyboard(SYMBOL_DIRECTORY"  Enter new folder name:", "", FM_KB_NEWDIR);
+	_fm_open_keyboard(SYMBOL_DIRECTORY"  새 폴더 이름 입력:", "", FM_KB_NEWDIR);
 
 	return LV_RES_OK;
 }
@@ -896,11 +896,11 @@ static lv_res_t _fm_rename_action(lv_obj_t *btn)
 {
 	if (!fm.has_sel)
 	{
-		_fm_msg("#FFDD00 Nothing selected.#");
+		_fm_msg("#FFDD00 선택된 항목이 없습니다.#");
 		return LV_RES_OK;
 	}
 
-	_fm_open_keyboard(SYMBOL_EDIT"  Enter new name:", fm.sel, FM_KB_RENAME);
+	_fm_open_keyboard(SYMBOL_EDIT"  새 이름 입력:", fm.sel, FM_KB_RENAME);
 
 	return LV_RES_OK;
 }
@@ -909,7 +909,7 @@ static lv_res_t _fm_copy_action(lv_obj_t *btn)
 {
 	if (!fm.has_sel)
 	{
-		_fm_msg("#FFDD00 Nothing selected.#");
+		_fm_msg("#FFDD00 선택된 항목이 없습니다.#");
 		return LV_RES_OK;
 	}
 
@@ -926,7 +926,7 @@ static lv_res_t _fm_cut_action(lv_obj_t *btn)
 {
 	if (!fm.has_sel)
 	{
-		_fm_msg("#FFDD00 Nothing selected.#");
+		_fm_msg("#FFDD00 선택된 항목이 없습니다.#");
 		return LV_RES_OK;
 	}
 
@@ -943,7 +943,7 @@ static lv_res_t _fm_paste_action(lv_obj_t *btn)
 {
 	if (!fm.has_clip)
 	{
-		_fm_msg("#FFDD00 Clipboard is empty.#");
+		_fm_msg("#FFDD00 클립보드가 비어 있습니다.#");
 		return LV_RES_OK;
 	}
 
@@ -956,7 +956,7 @@ static lv_res_t _fm_paste_action(lv_obj_t *btn)
 	{
 		free(src);
 		free(dst);
-		_fm_msg("#FFDD00 Source and destination are the same.#");
+		_fm_msg("#FFDD00 원본과 대상이 같습니다.#");
 		return LV_RES_OK;
 	}
 
@@ -965,7 +965,7 @@ static lv_res_t _fm_paste_action(lv_obj_t *btn)
 	{
 		free(src);
 		free(dst);
-		_fm_msg("#FFDD00 Cannot paste a folder into itself.#");
+		_fm_msg("#FFDD00 폴더를 자기 자신 안에 붙여넣을 수 없습니다.#");
 		return LV_RES_OK;
 	}
 
@@ -973,7 +973,7 @@ static lv_res_t _fm_paste_action(lv_obj_t *btn)
 	{
 		free(src);
 		free(dst);
-		_fm_msg("#FFDD00 Failed to init SD!#");
+		_fm_msg("#FFDD00 SD 초기화 실패!#");
 		return LV_RES_OK;
 	}
 
@@ -982,7 +982,7 @@ static lv_res_t _fm_paste_action(lv_obj_t *btn)
 	{
 		free(src);
 		free(dst);
-		_fm_msg("#FFDD00 Target already exists.#");
+		_fm_msg("#FFDD00 대상이 이미 있습니다.#");
 		return LV_RES_OK;
 	}
 
@@ -1006,7 +1006,7 @@ static lv_res_t _fm_paste_action(lv_obj_t *btn)
 	free(dst);
 
 	if (res != FR_OK)
-		_fm_msg("#FFDD00 Operation failed!#");
+		_fm_msg("#FFDD00 작업 실패!#");
 	else if (fm.clip_cut)
 		fm.has_clip = false;
 
@@ -1040,11 +1040,11 @@ static lv_res_t _fm_delete_confirm_action(lv_obj_t *btns, const char *txt)
 			free(path);
 
 			if (res != FR_OK)
-				_fm_msg("#FFDD00 Delete failed!#");
+				_fm_msg("#FFDD00 삭제 실패!#");
 		}
 		else
 		{
-			_fm_msg("#FFDD00 Failed to init SD!#");
+			_fm_msg("#FFDD00 SD 초기화 실패!#");
 		}
 
 		fm.has_sel = false;
@@ -1058,7 +1058,7 @@ static lv_res_t _fm_delete_action(lv_obj_t *btn)
 {
 	if (!fm.has_sel)
 	{
-		_fm_msg("#FFDD00 Nothing selected.#");
+		_fm_msg("#FFDD00 선택된 항목이 없습니다.#");
 		return LV_RES_OK;
 	}
 
@@ -1066,13 +1066,13 @@ static lv_res_t _fm_delete_action(lv_obj_t *btn)
 	lv_obj_set_style(dark_bg, &mbox_darken);
 	lv_obj_set_size(dark_bg, LV_HOR_RES, LV_VER_RES);
 
-	static const char *mbox_btn_map[] = { "\222Delete", "\222Cancel", "" };
+	static const char *mbox_btn_map[] = { "\222삭제", "\222취소", "" };
 	lv_obj_t *mbox = lv_mbox_create(dark_bg, NULL);
 	lv_mbox_set_recolor_text(mbox, true);
 	lv_obj_set_width(mbox, LV_HOR_RES / 9 * 5);
 
 	char buf[FM_NAME_SIZE + 96];
-	s_printf(buf, "Delete #FF8000 %s#%s?\n#FFDD00 This cannot be undone.#", fm.sel, fm.sel_is_dir ? " and all of its contents" : "");
+	s_printf(buf, "#FF8000 %s#%s 삭제할까요?\n#FFDD00 되돌릴 수 없습니다.#", fm.sel, fm.sel_is_dir ? " (안의 모든 내용 포함)" : "");
 	lv_mbox_set_text(mbox, buf);
 
 	lv_mbox_add_btns(mbox, mbox_btn_map, _fm_delete_confirm_action);
@@ -1106,7 +1106,7 @@ static lv_res_t _fm_tw_select(lv_obj_t *btn)
 	_fm_close_tools();
 
 	if (!had)
-		_fm_msg("#FFDD00 Nothing selected.#");
+		_fm_msg("#FFDD00 선택된 항목이 없습니다.#");
 	else
 		_fm_update_status();
 
@@ -1154,7 +1154,7 @@ static void _fm_tool_btn(lv_obj_t *win, lv_obj_t *anchor, u32 idx, const char *t
 
 static void _fm_open_tools(void)
 {
-	lv_obj_t *win = nyx_create_standard_window(SYMBOL_LIST"  File Tools", _fm_tools_close);
+	lv_obj_t *win = nyx_create_standard_window(SYMBOL_LIST"  파일 도구", _fm_tools_close);
 	fm_tools_win = win;
 
 	lv_obj_t *lbl = lv_label_create(win, NULL);
@@ -1164,21 +1164,21 @@ static void _fm_open_tools(void)
 
 	char buf[FM_PATH_SIZE + FM_NAME_SIZE + 96];
 	if (fm.has_sel)
-		s_printf(buf, "#C7EA46 Selected:# %s%s\n#888888 Folder:# %s", fm.sel, fm.sel_is_dir ? "/" : "", fm.cwd);
+		s_printf(buf, "#C7EA46 선택됨:# %s%s\n#888888 폴더:# %s", fm.sel, fm.sel_is_dir ? "/" : "", fm.cwd);
 	else
-		s_printf(buf, "#FFDD00 No file selected.# Long-press an item to pick one.\n#888888 Folder:# %s", fm.cwd);
+		s_printf(buf, "#FFDD00 선택된 파일 없음.# 항목을 길게 눌러 선택하세요.\n#888888 폴더:# %s", fm.cwd);
 	lv_label_set_text(lbl, buf);
 	lv_obj_align(lbl, NULL, LV_ALIGN_IN_TOP_LEFT, LV_DPI / 2, LV_DPI / 4);
 
-	_fm_tool_btn(win, lbl, 0, SYMBOL_OK"  Select",          _fm_tw_select);
-	_fm_tool_btn(win, lbl, 1, SYMBOL_RIGHT"  Open",         _fm_tw_open);
-	_fm_tool_btn(win, lbl, 2, SYMBOL_DIRECTORY"  New Folder", _fm_tw_newfolder);
-	_fm_tool_btn(win, lbl, 3, SYMBOL_COPY"  Copy",          _fm_tw_copy);
-	_fm_tool_btn(win, lbl, 4, SYMBOL_EDIT"  Cut",           _fm_tw_cut);
-	_fm_tool_btn(win, lbl, 5, SYMBOL_SAVE"  Paste",         _fm_tw_paste);
-	_fm_tool_btn(win, lbl, 6, SYMBOL_KEYBOARD"  Rename",    _fm_tw_rename);
-	_fm_tool_btn(win, lbl, 7, SYMBOL_TRASH"  Delete",       _fm_tw_delete);
-	_fm_tool_btn(win, lbl, 8, SYMBOL_REFRESH"  Refresh",    _fm_tw_refresh);
+	_fm_tool_btn(win, lbl, 0, SYMBOL_OK"  선택",          _fm_tw_select);
+	_fm_tool_btn(win, lbl, 1, SYMBOL_RIGHT"  열기",         _fm_tw_open);
+	_fm_tool_btn(win, lbl, 2, SYMBOL_DIRECTORY"  새 폴더", _fm_tw_newfolder);
+	_fm_tool_btn(win, lbl, 3, SYMBOL_COPY"  복사",          _fm_tw_copy);
+	_fm_tool_btn(win, lbl, 4, SYMBOL_EDIT"  잘라내기",           _fm_tw_cut);
+	_fm_tool_btn(win, lbl, 5, SYMBOL_SAVE"  붙여넣기",         _fm_tw_paste);
+	_fm_tool_btn(win, lbl, 6, SYMBOL_KEYBOARD"  이름 변경",    _fm_tw_rename);
+	_fm_tool_btn(win, lbl, 7, SYMBOL_TRASH"  삭제",       _fm_tw_delete);
+	_fm_tool_btn(win, lbl, 8, SYMBOL_REFRESH"  새로 고침",    _fm_tw_refresh);
 }
 
 static lv_res_t _fm_tools_action(lv_obj_t *btn)
@@ -1205,7 +1205,7 @@ void create_tab_files(lv_theme_t *th, lv_obj_t *parent)
 
 	lv_obj_t *hint = lv_label_create(parent, NULL);
 	lv_label_set_recolor(hint, true);
-	lv_label_set_static_text(hint, "#888888 Tap a folder or text file to open "SYMBOL_DOT" Long-press an item for tools#");
+	lv_label_set_static_text(hint, "#888888 폴더나 텍스트 파일을 눌러 열기 "SYMBOL_DOT" 길게 누르면 도구 메뉴#");
 	lv_obj_align(hint, path_lbl, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 12);
 
 	lv_obj_t *list = lv_list_create(parent, NULL);
@@ -1225,14 +1225,14 @@ void create_tab_files(lv_theme_t *th, lv_obj_t *parent)
 
 	lv_obj_t *toolbtn_lbl = lv_label_create(toolbtn, NULL);
 	lv_label_set_align(toolbtn_lbl, LV_LABEL_ALIGN_CENTER);
-	lv_label_set_static_text(toolbtn_lbl, SYMBOL_LIST"\n\nFile\nTools\n\n"SYMBOL_RIGHT);
+	lv_label_set_static_text(toolbtn_lbl, SYMBOL_LIST"\n\n파일\n도구\n\n"SYMBOL_RIGHT);
 	lv_btn_set_action(toolbtn, LV_BTN_ACTION_CLICK, _fm_tools_action);
 
 	lv_obj_t *status_lbl = lv_label_create(parent, NULL);
 	lv_label_set_long_mode(status_lbl, LV_LABEL_LONG_DOT);
 	lv_label_set_recolor(status_lbl, true);
 	lv_obj_set_width(status_lbl, LV_HOR_RES * 90 / 100);
-	lv_label_set_text(status_lbl, "No selection");
+	lv_label_set_text(status_lbl, "선택 없음");
 	lv_obj_align(status_lbl, list, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 6);
 	fm.status_lbl = status_lbl;
 

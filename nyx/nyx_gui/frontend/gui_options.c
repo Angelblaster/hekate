@@ -120,7 +120,7 @@ lv_obj_t *create_window_autoboot(const char *win_title)
 	lv_win_set_style(win, LV_WIN_STYLE_BG, &win_bg_style);
 	lv_obj_set_size(win, LV_HOR_RES, LV_VER_RES);
 
-	close_btn = lv_win_add_btn(win, NULL, SYMBOL_CLOSE" Close", _win_autoboot_close_action);
+	close_btn = lv_win_add_btn(win, NULL, SYMBOL_CLOSE" 닫기", _win_autoboot_close_action);
 
 	return win;
 }
@@ -185,8 +185,8 @@ static lv_res_t _autoboot_enable_more_action(lv_obj_t *btn)
 
 static void _create_autoboot_window()
 {
-	lv_obj_t *win = create_window_autoboot(SYMBOL_GPS" Auto Boot");
-	lv_win_add_btn(win, NULL, SYMBOL_POWER" Disable", _autoboot_disable_action);
+	lv_obj_t *win = create_window_autoboot(SYMBOL_GPS" 자동 부팅");
+	lv_win_add_btn(win, NULL, SYMBOL_POWER" 사용 안 함", _autoboot_disable_action);
 
 	static lv_style_t h_style;
 	lv_style_copy(&h_style, &lv_style_transp);
@@ -206,7 +206,7 @@ static void _create_autoboot_window()
 	lv_label_set_static_text(label_sep, "");
 
 	lv_obj_t *label_txt = lv_label_create(h1, NULL);
-	lv_label_set_static_text(label_txt, "Main configurations");
+	lv_label_set_static_text(label_txt, "메인 설정");
 	lv_obj_set_style(label_txt, lv_theme_get_current()->label.prim);
 	lv_obj_align(label_txt, label_sep, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI / 4, -(LV_DPI / 4));
 
@@ -254,7 +254,7 @@ static void _create_autoboot_window()
 	lv_label_set_static_text(label_sep, "");
 
 	lv_obj_t *label_txt3 = lv_label_create(h2, NULL);
-	lv_label_set_static_text(label_txt3, "Ini folder configurations");
+	lv_label_set_static_text(label_txt3, "Ini 폴더 설정");
 	lv_obj_set_style(label_txt3, lv_theme_get_current()->label.prim);
 	lv_obj_align(label_txt3, label_sep, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI / 4, -LV_DPI / 11);
 
@@ -354,7 +354,7 @@ static lv_res_t _entries_columns_action(lv_obj_t *btn)
 
 static lv_res_t _save_nyx_options_action(lv_obj_t *btn)
 {
-	static const char * mbox_btn_map[] = {"\251", "\222OK!", "\251", ""};
+	static const char * mbox_btn_map[] = {"\251", "\222확인", "\251", ""};
 	lv_obj_t * mbox = lv_mbox_create(lv_scr_act(), NULL);
 	lv_mbox_set_recolor_text(mbox, true);
 
@@ -363,9 +363,9 @@ static lv_res_t _save_nyx_options_action(lv_obj_t *btn)
 	nyx_changes_made = false;
 
 	if (res)
-		lv_mbox_set_text(mbox, "#FF8000 Nyx Configuration#\n\n#96FF00 The configuration was saved to sd card!#");
+		lv_mbox_set_text(mbox, "#FF8000 Nyx 설정#\n\n#96FF00 설정이 SD 카드에 저장되었습니다!#");
 	else
-		lv_mbox_set_text(mbox, "#FF8000 Nyx Configuration#\n\n#FFDD00 Failed to save the configuration#\n#FFDD00 to sd card!#");
+		lv_mbox_set_text(mbox, "#FF8000 Nyx 설정#\n\n#FFDD00 설정을 SD 카드에#\n#FFDD00 저장하지 못했습니다!#");
 	lv_mbox_add_btns(mbox, mbox_btn_map, NULL);
 	lv_obj_align(mbox, NULL, LV_ALIGN_CENTER, 0, 0);
 	lv_obj_set_top(mbox, true);
@@ -702,8 +702,8 @@ lv_res_t _action_win_nyx_colors_close(lv_obj_t * btn)
 
 static lv_res_t _create_window_nyx_colors(lv_obj_t *btn)
 {
-	lv_obj_t *win = nyx_create_standard_window(SYMBOL_COPY" Nyx Color Theme", _action_win_nyx_colors_close);
-	lv_win_add_btn(win, NULL, SYMBOL_SAVE" Save & Reload", _action_win_nyx_colors_save);
+	lv_obj_t *win = nyx_create_standard_window(SYMBOL_COPY" Nyx 색상 테마", _action_win_nyx_colors_close);
+	lv_win_add_btn(win, NULL, SYMBOL_SAVE" 저장 후 다시 불러오기", _action_win_nyx_colors_save);
 	color_test.window = win;
 
 	// Set current theme colors.
@@ -727,7 +727,7 @@ static lv_res_t _create_window_nyx_colors(lv_obj_t *btn)
 	color_test.header1 = h1;
 
 	lv_obj_t *acc_label = lv_label_create(h1, NULL);
-	lv_label_set_static_text(acc_label, "Accent color:");
+	lv_label_set_static_text(acc_label, "강조 색상:");
 
 	// Create color preset buttons.
 	lv_obj_t *color_btn = lv_btn_create(h1, NULL);
@@ -768,7 +768,7 @@ static lv_res_t _create_window_nyx_colors(lv_obj_t *btn)
 	color_test.hue_label = hue_text_label;
 
 	lv_obj_t *bg_label = lv_label_create(win, NULL);
-	lv_label_set_static_text(bg_label, "Theme color:");
+	lv_label_set_static_text(bg_label, "테마 색상:");
 	lv_obj_align(bg_label, h_slider, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI * 6 / 25);
 
 	// Create red slider.
@@ -826,7 +826,7 @@ static lv_res_t _create_window_nyx_colors(lv_obj_t *btn)
 	// Create theme color buttons.
 	lv_obj_t *btn_reset = lv_btn_create(win, NULL);
 	lv_obj_t *label_btn = lv_label_create(btn_reset, NULL);
-	lv_label_set_static_text(label_btn, SYMBOL_REFRESH" Grey");
+	lv_label_set_static_text(label_btn, SYMBOL_REFRESH" 회색");
 	lv_btn_set_fit(btn_reset, false, true);
 	lv_obj_set_width(btn_reset, LV_DPI * 5 / 3);
 	lv_btn_set_action(btn_reset, LV_BTN_ACTION_CLICK, _preset_bg_reset);
@@ -835,14 +835,14 @@ static lv_res_t _create_window_nyx_colors(lv_obj_t *btn)
 
 	lv_obj_t *btn_black = lv_btn_create(win, btn_reset);
 	label_btn = lv_label_create(btn_black, NULL);
-	lv_label_set_static_text(label_btn, SYMBOL_BRIGHTNESS" Black");
+	lv_label_set_static_text(label_btn, SYMBOL_BRIGHTNESS" 검정");
 	lv_btn_set_action(btn_black, LV_BTN_ACTION_CLICK, _preset_bg_black);
 	lv_obj_align(btn_black, btn_reset, LV_ALIGN_OUT_RIGHT_TOP, LV_DPI / 5, 0);
 	color_test.btn_black = btn_black;
 
 	lv_obj_t *btn_apply = lv_btn_create(win, btn_reset);
 	label_btn = lv_label_create(btn_apply, NULL);
-	lv_label_set_static_text(label_btn, SYMBOL_LIST" Custom Color");
+	lv_label_set_static_text(label_btn, SYMBOL_LIST" 사용자 색상");
 	lv_obj_set_width(btn_apply, LV_DPI * 10 / 3 + LV_DPI / 5);
 	lv_btn_set_action(btn_apply, LV_BTN_ACTION_CLICK, _preset_bg_apply);
 	lv_obj_align(btn_apply, btn_reset, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 7);
@@ -855,7 +855,7 @@ static lv_res_t _create_window_nyx_colors(lv_obj_t *btn)
 	color_test.header2 = h2;
 
 	lv_obj_t *lbl_sample = lv_label_create(h2, NULL);
-	lv_label_set_static_text(lbl_sample, "Accent sample:");
+	lv_label_set_static_text(lbl_sample, "강조 색상 미리보기:");
 
 	lv_obj_t *lbl_test = lv_label_create(h2, NULL);
 	lv_label_set_long_mode(lbl_test, LV_LABEL_LONG_BREAK);
@@ -1031,15 +1031,15 @@ static lv_res_t _create_mbox_clock_edit(lv_obj_t *btn)
 	lv_obj_set_style(dark_bg, &mbox_darken);
 	lv_obj_set_size(dark_bg, LV_HOR_RES, LV_VER_RES);
 
-	static const char *mbox_btn_map[] = { "\251", "\222Done", "\222Cancel", "\251", "" };
+	static const char *mbox_btn_map[] = { "\251", "\222완료", "\222취소", "\251", "" };
 	lv_obj_t *mbox = lv_mbox_create(dark_bg, NULL);
 	lv_mbox_set_style(mbox, LV_MBOX_STYLE_BG, &mbox_style);
 	lv_mbox_set_recolor_text(mbox, true);
 	lv_obj_set_width(mbox, LV_HOR_RES / 9 * 6);
 
-	lv_mbox_set_text(mbox, "Enter #C7EA46 Date# and #C7EA46 Time# for Nyx\n"
-						   "Used in all file operations and menu.\n"
-						   "This doesn't alter the actual HW clock!");
+	lv_mbox_set_text(mbox, "Nyx에서 사용할 #C7EA46 날짜#와 #C7EA46 시간#을 입력하세요.\n"
+						   "모든 파일 작업과 메뉴에 사용됩니다.\n"
+						   "실제 하드웨어 시계는 바뀌지 않습니다!");
 
 	lv_obj_t *padding = lv_cont_create(mbox, NULL);
 	lv_cont_set_fit(padding, true, false);
@@ -1072,18 +1072,18 @@ static lv_res_t _create_mbox_clock_edit(lv_obj_t *btn)
 	// Create month roller.
 	lv_obj_t *roller_month = lv_roller_create(h1, roller_year);
 	lv_roller_set_options(roller_month,
-		"January\n"
-		"February\n"
-		"March\n"
-		"April\n"
-		"May\n"
-		"June\n"
-		"July\n"
-		"August\n"
-		"September\n"
-		"October\n"
-		"November\n"
-		"December");
+		"1월\n"
+		"2월\n"
+		"3월\n"
+		"4월\n"
+		"5월\n"
+		"6월\n"
+		"7월\n"
+		"8월\n"
+		"9월\n"
+		"10월\n"
+		"11월\n"
+		"12월");
 	lv_roller_set_selected(roller_month, time.month - 1, false);
 	lv_obj_align(roller_month, roller_year, LV_ALIGN_OUT_RIGHT_MID, 0, 0);
 	lv_roller_set_action(roller_month, _action_date_validation);
@@ -1128,7 +1128,7 @@ static lv_res_t _create_mbox_clock_edit(lv_obj_t *btn)
 
 	// Add DST option.
 	lv_obj_t *btn_dst = lv_btn_create(mbox, NULL);
-	nyx_create_onoff_button(th, h1, btn_dst, SYMBOL_BRIGHTNESS" Auto Daylight Saving Time", _action_auto_dst_toggle, true);
+	nyx_create_onoff_button(th, h1, btn_dst, SYMBOL_BRIGHTNESS" 일광 절약 시간 자동 적용", _action_auto_dst_toggle, true);
 	if (n_cfg.timedst)
 		lv_btn_set_state(btn_dst, LV_BTN_STATE_TGL_REL);
 	nyx_generic_onoff_toggle(btn_dst);
@@ -1336,7 +1336,7 @@ disabled_or_cal0_issue:;
 	lv_obj_set_style(dark_bg, &mbox_darken);
 	lv_obj_set_size(dark_bg, LV_HOR_RES, LV_VER_RES);
 
-	static const char *mbox_btn_map[] = { "\251", "\222OK", "\251", "" };
+	static const char *mbox_btn_map[] = { "\251", "\222확인", "\251", "" };
 	lv_obj_t * mbox = lv_mbox_create(dark_bg, NULL);
 	lv_mbox_set_recolor_text(mbox, true);
 	lv_obj_set_width(mbox, LV_HOR_RES / 9 * 5);
@@ -1346,61 +1346,61 @@ disabled_or_cal0_issue:;
 		if (!nx_hoag)
 		{
 			s_printf(txt_buf,
-				"Dumping to SD card finished!\n"
-				"Saved to: #C7EA46 switchroot/joycon_mac.[bin/ini]#\n\n");
+				"SD 카드로 덤프를 마쳤습니다!\n"
+				"저장 위치: #C7EA46 switchroot/joycon_mac.[bin/ini]#\n\n");
 
 			bool success = true;
 
 			// Check if pairing info was found.
 			if (joycon_found == 2)
-				strcat(txt_buf, "#C7EA46 Success!#\n#C7EA46 Found 2 out of 2 Joy-Con pairing data!#\n");
+				strcat(txt_buf, "#C7EA46 성공!#\n#C7EA46 조이콘 페어링 정보 2개 중 2개를 찾았습니다!#\n");
 			else
 			{
-				s_printf(txt_buf + strlen(txt_buf), "#FF8000 Failed!#\n#FF8000 Warning:# Found #FFDD00 %d out of 2# pairing data!\n", joycon_found);
+				s_printf(txt_buf + strlen(txt_buf), "#FF8000 실패!#\n#FF8000 경고:# 페어링 정보를 #FFDD00 2개 중 %d개# 찾았습니다!\n", joycon_found);
 				success = false;
 			}
 
 			// Check if pairing was done in HOS.
 			if (is_l_hos && is_r_hos)
-				strcat(txt_buf, "#C7EA46 Both pairing data are HOS based!#");
+				strcat(txt_buf, "#C7EA46 두 페어링 정보 모두 HOS 기반입니다!#");
 			else if (!is_l_hos && is_r_hos)
 			{
-				strcat(txt_buf, "#FF8000 Warning:# #FFDD00 Left# pairing data is not HOS based!");
+				strcat(txt_buf, "#FF8000 경고:# #FFDD00 왼쪽# 페어링 정보가 HOS 기반이 아닙니다!");
 				success = false;
 			}
 			else if (is_l_hos && !is_r_hos)
 			{
-				strcat(txt_buf, "#FF8000 Warning:# #FFDD00 Right# pairing data is not HOS based!");
+				strcat(txt_buf, "#FF8000 경고:# #FFDD00 오른쪽# 페어링 정보가 HOS 기반이 아닙니다!");
 				success = false;
 			}
 			else
 			{
-				strcat(txt_buf, "#FF8000 Warning:# #FFDD00 No# pairing data is HOS based!");
+				strcat(txt_buf, "#FF8000 경고:# #FFDD00 HOS 기반# 페어링 정보가 없습니다!");
 				success = false;
 			}
 
 			if (!success)
 				strcat(txt_buf,
-					"\n\n#FFDD00 Make sure that both Joy-Con are connected,#\n"
-					"#FFDD00 and that you paired them in HOS!#");
+					"\n\n#FFDD00 조이콘 두 개가 모두 연결되어 있고,#\n"
+					"#FFDD00 HOS에서 페어링했는지 확인하세요!#");
 
 			if (cal_error)
-				s_printf(txt_buf + strlen(txt_buf), "\n\n#FF8000 Warning: Failed (%d) to get IMU calibration!#", cal_error);
+				s_printf(txt_buf + strlen(txt_buf), "\n\n#FF8000 경고: IMU 보정값을 가져오지 못했습니다 (%d)!#", cal_error);
 		}
 		else
 		{
 			s_printf(txt_buf,
-				"Dumping to SD card finished!\n"
-				"Saved to: #C7EA46 switchroot/switch.cal#\n\n");
-			strcat(txt_buf, "#C7EA46 Success!#\n#C7EA46 Found Lite Gamepad data!#\n");
+				"SD 카드로 덤프를 마쳤습니다!\n"
+				"저장 위치: #C7EA46 switchroot/switch.cal#\n\n");
+			strcat(txt_buf, "#C7EA46 성공!#\n#C7EA46 Lite 게임패드 정보를 찾았습니다!#\n");
 		}
 	}
 	else
 	{
 		if (!nx_hoag)
-			s_printf(txt_buf, "#FFDD00 Failed to dump Joy-Con pairing info!#\n#FFDD00 Error: %d#", error);
+			s_printf(txt_buf, "#FFDD00 조이콘 페어링 정보 덤프 실패!#\n#FFDD00 오류: %d#", error);
 		else
-			s_printf(txt_buf, "#FFDD00 Failed to get Lite Gamepad info!#\n#FFDD00 Error: %d#", error);
+			s_printf(txt_buf, "#FFDD00 Lite 게임패드 정보를 가져오지 못했습니다!#\n#FFDD00 오류: %d#", error);
 	}
 
 	lv_mbox_set_text(mbox, txt_buf);
@@ -1461,7 +1461,7 @@ static lv_res_t _display_timing_action(lv_obj_t *btn)
 	lv_obj_set_style(dark_bg, &mbox_darken);
 	lv_obj_set_size(dark_bg, LV_HOR_RES, LV_VER_RES);
 
-	static const char *mbox_btn_map[] = { "\251", "\222OK", "\251", "" };
+	static const char *mbox_btn_map[] = { "\251", "\222확인", "\251", "" };
 	lv_obj_t *mbox = lv_mbox_create(dark_bg, NULL);
 	lv_mbox_set_recolor_text(mbox, true);
 	lv_obj_set_width(mbox, LV_HOR_RES / 9 * 3);
@@ -1469,7 +1469,7 @@ static lv_res_t _display_timing_action(lv_obj_t *btn)
 	const u32 rate   = display_get_refresh_rate();
 	const u32 frames = 120;
 
-	lv_mbox_set_text(mbox, "#FF8000 Display Timing#\n\nMeasuring...");
+	lv_mbox_set_text(mbox, "#FF8000 디스플레이 타이밍#\n\n측정 중...");
 	lv_obj_align(mbox, NULL, LV_ALIGN_CENTER, 0, 0);
 	lv_obj_set_top(mbox, true);
 
@@ -1481,22 +1481,22 @@ static lv_res_t _display_timing_action(lv_obj_t *btn)
 	char *txt = malloc(SZ_4K);
 
 	s_printf(txt,
-		"#FF8000 Display Timing#\n\n"
-		"Set: #C7EA46 %d Hz# - %d kHz pclk\n"
-		"Measured: #C7EA46 %d.%03d Hz# (%d/%d)\n"
-		"Frame: %d us nominal\n"
-		"%d min / %d max\n",
+		"#FF8000 디스플레이 타이밍#\n\n"
+		"설정값: #C7EA46 %d Hz# - %d kHz pclk\n"
+		"측정값: #C7EA46 %d.%03d Hz# (%d/%d)\n"
+		"프레임: 기준 %d us\n"
+		"최소 %d / 최대 %d\n",
 		rate, (1000 * 1300 * rate) / 1000,
 		stats.rate_mhz / 1000, stats.rate_mhz % 1000,
 		stats.frames, frames,
 		stats.nominal_us, stats.min_us, stats.max_us);
 
 	if (stats.timed_out)
-		s_printf(txt + strlen(txt), "\n#FF8000 Frames stopped.#");
+		s_printf(txt + strlen(txt), "\n#FF8000 프레임이 멈췄습니다.#");
 	else if (stats.late)
-		s_printf(txt + strlen(txt), "\n#FF8000 Late: %d#", stats.late);
+		s_printf(txt + strlen(txt), "\n#FF8000 지연: %d#", stats.late);
 	else
-		s_printf(txt + strlen(txt), "\n#C7EA46 No late frames.#");
+		s_printf(txt + strlen(txt), "\n#C7EA46 지연된 프레임이 없습니다.#");
 
 	lv_mbox_set_text(mbox, txt);
 	free(txt);
@@ -1572,8 +1572,8 @@ static lv_res_t _display_rate_btn_action(lv_obj_t *btn)
 	lv_obj_t *lbl = lv_label_create(cont, NULL);
 	lv_label_set_recolor(lbl, true);
 	lv_label_set_text(lbl,
-		"Display refresh rate in #C7EA46 Hz#.\n"
-		"#FF8000 45# to #FF8000 65#. Applied on next boot.");
+		"화면 주사율 (#C7EA46 Hz#).\n"
+		"#FF8000 45# ~ #FF8000 65#. 다음 부팅 시 적용됩니다.");
 	lv_obj_align(lbl, NULL, LV_ALIGN_IN_TOP_LEFT, LV_DPI / 8, LV_DPI / 8);
 
 	lv_obj_t *ta = lv_ta_create(cont, NULL);
@@ -1611,14 +1611,14 @@ static void _check_nyx_changes()
 		lv_obj_set_style(dark_bg, &mbox_darken);
 		lv_obj_set_size(dark_bg, LV_HOR_RES, LV_VER_RES);
 
-		static const char * mbox_btn_map[] = { "\222Save", "\222Cancel", "" };
+		static const char * mbox_btn_map[] = { "\222저장", "\222취소", "" };
 		lv_obj_t * mbox = lv_mbox_create(dark_bg, NULL);
 		lv_mbox_set_recolor_text(mbox, true);
 
 		lv_mbox_set_text(mbox,
-			"#FF8000 Nyx configuration#\n\n"
-			"You changed the configuration!\n\n"
-			"Do you want to save it?");
+			"#FF8000 Nyx 설정#\n\n"
+			"설정이 변경되었습니다!\n\n"
+			"저장하시겠습니까?");
 
 		lv_mbox_add_btns(mbox, mbox_btn_map, _action_nyx_options_save);
 		lv_obj_set_width(mbox, LV_HOR_RES / 9 * 5);
@@ -1714,12 +1714,12 @@ static lv_res_t _action_win_nyx_options_passwd(lv_obj_t *btn)
 	lv_obj_set_style(dark_bg, &mbox_darken);
 	lv_obj_set_size(dark_bg, LV_HOR_RES, LV_VER_RES);
 
-	static const char * mbox_btn_map[] = { "\221Save", "\221Disable", "\221Cancel", "" };
+	static const char * mbox_btn_map[] = { "\221저장", "\221해제", "\221취소", "" };
 	lv_obj_t *mbox = lv_mbox_create(dark_bg, NULL);
 	lv_mbox_set_recolor_text(mbox, true);
 	lv_obj_set_width(mbox, LV_HOR_RES / 2);
 
-	lv_mbox_set_text(mbox, "Set a (#FF8000 max 8 digit#) password\nto lock hocate on boot.\nThe password is stored in plain-text\non the microSD card!");
+	lv_mbox_set_text(mbox, "부팅 시 hocate를 잠글 비밀번호를\n설정하세요 (#FF8000 최대 8자리#).\n비밀번호는 microSD 카드에\n평문으로 저장됩니다!");
 
 	set_pw_area = lv_ta_create(mbox, NULL);
 	lv_ta_set_one_line(set_pw_area, true);
@@ -1762,12 +1762,12 @@ lv_res_t create_win_nyx_options(lv_obj_t *parrent_btn)
 {
 	lv_theme_t *th = lv_theme_get_current();
 
-	lv_obj_t *win = nyx_create_standard_window(SYMBOL_HOME" Nyx Settings", _action_win_nyx_options_close);
+	lv_obj_t *win = nyx_create_standard_window(SYMBOL_HOME" Nyx 설정", _action_win_nyx_options_close);
 
 	lv_obj_set_hidden(status_bar.clocks, true);
 	lv_obj_set_hidden(status_bar.clocks_symbol, true);
 
-	lv_win_add_btn(win, NULL, SYMBOL_KEY" Password", _action_win_nyx_options_passwd);
+	lv_win_add_btn(win, NULL, SYMBOL_KEY" 비밀번호", _action_win_nyx_options_passwd);
 
 	static lv_style_t h_style;
 	lv_style_copy(&h_style, &lv_style_transp);
@@ -1805,13 +1805,13 @@ lv_res_t create_win_nyx_options(lv_obj_t *parrent_btn)
 	lv_obj_t *btn = lv_btn_create(sw_h2, NULL);
 	lv_obj_t *label_btn = lv_label_create(btn, NULL);
 	lv_btn_set_fit(btn, true, true);
-	lv_label_set_static_text(label_btn, SYMBOL_COPY" Color Theme");
+	lv_label_set_static_text(label_btn, SYMBOL_COPY" 색상 테마");
 	lv_obj_align(btn, label_sep, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI / 4, -LV_DPI / 5 + 3);
 	lv_btn_set_action(btn, LV_BTN_ACTION_CLICK, _create_window_nyx_colors);
 
 	lv_obj_t *label_txt2 = lv_label_create(sw_h2, NULL);
 	lv_label_set_recolor(label_txt2, true);
-	lv_label_set_static_text(label_txt2, "Customize #C7EA46 Theme# and #C7EA46 Accent# colors in Nyx.\n");
+	lv_label_set_static_text(label_txt2, "Nyx의 #C7EA46 테마# 및 #C7EA46 강조# 색상을 변경합니다.\n");
 	lv_obj_set_style(label_txt2, &hint_small_style);
 	lv_obj_align(label_txt2, btn, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 3 - 8);
 
@@ -1823,7 +1823,7 @@ lv_res_t create_win_nyx_options(lv_obj_t *parrent_btn)
 	lv_obj_align(line_sep, label_txt2, LV_ALIGN_OUT_BOTTOM_LEFT, -(LV_DPI / 4), LV_DPI / 4);
 
 	lv_obj_t *label_txt = lv_label_create(l_cont, NULL);
-	lv_label_set_static_text(label_txt, SYMBOL_HOME" Home Screen");
+	lv_label_set_static_text(label_txt, SYMBOL_HOME" 홈 화면");
 	lv_obj_set_style(label_txt, th->label.prim);
 	lv_obj_align(label_txt, line_sep, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI / 4, LV_DPI / 4);
 
@@ -1831,10 +1831,10 @@ lv_res_t create_win_nyx_options(lv_obj_t *parrent_btn)
 	lv_obj_set_top(ddlist, true);
 	lv_ddlist_set_draw_arrow(ddlist, true);
 	lv_ddlist_set_options(ddlist,
-		"Main menu       \n"
-		"All Configs\n"
-		"Launch\n"
-		"More Configs");
+		"메인 메뉴       \n"
+		"모든 설정\n"
+		"실행\n"
+		"추가 설정");
 	lv_ddlist_set_selected(ddlist, n_cfg.home_screen);
 	lv_ddlist_set_action(ddlist, _home_screen_action);
 	lv_obj_align(ddlist, label_txt, LV_ALIGN_OUT_RIGHT_MID, LV_DPI * 2 / 3, 0);
@@ -1842,9 +1842,9 @@ lv_res_t create_win_nyx_options(lv_obj_t *parrent_btn)
 	label_txt2 = lv_label_create(l_cont, NULL);
 	lv_label_set_recolor(label_txt2, true);
 	lv_label_set_static_text(label_txt2,
-		"Select what screen to show on Nyx boot.\n"
-		"#FF8000 All Configs:# #C7EA46 Combines More configs into Launch empty slots.#\n"
-		"#FF8000 Launch / More Configs:# #C7EA46 Uses the classic divided view.#");
+		"Nyx 시작 시 표시할 화면을 선택합니다.\n"
+		"#FF8000 모든 설정:# #C7EA46 추가 설정을 실행 화면의 빈 칸에 합쳐 표시합니다.#\n"
+		"#FF8000 실행 / 추가 설정:# #C7EA46 기존처럼 나뉜 화면을 사용합니다.#");
 	lv_obj_set_style(label_txt2, &hint_small_style);
 	lv_obj_align(label_txt2, label_txt, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 4);
 
@@ -1853,7 +1853,7 @@ lv_res_t create_win_nyx_options(lv_obj_t *parrent_btn)
 
 	// Create entries per line button.
 	lv_obj_t *btn2 = lv_btn_create(sw_h2, NULL);
-	nyx_create_onoff_button(th, sw_h2, btn2, SYMBOL_GPS" Extended Boot Entries", _entries_columns_action, true);
+	nyx_create_onoff_button(th, sw_h2, btn2, SYMBOL_GPS" 부팅 항목 확장", _entries_columns_action, true);
 	lv_obj_align(btn2, line_sep, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 10);
 	if (n_cfg.entries_5_col)
 		lv_btn_set_state(btn2, LV_BTN_STATE_TGL_REL);
@@ -1862,9 +1862,9 @@ lv_res_t create_win_nyx_options(lv_obj_t *parrent_btn)
 	label_txt2 = lv_label_create(sw_h2, NULL);
 	lv_label_set_recolor(label_txt2, true);
 	lv_label_set_static_text(label_txt2,
-		"Sets the boot entries per line to 5. (Default is 4)\n"
-		"#C7EA46 This allows a total of 10 boot entries to be shown in Launch#\n"
-		"#C7EA46 and More Configs sections.#\n\n\n");
+		"한 줄당 부팅 항목 수를 5개로 설정합니다. (기본값 4개)\n"
+		"#C7EA46 실행 및 추가 설정 화면에 부팅 항목을 최대 10개까지#\n"
+		"#C7EA46 표시할 수 있습니다.#\n\n\n");
 	lv_obj_set_style(label_txt2, &hint_small_style);
 	lv_obj_align(label_txt2, btn2, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI / 4, LV_DPI / 12);
 
@@ -1876,15 +1876,15 @@ lv_res_t create_win_nyx_options(lv_obj_t *parrent_btn)
 	lv_obj_t *btn3 = lv_btn_create(sw_h3, NULL);
 	lv_obj_t *label_btn3 = lv_label_create(btn3, NULL);
 	lv_btn_set_fit(btn3, true, true);
-	lv_label_set_static_text(label_btn3, SYMBOL_DOWNLOAD" Dump Joy-Con BT");
+	lv_label_set_static_text(label_btn3, SYMBOL_DOWNLOAD" 조이콘 BT 정보 덤프");
 	lv_obj_align(btn3, label_sep, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI / 4, -LV_DPI / 3);
 	lv_btn_set_action(btn3, LV_BTN_ACTION_CLICK, _joycon_info_dump_action);
 
 	label_txt2 = lv_label_create(sw_h3, NULL);
 	lv_label_set_recolor(label_txt2, true);
 	lv_label_set_static_text(label_txt2,
-		"Allows you to save the Switch and Joy-Con MAC addresses\n"
-		"and the LTKs associated with them. For #C7EA46 Android# and #C7EA46 Linux#.");
+		"스위치와 조이콘의 MAC 주소 및 연결된 LTK를\n"
+		"저장합니다. #C7EA46 Android# 및 #C7EA46 Linux#용입니다.");
 	lv_obj_set_style(label_txt2, &hint_small_style);
 	lv_obj_align(label_txt2, btn3, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 4);
 
@@ -1893,7 +1893,7 @@ lv_res_t create_win_nyx_options(lv_obj_t *parrent_btn)
 
 	// Create Backup/Restore Verification list.
 	label_txt = lv_label_create(sw_h3, NULL);
-	lv_label_set_static_text(label_txt, SYMBOL_MODULES_ALT" Data Verification");
+	lv_label_set_static_text(label_txt, SYMBOL_MODULES_ALT" 데이터 검증");
 	lv_obj_set_style(label_txt, th->label.prim);
 	lv_obj_align(label_txt, line_sep, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI / 4, LV_DPI / 4);
 
@@ -1901,17 +1901,17 @@ lv_res_t create_win_nyx_options(lv_obj_t *parrent_btn)
 	lv_obj_set_top(ddlist2, true);
 	lv_ddlist_set_draw_arrow(ddlist2, true);
 	lv_ddlist_set_options(ddlist2,
-		"Off (Fastest)\n"
-		"Sparse (Fast)    \n"
-		"Full (Slow)\n"
-		"Full (Hashes)");
+		"끄기 (가장 빠름)\n"
+		"부분 (빠름)    \n"
+		"전체 (느림)\n"
+		"전체 (해시)");
 	lv_ddlist_set_selected(ddlist2, n_cfg.verification);
 	lv_obj_align(ddlist2, label_txt, LV_ALIGN_OUT_RIGHT_MID, LV_DPI * 3 / 8, 0);
 	lv_ddlist_set_action(ddlist2, _data_verification_action);
 
 	label_txt2 = lv_label_create(sw_h3, NULL);
-	lv_label_set_static_text(label_txt2, "Set the type of data verification done for backup and restore.\n"
-		"Can be canceled without losing the backup/restore.\n");
+	lv_label_set_static_text(label_txt2, "백업 및 복원 시 수행할 데이터 검증 방식을 설정합니다.\n"
+		"검증을 취소해도 백업/복원 결과는 유지됩니다.\n");
 	lv_obj_set_style(label_txt2, &hint_small_style);
 	lv_obj_align(label_txt2, label_txt, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 4);
 
@@ -1922,16 +1922,16 @@ lv_res_t create_win_nyx_options(lv_obj_t *parrent_btn)
 	lv_obj_t *btn5 = lv_btn_create(sw_h3, NULL);
 	lv_obj_t *label_btn5 = lv_label_create(btn5, NULL);
 	lv_btn_set_fit(btn5, true, true);
-	lv_label_set_static_text(label_btn5, SYMBOL_CLOCK" Clock (Offset)");
+	lv_label_set_static_text(label_btn5, SYMBOL_CLOCK" 시계 (오프셋)");
 	lv_obj_align(btn5, line_sep, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI / 4, LV_DPI / 4);
 	lv_btn_set_action(btn5, LV_BTN_ACTION_CLICK, _create_mbox_clock_edit);
 
 	label_txt2 = lv_label_create(sw_h3, NULL);
 	lv_label_set_recolor(label_txt2, true);
 	lv_label_set_static_text(label_txt2,
-		"Change clock offset manually.\n"
-		"#C7EA46 The entered Date and Time will be converted to an offset#\n"
-		"#C7EA46 automatically. This will be also used for FatFS operations.#");
+		"시계 오프셋을 직접 변경합니다.\n"
+		"#C7EA46 입력한 날짜와 시간은 자동으로 오프셋으로 변환되며#\n"
+		"#C7EA46 FatFS 작업에도 사용됩니다.#");
 	lv_obj_set_style(label_txt2, &hint_small_style);
 	lv_obj_align(label_txt2, btn5, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 4);
 
@@ -1997,14 +1997,14 @@ static void _create_tab_options_general(lv_theme_t *th, lv_obj_t *parent)
 	lv_label_set_recolor(label_btn, true);
 	lv_btn_set_fit(btn, true, true);
 	lv_btn_set_toggle(btn, true);
-	lv_label_set_static_text(label_btn, SYMBOL_GPS" Auto Boot #00FFC9   ON #");
+	lv_label_set_static_text(label_btn, SYMBOL_GPS" 자동 부팅 #00FFC9   ON #");
 	lv_btn_set_action(btn, LV_BTN_ACTION_CLICK, _autoboot_hide_delay_action);
 	lv_obj_align(btn, label_sep, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI / 4, -LV_DPI / 18 + 6);
 	lv_btn_set_fit(btn, false, false);
 	autoboot_btn = btn;
 
 	lv_obj_t *label_txt2 = lv_label_create(sw_h2, NULL);
-	lv_label_set_static_text(label_txt2, "Choose which boot entry or payload to automatically boot\nwhen injecting.");
+	lv_label_set_static_text(label_txt2, "페이로드 주입 시 자동으로 부팅할\n부팅 항목이나 페이로드를 선택합니다.");
 	lv_obj_set_style(label_txt2, &hint_small_style);
 	lv_obj_align(label_txt2, btn, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 3 - 4);
 
@@ -2016,7 +2016,7 @@ static void _create_tab_options_general(lv_theme_t *th, lv_obj_t *parent)
 
 	// Create Boot time delay list.
 	lv_obj_t *label_txt = lv_label_create(l_cont, NULL);
-	lv_label_set_static_text(label_txt, SYMBOL_CLOCK" Boot Time Delay  ");
+	lv_label_set_static_text(label_txt, SYMBOL_CLOCK" 부팅 대기 시간  ");
 	lv_obj_set_style(label_txt, th->label.prim);
 	lv_obj_align(label_txt, line_sep, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI / 4, LV_DPI / 4);
 
@@ -2024,13 +2024,13 @@ static void _create_tab_options_general(lv_theme_t *th, lv_obj_t *parent)
 	lv_obj_set_top(ddlist, true);
 	lv_ddlist_set_draw_arrow(ddlist, true);
 	lv_ddlist_set_options(ddlist,
-		"No bootlogo    \n"
-		"1 second\n"
-		"2 seconds\n"
-		"3 seconds\n"
-		"4 seconds\n"
-		"5 seconds\n"
-		"6 seconds");
+		"부트로고 없음    \n"
+		"1초\n"
+		"2초\n"
+		"3초\n"
+		"4초\n"
+		"5초\n"
+		"6초");
 	lv_ddlist_set_selected(ddlist, 3);
 	lv_obj_align(ddlist, label_txt, LV_ALIGN_OUT_RIGHT_MID, LV_DPI / 4, 0);
 	lv_ddlist_set_action(ddlist, _autoboot_delay_action);
@@ -2047,8 +2047,8 @@ static void _create_tab_options_general(lv_theme_t *th, lv_obj_t *parent)
 	label_txt2 = lv_label_create(l_cont, NULL);
 	lv_label_set_recolor(label_txt2, true);
 	lv_label_set_static_text(label_txt2,
-		"Set how long to show bootlogo when autoboot is enabled.\n"
-		"#C7EA46 You can press# #FF8000 VOL-# #C7EA46 during that time to enter hekate's menu.#\n");
+		"자동 부팅 사용 시 부트로고를 표시할 시간을 설정합니다.\n"
+		"#C7EA46 이 시간 동안# #FF8000 VOL-# #C7EA46 를 누르면 hekate 메뉴로 들어갑니다.#\n");
 	lv_obj_set_style(label_txt2, &hint_small_style);
 	lv_obj_align(label_txt2, label_txt, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 4);
 
@@ -2057,15 +2057,15 @@ static void _create_tab_options_general(lv_theme_t *th, lv_obj_t *parent)
 
 	// Create Auto NoGC button.
 	lv_obj_t *btn2 = lv_btn_create(sw_h2, NULL);
-	nyx_create_onoff_button(th, sw_h2, btn2, SYMBOL_CHIP" Auto NoGC", auto_nogc_toggle, true);
+	nyx_create_onoff_button(th, sw_h2, btn2, SYMBOL_CHIP" NoGC 자동 적용", auto_nogc_toggle, true);
 	lv_obj_align(btn2, line_sep, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 10);
 
 	label_txt2 = lv_label_create(sw_h2, NULL);
 	lv_label_set_recolor(label_txt2, true);
 	lv_label_set_static_text(label_txt2,
-		"It checks fuses and applies the patch automatically\n"
-		"if higher firmware. It is now a global config and set\n"
-		"at auto by default. (ON: Auto)\n\n\n");
+		"퓨즈를 확인하여 상위 펌웨어인 경우 패치를 자동으로\n"
+		"적용합니다. 이제 전역 설정이며 기본값은\n"
+		"자동입니다. (ON: 자동)\n\n\n");
 	lv_obj_set_style(label_txt2, &hint_small_style);
 	lv_obj_align(label_txt2, btn2, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI / 4, LV_DPI / 12);
 
@@ -2074,13 +2074,13 @@ static void _create_tab_options_general(lv_theme_t *th, lv_obj_t *parent)
 
 	// Create Auto HOS Power Off button.
 	lv_obj_t *btn3 = lv_btn_create(sw_h3, NULL);
-	nyx_create_onoff_button(th, sw_h3, btn3, SYMBOL_POWER" Auto HOS Power Off", auto_hos_poweroff_toggle, true);
+	nyx_create_onoff_button(th, sw_h3, btn3, SYMBOL_POWER" HOS 종료 시 자동 전원 끄기", auto_hos_poweroff_toggle, true);
 	lv_obj_align(btn3, label_sep, LV_ALIGN_OUT_BOTTOM_LEFT, 0, 0);
 
 	label_txt2 = lv_label_create(sw_h3, NULL);
 	lv_label_set_static_text(label_txt2,
-		"When Shutdown is used from HOS, the device wakes up after\n"
-		"15s. Enable this to automatically power off on the next\npayload injection.");
+		"HOS에서 시스템 종료를 하면 15초 뒤 기기가 다시 켜집니다.\n"
+		"켜 두면 다음 페이로드 주입 시\n자동으로 전원을 끕니다.");
 	lv_obj_set_style(label_txt2, &hint_small_style);
 	lv_obj_align(label_txt2, btn3, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI / 4, LV_DPI / 12);
 
@@ -2089,7 +2089,7 @@ static void _create_tab_options_general(lv_theme_t *th, lv_obj_t *parent)
 
 	// Create Backlight slider.
 	label_txt = lv_label_create(sw_h3, NULL);
-	lv_label_set_static_text(label_txt, SYMBOL_BRIGHTNESS" Backlight");
+	lv_label_set_static_text(label_txt, SYMBOL_BRIGHTNESS" 화면 밝기");
 	lv_obj_set_style(label_txt, th->label.prim);
 	lv_obj_align(label_txt, line_sep, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI / 4, LV_DPI / 4);
 
@@ -2102,7 +2102,7 @@ static void _create_tab_options_general(lv_theme_t *th, lv_obj_t *parent)
 	lv_obj_align(slider, label_txt, LV_ALIGN_OUT_RIGHT_MID, LV_DPI * 20 / 15, 0);
 
 	label_txt2 = lv_label_create(sw_h3, NULL);
-	lv_label_set_static_text(label_txt2, "Set backlight brightness.\n\n");
+	lv_label_set_static_text(label_txt2, "화면 백라이트 밝기를 설정합니다.\n\n");
 	lv_obj_set_style(label_txt2, &hint_small_style);
 	lv_obj_align(label_txt2, label_txt, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 4);
 
@@ -2111,14 +2111,14 @@ static void _create_tab_options_general(lv_theme_t *th, lv_obj_t *parent)
 
 	// Create Update r2p button.
 	lv_obj_t *btn4 = lv_btn_create(sw_h3, NULL);
-	nyx_create_onoff_button(th, sw_h3, btn4, SYMBOL_REFRESH" Update Reboot 2 Payload", _update_r2p_action, true);
+	nyx_create_onoff_button(th, sw_h3, btn4, SYMBOL_REFRESH" Reboot 2 Payload 업데이트", _update_r2p_action, true);
 	lv_obj_align(btn4, line_sep, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 10);
 
 	label_txt2 = lv_label_create(sw_h3, NULL);
 	lv_label_set_recolor(label_txt2, true);
 	lv_label_set_static_text(label_txt2,
-		"If #FF8000 FSS0# is used in the selected boot entry, the reboot 2 payload\n"
-		"binary will be checked and forced to be updated to hekate.\n\n\n\n");
+		"선택한 부팅 항목에서 #FF8000 FSS0#을 사용하면 reboot 2 payload\n"
+		"바이너리를 확인하여 hekate로 강제 업데이트합니다.\n\n\n\n");
 	lv_obj_set_style(label_txt2, &hint_small_style);
 	lv_obj_align(label_txt2, btn4, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI / 4, LV_DPI / 12);
 
@@ -2190,7 +2190,7 @@ static void _create_tab_options_advanced(lv_theme_t *th, lv_obj_t *parent)
 	if (h_cfg.t210b01)
 	{
 		lv_obj_t *btn_train = lv_btn_create(h1, NULL);
-		nyx_create_onoff_button(th, h1, btn_train, SYMBOL_REFRESH" DRAM Training", _train_mode_action, true);
+		nyx_create_onoff_button(th, h1, btn_train, SYMBOL_REFRESH" DRAM 트레이닝", _train_mode_action, true);
 		lv_obj_align(btn_train, line_sep, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI / 4, LV_DPI / 10);
 		if (n_cfg.train_mode)
 			lv_btn_set_state(btn_train, LV_BTN_STATE_TGL_REL);
@@ -2199,8 +2199,8 @@ static void _create_tab_options_advanced(lv_theme_t *th, lv_obj_t *parent)
 		lv_obj_t *label_txt2 = lv_label_create(h1, NULL);
 		lv_label_set_recolor(label_txt2, true);
 		lv_label_set_static_text(label_txt2,
-			"Trains DRAM to 1600 MHz on Nyx boot.\n"
-			"#FF8000 Disable only if your console hangs or fails to boot.#");
+			"Nyx 시작 시 DRAM을 1600 MHz로 트레이닝합니다.\n"
+			"#FF8000 기기가 멈추거나 부팅에 실패할 때만 끄세요.#");
 		lv_obj_set_style(label_txt2, &hint_small_style);
 		lv_obj_align(label_txt2, btn_train, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI / 4, LV_DPI / 12);
 	}
@@ -2209,7 +2209,7 @@ static void _create_tab_options_advanced(lv_theme_t *th, lv_obj_t *parent)
 		lv_obj_t *label_txt2 = lv_label_create(h1, NULL);
 		lv_label_set_recolor(label_txt2, true);
 		lv_label_set_static_text(label_txt2,
-			"#C7EA46 DRAM is trained automatically by Minerva on this console.#");
+			"#C7EA46 이 기기에서는 Minerva가 DRAM을 자동으로 트레이닝합니다.#");
 		lv_obj_set_style(label_txt2, &hint_small_style);
 		lv_obj_align(label_txt2, line_sep, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI / 4, LV_DPI / 4);
 	}
@@ -2237,7 +2237,7 @@ static void _create_tab_options_advanced(lv_theme_t *th, lv_obj_t *parent)
 
 	// Dropdown
 	lv_obj_t *label_bpmp = lv_label_create(h2, NULL);
-	lv_label_set_static_text(label_bpmp, SYMBOL_CHIP" BPMP Clock");
+	lv_label_set_static_text(label_bpmp, SYMBOL_CHIP" BPMP 클럭");
 	lv_obj_set_style(label_bpmp, th->label.prim);
 	lv_obj_align(label_bpmp, line_sep, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI / 4, LV_DPI / 4);
 
@@ -2245,12 +2245,12 @@ static void _create_tab_options_advanced(lv_theme_t *th, lv_obj_t *parent)
 	lv_ddlist_set_draw_arrow(ddlist_bpmp, true);
 	// Widen the box to prevent clipping
 	lv_ddlist_set_options(ddlist_bpmp,
-		"408 MHz (Normal)   \n"
-		"544 MHz (High)   \n"
-		"563 MHz (High2)   \n"
-		"576 MHz (Super)   \n"
-		"589 MHz (Hyper)   \n"
-		"608 MHz (Unsafe!)   ");
+		"408 MHz (기본)   \n"
+		"544 MHz (높음)   \n"
+		"563 MHz (높음2)   \n"
+		"576 MHz (매우 높음)   \n"
+		"589 MHz (최고)   \n"
+		"608 MHz (위험!)   ");
 
 	// Select the clock
 	u32 bpmp_sel = 4;
@@ -2278,8 +2278,8 @@ static void _create_tab_options_advanced(lv_theme_t *th, lv_obj_t *parent)
 	lv_obj_t *label_bpmp_hint = lv_label_create(h2, NULL);
 	lv_label_set_recolor(label_bpmp_hint, true);
 	lv_label_set_static_text(label_bpmp_hint,
-		"BPMP clock applied on Nyx boot.\n"
-		"#FF8000 608 MHz may be unstable, use at your own risk.#");
+		"Nyx 시작 시 적용되는 BPMP 클럭입니다.\n"
+		"#FF8000 608 MHz는 불안정할 수 있으니 사용에 주의하세요.#");
 	lv_obj_set_style(label_bpmp_hint, &hint_small_style);
 	lv_obj_align(label_bpmp_hint, label_bpmp, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 2);
 
@@ -2296,7 +2296,7 @@ static void _create_tab_options_advanced(lv_theme_t *th, lv_obj_t *parent)
 	lv_label_set_static_text(label_sep, "");
 
 	label_txt = lv_label_create(h3, NULL);
-	lv_label_set_static_text(label_txt, "Refresh Rate");
+	lv_label_set_static_text(label_txt, "주사율");
 	lv_obj_set_style(label_txt, th->label.prim);
 	lv_obj_align(label_txt, label_sep, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI / 4, -LV_DPI * 3 / 10);
 
@@ -2315,8 +2315,8 @@ static void _create_tab_options_advanced(lv_theme_t *th, lv_obj_t *parent)
 	lv_obj_t *label_rate_hint = lv_label_create(h3, NULL);
 	lv_label_set_recolor(label_rate_hint, true);
 	lv_label_set_static_text(label_rate_hint,
-		"Panel refresh rate, 60 Hz is stock.\n"
-		"#FF8000 Above 60 Hz is not supported by every console.#");
+		"패널 주사율입니다. 기본값은 60 Hz입니다.\n"
+		"#FF8000 60 Hz 초과는 모든 기기에서 지원되지 않습니다.#");
 	lv_obj_set_style(label_rate_hint, &hint_small_style);
 	lv_obj_align(label_rate_hint, btn_rate, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI / 4, LV_DPI / 12);
 
@@ -2333,7 +2333,7 @@ static void _create_tab_options_advanced(lv_theme_t *th, lv_obj_t *parent)
 	lv_label_set_static_text(label_sep, "");
 
 	label_txt = lv_label_create(h4, NULL);
-	lv_label_set_static_text(label_txt, "Tests");
+	lv_label_set_static_text(label_txt, "테스트");
 	lv_obj_set_style(label_txt, th->label.prim);
 	lv_obj_align(label_txt, label_sep, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI / 4, -LV_DPI * 3 / 10);
 
@@ -2345,15 +2345,15 @@ static void _create_tab_options_advanced(lv_theme_t *th, lv_obj_t *parent)
 	lv_obj_t *btn_disp_timing = lv_btn_create(h4, NULL);
 	lv_obj_t *label_btn_disp = lv_label_create(btn_disp_timing, NULL);
 	lv_btn_set_fit(btn_disp_timing, true, true);
-	lv_label_set_static_text(label_btn_disp, SYMBOL_REFRESH" Display Timing");
+	lv_label_set_static_text(label_btn_disp, SYMBOL_REFRESH" 디스플레이 타이밍");
 	lv_obj_align(btn_disp_timing, line_sep, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI / 4, LV_DPI / 8);
 	lv_btn_set_action(btn_disp_timing, LV_BTN_ACTION_CLICK, _display_timing_action);
 
 	lv_obj_t *label_disp_hint = lv_label_create(h4, NULL);
 	lv_label_set_recolor(label_disp_hint, true);
 	lv_label_set_static_text(label_disp_hint,
-		"Times the display controller's frames.\n"
-		"#C7EA46 Measures the controller, not the panel.#");
+		"디스플레이 컨트롤러의 프레임 시간을 측정합니다.\n"
+		"#C7EA46 패널이 아닌 컨트롤러를 측정합니다.#");
 	lv_obj_set_style(label_disp_hint, &hint_small_style);
 	lv_obj_align(label_disp_hint, btn_disp_timing, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI / 4, LV_DPI / 12);
 
@@ -2380,8 +2380,8 @@ void create_tab_options(lv_theme_t *th, lv_obj_t *parent)
 	lv_tabview_set_sliding(tv, false);
 	lv_tabview_set_btns_pos(tv, LV_TABVIEW_BTNS_POS_BOTTOM);
 
-	lv_obj_t *tab1 = lv_tabview_add_tab(tv, "General");
-	lv_obj_t *tab2 = lv_tabview_add_tab(tv, "Advanced");
+	lv_obj_t *tab1 = lv_tabview_add_tab(tv, "일반");
+	lv_obj_t *tab2 = lv_tabview_add_tab(tv, "고급");
 
 	lv_obj_t *line_sep = lv_line_create(tv, NULL);
 	static const lv_point_t line_pp[] = { {0, 0}, { 0, LV_DPI / 4} };

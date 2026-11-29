@@ -529,7 +529,7 @@ static uint32_t lv_txt_utf8_next(const char * txt, uint32_t * i)
         if((txt[*i] & 0xE0) == 0xC0) {
             result = (uint32_t)(txt[*i] & 0x1F) << 6;
             (*i)++;
-            if((txt[*i] & 0xC0) != 0x80) return 0;  /*Invalid UTF-8 code*/
+            if((txt[*i] & 0xC0) != 0x80) return '?';  /*Invalid UTF-8 code. Show '?' instead of ending the text (e.g. CP850 file names).*/
             result += (txt[*i] & 0x3F);
             (*i)++;
         }
@@ -538,11 +538,11 @@ static uint32_t lv_txt_utf8_next(const char * txt, uint32_t * i)
             result = (uint32_t)(txt[*i] & 0x0F) << 12;
             (*i)++;
 
-            if((txt[*i] & 0xC0) != 0x80) return 0;  /*Invalid UTF-8 code*/
+            if((txt[*i] & 0xC0) != 0x80) return '?';  /*Invalid UTF-8 code. Show '?' instead of ending the text (e.g. CP850 file names).*/
             result += (uint32_t)(txt[*i] & 0x3F) << 6;
             (*i)++;
 
-            if((txt[*i] & 0xC0) != 0x80) return 0;  /*Invalid UTF-8 code*/
+            if((txt[*i] & 0xC0) != 0x80) return '?';  /*Invalid UTF-8 code. Show '?' instead of ending the text (e.g. CP850 file names).*/
             result += (txt[*i] & 0x3F);
             (*i)++;
         }
@@ -551,19 +551,20 @@ static uint32_t lv_txt_utf8_next(const char * txt, uint32_t * i)
             result = (uint32_t)(txt[*i] & 0x07) << 18;
             (*i)++;
 
-            if((txt[*i] & 0xC0) != 0x80) return 0;  /*Invalid UTF-8 code*/
+            if((txt[*i] & 0xC0) != 0x80) return '?';  /*Invalid UTF-8 code. Show '?' instead of ending the text (e.g. CP850 file names).*/
             result += (uint32_t)(txt[*i] & 0x3F) << 12;
             (*i)++;
 
-            if((txt[*i] & 0xC0) != 0x80) return 0;  /*Invalid UTF-8 code*/
+            if((txt[*i] & 0xC0) != 0x80) return '?';  /*Invalid UTF-8 code. Show '?' instead of ending the text (e.g. CP850 file names).*/
             result += (uint32_t)(txt[*i] & 0x3F) << 6;
             (*i)++;
 
-            if((txt[*i] & 0xC0) != 0x80) return 0;  /*Invalid UTF-8 code*/
+            if((txt[*i] & 0xC0) != 0x80) return '?';  /*Invalid UTF-8 code. Show '?' instead of ending the text (e.g. CP850 file names).*/
             result += txt[*i] & 0x3F;
             (*i)++;
         } else {
             (*i)++; /*Not UTF-8 char. Go the next.*/
+            result = '?';
         }
     }
     return result;

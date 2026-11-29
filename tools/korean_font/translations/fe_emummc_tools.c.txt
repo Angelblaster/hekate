@@ -1,0 +1,67 @@
+# emummc.ini contents stay English.
+< #96FF00 SD Card free space:# %d MiB\n#96FF00 Total size:# %d MiB\n\n
+> #96FF00 SD 카드 남은 공간:# %d MiB\n#96FF00 전체 크기:# %d MiB\n\n
+< \n#FFDD00 Not enough free space for file based emuMMC!#\n
+> \n#FFDD00 파일 방식 emuMMC를 위한 공간이 부족합니다!#\n
+< #96FF00 Filepath:#\n%s\n#96FF00 Filename:# #FF8000 %s#
+> #96FF00 경로:#\n%s\n#96FF00 파일 이름:# #FF8000 %s#
+< \n#FF0000 Error (%d) while creating#\n#FFDD00 %s#\n
+> \n#FF0000 생성 중 오류 (%d)#\n#FFDD00 %s#\n
+< \n#FFDD00 The emuMMC was cancelled!#\n
+> \n#FFDD00 emuMMC 작업이 취소되었습니다!#\n
+< \n#FFDD00 Error reading %d blocks @ LBA %08X,#\n
+> \n#FFDD00 %d개 블록 읽기 오류 @ LBA %08X,#\n
+< #FFDD00 from eMMC (try %d). #
+> #FFDD00 eMMC (시도 %d). #
+< #FF0000 Aborting...#\nPlease try again...\n
+> #FF0000 중단합니다...#\n다시 시도해 주세요...\n
+< #FFDD00 Retrying...#
+> #FFDD00 다시 시도 중...#
+< \n#FF0000 Fatal error (%d) when writing to SD Card#\nPlease try again...\n
+> \n#FF0000 SD 카드 쓰기 중 치명적 오류 (%d)#\n다시 시도해 주세요...\n
+< #FFDD00 Failed to init SD!#
+> #FFDD00 SD 초기화 실패!#
+< Checking for available free space...
+> 남은 공간 확인 중...
+< #FFDD00 Failed to init eMMC!#
+> #FFDD00 eMMC 초기화 실패!#
+< #00DDFF %02d: %s#\n#00DDFF Range: 0x%08X - 0x%08X#\n\n
+> #00DDFF %02d: %s#\n#00DDFF 범위: 0x%08X - 0x%08X#\n\n
+< #FFDD00 Failed!#\n
+> #FFDD00 실패!#\n
+< Done!\n
+> 완료!\n
+< Time taken: %dm %ds.\nFinished!
+> 소요 시간: %d분 %d초.\n완료!
+< Time taken: %dm %ds.
+> 소요 시간: %d분 %d초.
+< #96FF00 Base folder:#\n%s\n#96FF00 Partition offset:# #FF8000 0x%08X#
+> #96FF00 기본 폴더:#\n%s\n#96FF00 파티션 오프셋:# #FF8000 0x%08X#
+< \n#FFDD00 USER partition not found!#\n
+> \n#FFDD00 USER 파티션을 찾지 못했습니다!#\n
+< \n#FFDD00 emuMMC creation was cancelled!#\n
+> \n#FFDD00 emuMMC 생성이 취소되었습니다!#\n
+< \n#FFDD00 Error reading %d blocks @LBA %08X,#\n
+> \n#FFDD00 %d개 블록 읽기 오류 @LBA %08X,#\n
+< #FFDD00 Retrying...#\n
+> #FFDD00 다시 시도 중...#\n
+< \n#FFDD00 Error writing %d blocks @LBA %08X,#\n
+> \n#FFDD00 %d개 블록 쓰기 오류 @LBA %08X,#\n
+< #FFDD00 to SD (try %d). #
+> #FFDD00 SD (시도 %d). #
+< Formatting USER...{SP}
+> USER 포맷 중...{SP}
+< #FF0000 Failed (%d)!#\nPlease try again...\n
+> #FF0000 실패 (%d)!#\n다시 시도해 주세요...\n
+< Writing new GPT...{SP}
+> 새 GPT 쓰는 중...{SP}
+< \n#FF0000 No USER partition...#\nPlease try again...\n
+> \n#FF0000 USER 파티션이 없습니다...#\n다시 시도해 주세요...\n
+< \222Close
+> \222닫기
+< #C7EA46 BIS Keys Generation#
+> #C7EA46 BIS 키 생성#
+< #FFDD00 BIS keys validation failed!#\n
+> #FFDD00 BIS 키 검증 실패!#\n
+< #FFDD00 For formatting USER partition,#\n#FFDD00 BIS keys are needed!#\n
+> #FFDD00 USER 파티션을 포맷하려면#\n#FFDD00 BIS 키가 필요합니다!#\n

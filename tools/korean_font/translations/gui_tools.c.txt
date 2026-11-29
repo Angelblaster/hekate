@@ -1,0 +1,224 @@
+# AutoRCM toggle label ("  AutoRCM #00FFC9   ON #") stays English: its ON/OFF suffix is cut by byte length.
+# "  Backup eMMC" must match gui_emmc_tools.c.
+< \222OK
+> \222확인
+< AutoRCM is now #C7EA46 ENABLED!#\n\n
+> AutoRCM이 #C7EA46 활성화되었습니다!#\n\n
+< You can now automatically enter RCM by only pressing #FF8000 POWER#.\n
+> 이제 #FF8000 전원# 버튼만 눌러도 자동으로 RCM에 진입합니다.\n
+< Use the AutoRCM button here again if you want to remove it later on.
+> 나중에 해제하려면 이 AutoRCM 버튼을 다시 누르세요.
+< AutoRCM is now #FF8000 DISABLED!#\n\n
+> AutoRCM이 #FF8000 비활성화되었습니다!#\n\n
+< The boot process is now normal and you need the #FF8000 VOL+# + #FF8000 HOME# (jig) combo to enter RCM.\n
+> 이제 일반 부팅이며, RCM 진입에는 #FF8000 VOL+# + #FF8000 HOME#(지그) 조합이 필요합니다.\n
+< \262Close
+> \262닫기
+< \222Close
+> \222닫기
+< #FF8000 HID Emulation#\n\n#C7EA46 Device:#{SP}
+> #FF8000 HID 에뮬레이션#\n\n#C7EA46 장치:#{SP}
+< Gamepad
+> 게임패드
+< Touchpad
+> 터치패드
+< Note: To end it, press #C7EA46 L3# + #C7EA46 HOME# or remove the cable.
+> 참고: 종료하려면 #C7EA46 L3# + #C7EA46 HOME#을 누르거나 케이블을 분리하세요.
+< #FF8000 USB Mass Storage#\n\n#C7EA46 Device:#{SP}
+> #FF8000 USB 대용량 저장장치#\n\n#C7EA46 장치:#{SP}
+< SD Card
+> SD 카드
+< Note: To end it, #C7EA46 safely eject# from inside the OS.\n
+> 참고: 종료하려면 OS에서 #C7EA46 안전하게 꺼내기#를 하세요.\n
+<        #FFDD00 DO NOT remove the cable!#
+>        #FFDD00 케이블을 분리하지 마세요!#
+<        #FFDD00 If it's not mounted, you might need to remove the cable!#
+>        #FFDD00 마운트되지 않았다면 케이블을 분리해야 할 수 있습니다!#
+< Note: To end it, #C7EA46 safely eject# from inside the OS\n
+> 참고: 종료하려면 OS에서 #C7EA46 안전하게 꺼내기#를 하거나\n
+<        or by removing the cable!#
+>        케이블을 분리하세요!#
+< #FF8000 USB Mass Storage#\n\n#FFFF00 Error mounting SD Card!#
+> #FF8000 USB 대용량 저장장치#\n\n#FFFF00 SD 카드 마운트 오류!#
+< #FF8000 USB Mass Storage#\n\n#FFFF00 No emuMMC found active!#
+> #FF8000 USB 대용량 저장장치#\n\n#FFFF00 활성화된 emuMMC가 없습니다!#
+< #FF8000 USB Mass Storage#\n\n#FFFF00 Active emuMMC is not partition based!#
+> #FF8000 USB 대용량 저장장치#\n\n#FFFF00 활성 emuMMC가 파티션 방식이 아닙니다!#
+<  USB Tools
+>  USB 도구
+< USB Mass Storage
+> USB 대용량 저장장치
+<   SD Card
+>   SD 카드
+< Allows you to mount the SD Card to a PC/Phone.\n
+> SD 카드를 PC/휴대폰에 마운트합니다.\n
+< #C7EA46 All operating systems are supported. Access is# #FF8000 Read/Write.#
+> #C7EA46 모든 운영체제를 지원합니다. 접근 권한:# #FF8000 읽기/쓰기.#
+< Allows you to mount the eMMC/emuMMC.\n
+> eMMC/emuMMC를 마운트합니다.\n
+< #C7EA46 Default access is# #FF8000 read-only.#
+> #C7EA46 기본 접근 권한:# #FF8000 읽기 전용.#
+<  Read-Only
+>  읽기 전용
+< USB Input Devices
+> USB 입력 장치
+<   Gamepad
+>   게임패드
+< Plug-in the Joy-Con and convert the device\n
+> 조이콘을 연결하여 기기를\n
+< into a gamepad for PC or Phone.\n
+> PC나 휴대폰용 게임패드로 사용합니다.\n
+< #C7EA46 Needs both Joy-Con in order to function.#
+> #C7EA46 조이콘 두 개가 모두 필요합니다.#
+<   Touchpad
+>   터치패드
+< Control the PC via the device\'s touchscreen.\n
+> 기기의 터치스크린으로 PC를 조작합니다.\n
+< #C7EA46 Two fingers tap acts like a# #FF8000 Right click##C7EA46 .#\n
+> #C7EA46 두 손가락 탭은# #FF8000 오른쪽 클릭##C7EA46 으로 동작합니다.#\n
+<  Fix Archive Bit (All folders)
+>  아카이브 비트 수정 (모든 폴더)
+< #FFDD00 Failed to init SD!#
+> #FFDD00 SD 초기화 실패!#
+< #00DDFF Traversing all SD card files!#\nThis may take some time...
+> #00DDFF SD 카드의 모든 파일을 검사 중입니다!#\n시간이 걸릴 수 있습니다...
+< #96FF00 Done! No change was needed.#
+> #96FF00 완료! 변경할 항목이 없습니다.#
+< #96FF00 Done! Archive bits fixed:# #FF8000 %d unset and %d set!#
+> #96FF00 완료! 아카이브 비트 수정:# #FF8000 %d개 해제, %d개 설정!#
+< \n\n#FFDD00 Errors: folder accesses: %d, arc bit fixes: %d!#\n
+> \n\n#FFDD00 오류: 폴더 접근 %d건, 아카이브 비트 수정 %d건!#\n
+< #FFDD00 Filesystem should be checked for errors.#
+> #FFDD00 파일 시스템 오류 검사가 필요합니다.#
+< #FF8000 Don't touch the screen!#\n\nThe tuning process will start in{SP}
+> #FF8000 화면을 만지지 마세요!#\n\n보정이 시작되기까지{SP}
+< #FFDD00 Warning: Only run this if you really have issues!#\n\n
+> #FFDD00 경고: 실제로 문제가 있을 때만 실행하세요!#\n\n
+< Press #FF8000 POWER# to Continue.\nPress #FF8000 VOL# to abort.
+> 계속하려면 #FF8000 전원#을 누르세요.\n취소하려면 #FF8000 볼륨#을 누르세요.
+< %d seconds...
+> %d초...
+< #FFFF00 ITO Test:{SP}
+> #FFFF00 ITO 테스트:{SP}
+< Unknown
+> 알 수 없음
+< #FFFF00 The touchscreen calibration failed!
+> #FFFF00 터치스크린 보정에 실패했습니다!
+< #C7EA46 The touchscreen calibration finished!
+> #C7EA46 터치스크린 보정이 완료되었습니다!
+<  Dump package1/2
+>  package1/2 덤프
+< #FFDD00 Failed to init eMMC!#
+> #FFDD00 eMMC 초기화 실패!#
+< #00DDFF Found %s pkg1 ('%s')#\n\n
+> #00DDFF %s pkg1 발견 ('%s')#\n\n
+< Main
+> 메인
+< Safe
+> 세이프
+< #FFDD00 Unknown pkg1 version!#
+> #FFDD00 알 수 없는 pkg1 버전!#
+< \nEncrypted pkg1 extracted to pkg1_enc.bin
+> \n암호화된 pkg1을 pkg1_enc.bin으로 추출했습니다.
+< #FFDD00 Pkg1 decryption failed!#\n
+> #FFDD00 Pkg1 복호화 실패!#\n
+< #FFDD00 Is BEK missing?#\n
+> #FFDD00 BEK가 없나요?#\n
+< Package1 extracted to pkg1_decr.bin\n
+> Package1을 pkg1_decr.bin으로 추출했습니다.\n
+< NX Bootloader extracted to nxloader.bin\n
+> NX Bootloader를 nxloader.bin으로 추출했습니다.\n
+< Secure Monitor extracted to secmon.bin\n
+> Secure Monitor를 secmon.bin으로 추출했습니다.\n
+< Warmboot extracted to warmboot.bin\n\n
+> Warmboot를 warmboot.bin으로 추출했습니다.\n\n
+< #FFDD00 Pkg2 decryption failed!#
+> #FFDD00 Pkg2 복호화 실패!#
+< \npkg2 encrypted extracted to pkg2_encr.bin\n
+> \n암호화된 pkg2를 pkg2_encr.bin으로 추출했습니다.\n
+< Package2 extracted to pkg2_decr.bin\n
+> Package2를 pkg2_decr.bin으로 추출했습니다.\n
+< Kernel extracted to kernel.bin\n
+> Kernel을 kernel.bin으로 추출했습니다.\n
+< #FFDD00 Failed to dump INI1 and kips!#\n
+> #FFDD00 INI1 및 kip 덤프 실패!#\n
+< INI1 extracted to ini1.bin\n
+> INI1을 ini1.bin으로 추출했습니다.\n
+< - Extracted %s.kip1\n
+> - %s.kip1 추출 완료\n
+< Backup & Restore
+> 백업 및 복원
+<   Backup eMMC
+>   eMMC 백업
+< Allows you to backup eMMC/emuMMC partitions individually\n
+> eMMC/emuMMC 파티션을 개별로 또는 전체 RAW 이미지로\n
+< or as a whole raw image to the SD card.\n
+> SD 카드에 백업합니다.\n
+< #C7EA46 Supports SD cards from# #FF8000 4GB# #C7EA46 and up.{SP}#
+> #C7EA46 지원 SD 카드:# #FF8000 4GB# #C7EA46 이상,{SP}#
+< #FF8000 FAT32# #C7EA46 and ##FF8000 exFAT##C7EA46 .#
+> #FF8000 FAT32# #C7EA46 및 ##FF8000 exFAT##C7EA46 .#
+<   Restore eMMC
+>   eMMC 복원
+< Allows you to restore eMMC/emuMMC partitions individually\n
+> eMMC/emuMMC 파티션을 개별로 또는 전체 RAW 이미지로\n
+< or as a whole raw image from the SD card.\n
+> SD 카드에서 복원합니다.\n
+< SD Partitions & USB
+> SD 파티션 및 USB
+<   Partition SD Card
+>   SD 카드 파티션 나누기
+< Allows you to partition the SD Card for using it with #C7EA46 emuMMC#,\n
+> SD 카드 파티션을 나눠 #C7EA46 emuMMC#,\n
+< #C7EA46 Android# and #C7EA46 Linux#. You can also flash Linux and Android.\n
+> #C7EA46 Android#, #C7EA46 Linux#에 사용합니다. Linux와 Android 설치도 가능합니다.\n
+< #C7EA46 USB mass storage#, #C7EA46 gamepad# and other USB tools.\n
+> #C7EA46 USB 대용량 저장장치#, #C7EA46 게임패드# 등 USB 도구입니다.\n
+< Mass storage can mount SD, eMMC and emuMMC. The\n
+> 대용량 저장장치로 SD, eMMC, emuMMC를 마운트할 수 있고\n
+< gamepad transforms the Switch into an input device.#
+> 게임패드는 스위치를 입력 장치로 바꿔 줍니다.#
+< Misc
+> 기타
+<   Fix Archive Bit
+>   아카이브 비트 수정
+< Allows you to fix the archive bit for all folders including the\n
+> 루트와 emuMMC \'Nintendo\' 폴더를 포함한 모든 폴더의\n
+< root and emuMMC \'Nintendo\' folders.\n
+> 아카이브 비트를 수정합니다.\n
+< #C7EA46 It sets the archive bit to folders named with ##FF8000 .[ext]#\n
+> #C7EA46 이름이 다음 형식인 폴더에 아카이브 비트를 설정: ##FF8000 .[ext]#\n
+< #FF8000 Use that option when you have corruption messages.#
+> #FF8000 손상 관련 메시지가 나올 때 사용하세요.#
+<   Calibrate Touchscreen
+>   터치스크린 보정
+< Allows you to calibrate the touchscreen module.\n
+> 터치스크린 모듈을 보정합니다.\n
+< #FF8000 This can fix any issues with touchscreen in Nyx and HOS.#
+> #FF8000 Nyx와 HOS의 터치스크린 문제를 해결할 수 있습니다.#
+< Others
+> 기타 도구
+< Allows you to enter RCM without using #C7EA46 VOL+# & #C7EA46 HOME# (jig).\n
+> #C7EA46 VOL+# & #C7EA46 HOME#(지그) 없이 RCM에 진입할 수 있습니다.\n
+< #FF8000 It can restore all versions of AutoRCM whenever requested.#\n
+> #FF8000 모든 버전의 AutoRCM을 언제든 원래대로 되돌릴 수 있습니다.#\n
+< #FF3C28 This corrupts the BCT and you can't boot without a custom#\n
+> #FF3C28 BCT를 손상시키므로 커스텀 부트로더 없이는#\n
+< #FF3C28 bootloader.#
+> #FF3C28 부팅할 수 없습니다.#
+<  #FF8000 This is disabled because this unit is patched!#
+>  #FF8000 패치된 기기라서 비활성화되었습니다!#
+<   Dump Package1/2
+>   Package1/2 덤프
+< Allows you to dump and decrypt pkg1 and pkg2 and further\n
+> pkg1과 pkg2를 덤프 및 복호화하고 각 구성 요소로\n
+< split it up into their individual parts. It also dumps the kip1.
+> 분리합니다. kip1도 함께 덤프합니다.
+< eMMC{SP}
+> eMMC{SP}
+<  SD Partitions{SP}
+>  SD 파티션{SP}
+< Arch bit{SP}
+> 아카이브 비트{SP}
+<  Touch{SP}
+>  터치{SP}

@@ -81,6 +81,20 @@ void lv_font_builtin_init(void)
 #endif
 #endif
 
+    /*Korean (Hangul) extensions. Appended after the symbol fonts so
+      ubuntu_mono (which shares hekate_symbol_20) gets Hangul too.*/
+#if USE_KOREAN_FONT != 0
+    if (lv_font_korean_available())
+    {
+#if USE_INTERUI_20 != 0
+        lv_font_add(&korean_20, &interui_20);
+#endif
+#if USE_INTERUI_30 != 0
+        lv_font_add(&korean_30, &interui_30);
+#endif
+    }
+#endif
+
 	/*MONO 12*/
 #if USE_UBUNTU_MONO != 0
 	lv_font_add(&ubuntu_mono, NULL);

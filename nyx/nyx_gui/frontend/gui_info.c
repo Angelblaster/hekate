@@ -41,7 +41,7 @@ static lv_res_t _create_window_dump_done(int error, char *dump_filenames)
 	lv_obj_set_style(dark_bg, &mbox_darken);
 	lv_obj_set_size(dark_bg, LV_HOR_RES, LV_VER_RES);
 
-	static const char * mbox_btn_map[] = { "\251", "\222OK", "\251", "" };
+	static const char * mbox_btn_map[] = { "\251", "\222확인", "\251", "" };
 	lv_obj_t * mbox = lv_mbox_create(dark_bg, NULL);
 	lv_mbox_set_recolor_text(mbox, true);
 	lv_obj_set_width(mbox, LV_HOR_RES / 9 * 5);
@@ -49,11 +49,11 @@ static lv_res_t _create_window_dump_done(int error, char *dump_filenames)
 	char *txt_buf = (char *)malloc(SZ_4K);
 
 	if (error)
-		s_printf(txt_buf, "#FFDD00 Failed to dump to# %s#FFDD00 !#\nError: %d", dump_filenames, error);
+		s_printf(txt_buf, "#FFDD00 덤프 실패:# %s#FFDD00 !#\n오류: %d", dump_filenames, error);
 	else
 	{
 		char *sn = emmcsn_path_impl(NULL, NULL, NULL, NULL);
-		s_printf(txt_buf, "Dumping to SD card finished!\nFiles: #C7EA46 backup/%s/dumps/#\n%s", sn, dump_filenames);
+		s_printf(txt_buf, "SD 카드로 덤프를 마쳤습니다!\n파일 위치: #C7EA46 backup/%s/dumps/#\n%s", sn, dump_filenames);
 	}
 	lv_mbox_set_text(mbox, txt_buf);
 	free(txt_buf);
@@ -252,12 +252,12 @@ static lv_res_t _create_mbox_cal0(lv_obj_t *btn)
 	lv_obj_set_style(dark_bg, &mbox_darken);
 	lv_obj_set_size(dark_bg, LV_HOR_RES, LV_VER_RES);
 
-	static const char * mbox_btn_map[] = { "\251", "\222Dump", "\222Close", "\251", "" };
+	static const char * mbox_btn_map[] = { "\251", "\222덤프", "\222닫기", "\251", "" };
 	lv_obj_t * mbox = lv_mbox_create(dark_bg, NULL);
 	lv_mbox_set_recolor_text(mbox, true);
 	lv_obj_set_width(mbox, LV_HOR_RES / 9 * 5);
 
-	lv_mbox_set_text(mbox, "#C7EA46 CAL0 Info#");
+	lv_mbox_set_text(mbox, "#C7EA46 CAL0 정보#");
 
 	char *txt_buf = (char *)malloc(SZ_16K);
 	txt_buf[0] = 0;
@@ -276,13 +276,13 @@ static lv_res_t _create_mbox_cal0(lv_obj_t *btn)
 	// Check result. Don't error if hash doesn't match.
 	if (cal0_res == 1)
 	{
-		lv_label_set_text(lb_desc, "#FFDD00 Failed to init eMMC!#");
+		lv_label_set_text(lb_desc, "#FFDD00 eMMC 초기화 실패!#");
 
 		goto out;
 	}
 	else if (cal0_res == 2)
 	{
-		lv_label_set_text(lb_desc, "#FFDD00 CAL0 is corrupt or wrong keys!#\n");
+		lv_label_set_text(lb_desc, "#FFDD00 CAL0이 손상되었거나 키가 잘못되었습니다!#\n");
 		goto out;
 	}
 
@@ -292,13 +292,13 @@ static lv_res_t _create_mbox_cal0(lv_obj_t *btn)
 	se_sha_hash_256_oneshot(hash, (u8 *)&cal0->cfg_id1, cal0->body_size);
 
 	s_printf(txt_buf,
-		"#FF8000 CAL0 Version:#      %d\n"
-		"#FF8000 Update Count:#      %d\n"
-		"#FF8000 Serial Number:#     %s\n"
+		"#FF8000 CAL0 버전:#        %d\n"
+		"#FF8000 업데이트 횟수:#    %d\n"
+		"#FF8000 시리얼 번호:#      %s\n"
 		"#FF8000 WLAN MAC:#          %02X:%02X:%02X:%02X:%02X:%02X\n"
 		"#FF8000 Bluetooth MAC:#     %02X:%02X:%02X:%02X:%02X:%02X\n"
-		"#FF8000 Battery LOT:#       %s (%d)\n"
-		"#FF8000 LCD Vendor:#        ",
+		"#FF8000 배터리 LOT:#       %s (%d)\n"
+		"#FF8000 LCD 제조사:#        ",
 		cal0->version, cal0->update_cnt, cal0->serial_number,
 		cal0->wlan_mac[0], cal0->wlan_mac[1], cal0->wlan_mac[2], cal0->wlan_mac[3], cal0->wlan_mac[4], cal0->wlan_mac[5],
 		cal0->bd_mac[0], cal0->bd_mac[1], cal0->bd_mac[2], cal0->bd_mac[3], cal0->bd_mac[4], cal0->bd_mac[5],
@@ -354,15 +354,15 @@ static lv_res_t _create_mbox_cal0(lv_obj_t *btn)
 	}
 
 	s_printf(txt_buf + strlen(txt_buf),
-		" (%06X)\n#FF8000 Touch Vendor:#      %d\n"
-		"#FF8000 IMU Type/Mount:#    %d / %d\n"
-		"#FF8000 Stick L/R Type:#    %02X / %02X\n",
+		" (%06X)\n#FF8000 터치 제조사:#      %d\n"
+		"#FF8000 IMU 종류/장착:#    %d / %d\n"
+		"#FF8000 스틱 L/R 종류:#    %02X / %02X\n",
 		cal0->lcd_vendor, cal0->touch_ic_vendor_id,
 		cal0->console_6axis_sensor_type, cal0->console_6axis_sensor_mount_type,
 		cal0->analog_stick_type_l, cal0->analog_stick_type_r);
 
 	bool valid_cal0 = !memcmp(hash, cal0->body_sha256, 0x20);
-	s_printf(txt_buf + strlen(txt_buf), "#FF8000 SHA256 Hash Match:# %s", valid_cal0 ? "Pass" : "Failed");
+	s_printf(txt_buf + strlen(txt_buf), "#FF8000 SHA256 해시 일치:# %s", valid_cal0 ? "Pass" : "Failed");
 
 	lv_label_set_text(lb_desc, txt_buf);
 
@@ -548,9 +548,9 @@ static lv_res_t _create_window_hw_info_status(lv_obj_t *btn)
 {
 	u32 uptime_s = get_tmr_s();
 
-	lv_obj_t *win = nyx_create_standard_window(SYMBOL_CHIP" HW & Fuses Info", _action_win_hw_info_status_close);
-	lv_win_add_btn(win, NULL, SYMBOL_DOWNLOAD" Dump fuses", _fuse_dump_window_action);
-	lv_win_add_btn(win, NULL, SYMBOL_INFO" CAL0 Info", _create_mbox_cal0);
+	lv_obj_t *win = nyx_create_standard_window(SYMBOL_CHIP" 하드웨어 및 퓨즈 정보", _action_win_hw_info_status_close);
+	lv_win_add_btn(win, NULL, SYMBOL_DOWNLOAD" 퓨즈 덤프", _fuse_dump_window_action);
+	lv_win_add_btn(win, NULL, SYMBOL_INFO" CAL0 정보", _create_mbox_cal0);
 
 	lv_obj_t *desc = lv_cont_create(win, NULL);
 	lv_obj_set_size(desc, LV_HOR_RES / 2 / 5 * 2, LV_VER_RES - (LV_DPI * 11 / 7) - 5);
@@ -574,27 +574,27 @@ static lv_res_t _create_window_hw_info_status(lv_obj_t *btn)
 		"#FF8000 SoC:#\n"
 		"#FF8000 SKU:#\n"
 		"#FF8000 DRAM ID:#\n"
-		"#FF8000 Burnt Fuses (ODM 7/6):#\n"
-		"ODM Fields (4/6/7):\n"
-		"Secure Boot Key (SBK):\n"
-		"Device Key (DK):\n"
-		"Public Key (PK SHA256):\n\n"
-		"HOS Keygen Revision:\n"
-		"USB Controller (BROM):\n"
-		"Final Test Revision:\n"
-		"Chip Probing Revision:\n"
-		"BootROM Revision:\n\n"
+		"#FF8000 소모된 퓨즈 (ODM 7/6):#\n"
+		"ODM 필드 (4/6/7):\n"
+		"보안 부팅 키 (SBK):\n"
+		"디바이스 키 (DK):\n"
+		"공개 키 (PK SHA256):\n\n"
+		"HOS 키 생성 리비전:\n"
+		"USB 컨트롤러 (BROM):\n"
+		"최종 테스트 리비전:\n"
+		"칩 프로빙 리비전:\n"
+		"BootROM 리비전:\n\n"
 		"#FF8000 CPU/GPU/SoC Speedo:#\n"
 		"CPU/GPU/SoC IDDQ:\n"
 		"CPU Speedo 1:\n"
 		"SoC Speedo 2:\n\n"
-		"Product Code:\n"
-		"Vendor Code:\n"
-		"FAB/LOT Code:\n"
-		"Wafer ID:\n"
-		"X Coordinate:\n"
-		"Y Coordinate:\n\n"
-		"Uptime:"
+		"제품 코드:\n"
+		"제조사 코드:\n"
+		"FAB/LOT 코드:\n"
+		"웨이퍼 ID:\n"
+		"X 좌표:\n"
+		"Y 좌표:\n\n"
+		"가동 시간:"
 	);
 
 	lv_obj_set_width(lb_desc, lv_obj_get_width(desc));
@@ -628,7 +628,7 @@ static lv_res_t _create_window_hw_info_status(lv_obj_t *btn)
 		sku = "Aula - Fric";
 		break;
 	default:
-		sku = "#FF8000 Unknown#";
+		sku = "#FF8000 알 수 없음#";
 		break;
 	}
 
@@ -654,7 +654,7 @@ static lv_res_t _create_window_hw_info_status(lv_obj_t *btn)
 			strcpy(dram_model, "Samsung K4FBE3D4HM-MGXX 8GB");
 			break;
 		default:
-			strcpy(dram_model, "#FF8000 Unknown#");
+			strcpy(dram_model, "#FF8000 알 수 없음#");
 			break;
 		}
 	}
@@ -718,7 +718,7 @@ static lv_res_t _create_window_hw_info_status(lv_obj_t *btn)
 			break;
 
 		default:
-			strcpy(dram_model, "#FF8000 Contact me!#");
+			strcpy(dram_model, "#FF8000 개발자에게 알려주세요!#");
 			break;
 		}
 	}
@@ -728,7 +728,7 @@ static lv_res_t _create_window_hw_info_status(lv_obj_t *btn)
 		((!h_cfg.t210b01 && dram_id_adj == LPDDR4_ICOSA_8GB_SAMSUNG_K4FBE3D4HM_MGXX) ||
 		 ( h_cfg.t210b01 && dram_id_adj == LPDDR4X_AULA_8GB_SAMSUNG_K4UBE3D4AA_MGCL))
 	   )
-		strcpy(dram_model, "#FF8000 Forced DRAM Config 8GB#");
+		strcpy(dram_model, "#FF8000 DRAM 8GB 강제 설정#");
 
 	// Count burnt fuses.
 	u8 burnt_fuses_7 = bit_count(fuse_read_odm(7));
@@ -740,7 +740,7 @@ static lv_res_t _create_window_hw_info_status(lv_obj_t *btn)
 	//! TODO: Update on anti-downgrade fuses change.
 	switch (burnt_fuses_hos)
 	{
-	case 0:  strcpy(fuses_hos_version, "#96FF00 Golden#");    break;
+	case 0:  strcpy(fuses_hos_version, "#96FF00 골든#");    break;
 	case 1:  strcpy(fuses_hos_version, "1.0.0");              break;
 	case 2:  strcpy(fuses_hos_version, "2.0.0 - 2.3.0");      break;
 	case 3:  strcpy(fuses_hos_version, "3.0.0");              break;
@@ -766,8 +766,8 @@ static lv_res_t _create_window_hw_info_status(lv_obj_t *btn)
 	case 23: strcpy(fuses_hos_version, "22.0.0 - 22.5.0");    break;
 	case 24: strcpy(fuses_hos_version, "23.0.0 - 23.0.1");    break;
 	case 25: strcpy(fuses_hos_version, "23.5.0+");            break;
-	case 64: strcpy(fuses_hos_version, "#FFD000 Overburnt#"); break;
-	default: strcpy(fuses_hos_version, "#FF8000 Unknown#");   break;
+	case 64: strcpy(fuses_hos_version, "#FFD000 과다 소모#"); break;
+	default: strcpy(fuses_hos_version, "#FF8000 알 수 없음#");   break;
 	}
 
 	u32 fab = FUSE(FUSE_OPT_FAB_CODE);
@@ -794,8 +794,8 @@ static lv_res_t _create_window_hw_info_status(lv_obj_t *btn)
 		FUSE(FUSE_PRIVATE_KEY3) == 0xFFFFFFFF &&
 		FUSE(FUSE_PRIVATE_KEY4) == 0xFFFFFFFF)
 	{
-		strcpy(sbk_key, "Can't be read (locked out)");
-		strcpy(dev_key, "Can't be read (locked out)");
+		strcpy(sbk_key, "읽을 수 없음 (잠김)");
+		strcpy(dev_key, "읽을 수 없음 (잠김)");
 	}
 	else
 	{
@@ -945,7 +945,7 @@ static lv_res_t _create_window_hw_info_status(lv_obj_t *btn)
 		strcat(txt_buf, "Micron");
 		break;
 	default:
-		s_printf(txt_buf + strlen(txt_buf), "#FF8000 Unknown# (%d)", ram_vendor.chip0.rank0_ch0);
+		s_printf(txt_buf + strlen(txt_buf), "#FF8000 알 수 없음# (%d)", ram_vendor.chip0.rank0_ch0);
 		break;
 	}
 	strcat(txt_buf, " #FF8000 |# ");
@@ -961,7 +961,7 @@ static lv_res_t _create_window_hw_info_status(lv_obj_t *btn)
 		strcat(txt_buf, "Micron");
 		break;
 	default:
-		s_printf(txt_buf + strlen(txt_buf), "#FF8000 Unknown# (%d)", ram_vendor.chip1.rank0_ch0);
+		s_printf(txt_buf + strlen(txt_buf), "#FF8000 알 수 없음# (%d)", ram_vendor.chip1.rank0_ch0);
 		break;
 	}
 
@@ -1048,7 +1048,7 @@ static lv_res_t _create_window_hw_info_status(lv_obj_t *btn)
 	if (touch_clone_oled)
 		display_id = 0x10000;
 
-	strcat(txt_buf, "#00DDFF Display Panel:#\n#FF8000 Model:# ");
+	strcat(txt_buf, "#00DDFF 디스플레이 패널:#\n#FF8000 모델:# ");
 
 	switch (display_id)
 	{
@@ -1083,7 +1083,7 @@ static lv_res_t _create_window_hw_info_status(lv_obj_t *btn)
 			strcat(txt_buf, "-???");
 			break;
 		default:
-			strcat(txt_buf, " #FFDD00 Contact me!#");
+			strcat(txt_buf, " #FFDD00 개발자에게 알려주세요!#");
 			break;
 		}
 		break;
@@ -1111,7 +1111,7 @@ static lv_res_t _create_window_hw_info_status(lv_obj_t *btn)
 			strcat(txt_buf, "??");
 			break;
 		default:
-			strcat(txt_buf, " #FFDD00 Contact me!#");
+			strcat(txt_buf, " #FFDD00 개발자에게 알려주세요!#");
 			break;
 		}
 		break;
@@ -1146,7 +1146,7 @@ static lv_res_t _create_window_hw_info_status(lv_obj_t *btn)
 		break;
 
 	case 0xCCCC:
-		strcat(txt_buf, "#FFDD00 Failed to get info!#");
+		strcat(txt_buf, "#FFDD00 정보를 가져오지 못했습니다!#");
 		break;
 
 	case 0x10000: // Custom ID for LCD OEM Clone for Switch OLED.
@@ -1169,7 +1169,7 @@ static lv_res_t _create_window_hw_info_status(lv_obj_t *btn)
 			strcat(txt_buf, "Samsung ");
 			break;
 		}
-		strcat(txt_buf, "Unknown #FFDD00 Contact me!#");
+		strcat(txt_buf, "알 수 없음 #FFDD00 개발자에게 알려주세요!#");
 		break;
 	}
 
@@ -1180,7 +1180,7 @@ static lv_res_t _create_window_hw_info_status(lv_obj_t *btn)
 	touch_fw_info_t touch_fw;
 	if (!touch_get_fw_info(&touch_fw))
 	{
-		strcat(txt_buf, "\n\n#00DDFF Touch Panel:#\n#FF8000 Model:# ");
+		strcat(txt_buf, "\n\n#00DDFF 터치 패널:#\n#FF8000 모델:# ");
 
 		touch_panel_info_t *touch_panel = touch_get_panel_vendor();
 		if (touch_clone_oled)
@@ -1189,7 +1189,7 @@ static lv_res_t _create_window_hw_info_status(lv_obj_t *btn)
 		{
 			if ((u8)touch_panel->idx == (u8)-2) // Touch panel not found, print gpios.
 			{
-				s_printf(txt_buf + strlen(txt_buf), "%2X%2X%2X #FFDD00 Contact me!#",
+				s_printf(txt_buf + strlen(txt_buf), "%2X%2X%2X #FFDD00 개발자에게 알려주세요!#",
 					touch_panel->gpio0, touch_panel->gpio1, touch_panel->gpio2);
 				touch_panel = NULL;
 			}
@@ -1197,7 +1197,7 @@ static lv_res_t _create_window_hw_info_status(lv_obj_t *btn)
 				strcat(txt_buf, touch_panel->vendor);
 		}
 		else
-			strcat(txt_buf, "#FFDD00 Error!#");
+			strcat(txt_buf, "#FFDD00 오류!#");
 
 		s_printf(txt_buf + strlen(txt_buf), "\n#FF8000 ID:# %02X.%02X.%02X.%02X (",
 			(touch_fw.fw_id >> 24) & 0xFF, (touch_fw.fw_id >> 16) & 0xFF, (touch_fw.fw_id >> 8) & 0xFF, touch_fw.fw_id & 0xFF);
@@ -1267,23 +1267,23 @@ static lv_res_t _create_window_hw_info_status(lv_obj_t *btn)
 			break;
 
 		default:
-			strcat(txt_buf, "#FF8000 Contact me#");
+			strcat(txt_buf, "#FF8000 개발자에게 알려주세요#");
 			break;
 		}
 
 		s_printf(txt_buf + strlen(txt_buf), " - %s)\n#FF8000 FTB ver:# %04X\n#FF8000 FW rev:# %04X",
-			panel_ic_paired ? "Paired" : "#FFDD00 Error#",
+			panel_ic_paired ? "페어링됨" : "#FFDD00 오류#",
 			touch_fw.ftb_ver,
 			byte_swap_16(touch_fw.fw_rev)); // Byte swapping makes more sense here.
 	}
 	else
-		strcat(txt_buf, "\n\n#FFDD00 Failed to get touch info!#");
+		strcat(txt_buf, "\n\n#FFDD00 터치 정보를 가져오지 못했습니다!#");
 
 	// Check if patched unit.
 	if (!fuse_check_patched_rcm())
-		strcat(txt_buf, "\n\n#96FF00 This unit is exploitable#\n#96FF00 to the RCM bug!#");
+		strcat(txt_buf, "\n\n#96FF00 이 기기는 RCM 버그를#\n#96FF00 이용할 수 있습니다!#");
 	else
-		strcat(txt_buf, "\n\n#FF8000 This unit is patched#\n#FF8000 to the RCM bug!#");
+		strcat(txt_buf, "\n\n#FF8000 이 기기는 RCM 버그가#\n#FF8000 패치되었습니다!#");
 
 	lv_label_set_text(lb_desc2, txt_buf);
 
@@ -1317,8 +1317,8 @@ static void _ipatch_process(u32 offset, u32 value)
 
 static lv_res_t _create_window_bootrom_info_status(lv_obj_t *btn)
 {
-	lv_obj_t *win = nyx_create_standard_window(SYMBOL_CHIP" Bootrom Info", NULL);
-	lv_win_add_btn(win, NULL, SYMBOL_DOWNLOAD" Dump Bootrom", _bootrom_dump_window_action);
+	lv_obj_t *win = nyx_create_standard_window(SYMBOL_CHIP" Bootrom 정보", NULL);
+	lv_win_add_btn(win, NULL, SYMBOL_DOWNLOAD" Bootrom 덤프", _bootrom_dump_window_action);
 
 	lv_obj_t *desc = lv_cont_create(win, NULL);
 	lv_obj_set_size(desc, LV_HOR_RES / 2 / 3 * 2, LV_VER_RES - (LV_DPI * 11 / 7) - 5);
@@ -1334,7 +1334,7 @@ static lv_res_t _create_window_bootrom_info_status(lv_obj_t *btn)
 
 	u32 res = fuse_read_ipatch(_ipatch_process);
 	if (res != 0)
-		s_printf(txt_buf + strlen(txt_buf), "#FFDD00 Failed to read ipatches. Error: %d#", res);
+		s_printf(txt_buf + strlen(txt_buf), "#FFDD00 ipatch를 읽지 못했습니다. 오류: %d#", res);
 
 	lv_label_set_text(lb_desc, txt_buf);
 
@@ -1372,12 +1372,12 @@ static lv_res_t _create_mbox_lockpick(lv_obj_t *btn)
 	lv_obj_set_style(dark_bg, &mbox_darken);
 	lv_obj_set_size(dark_bg, LV_HOR_RES, LV_VER_RES);
 
-	static const char * mbox_btn_map[] = { "\251", "\222Continue", "\222Close", "\251", "" };
+	static const char * mbox_btn_map[] = { "\251", "\222계속", "\222닫기", "\251", "" };
 	lv_obj_t * mbox = lv_mbox_create(dark_bg, NULL);
 	lv_mbox_set_recolor_text(mbox, true);
 
-	lv_mbox_set_text(mbox, "#FF8000 Lockpick RCM#\n\nThis will launch Lockpick RCM.\nDo you want to continue?\n\n"
-		"To return back from lockpick use\n#96FF00 Reboot to hekate#.");
+	lv_mbox_set_text(mbox, "#FF8000 Lockpick RCM#\n\nLockpick RCM을 실행합니다.\n계속하시겠습니까?\n\n"
+		"Lockpick에서 돌아오려면\n#96FF00 Reboot to hekate#를 사용하세요.");
 
 	lv_mbox_add_btns(mbox, mbox_btn_map, _launch_lockpick_action);
 	lv_obj_set_width(mbox, LV_HOR_RES / 9 * 5);
@@ -1399,12 +1399,12 @@ static lv_res_t _create_mbox_emmc_sandisk_report(lv_obj_t * btn)
 	lv_obj_set_style(dark_bg, &mbox_darken);
 	lv_obj_set_size(dark_bg, LV_HOR_RES, LV_VER_RES);
 
-	static const char * mbox_btn_map[] = { "\251", "\222Close", "\251", "" };
+	static const char * mbox_btn_map[] = { "\251", "\222닫기", "\251", "" };
 	lv_obj_t * mbox = lv_mbox_create(dark_bg, NULL);
 	lv_mbox_set_recolor_text(mbox, true);
 	lv_obj_set_width(mbox, LV_HOR_RES / 9 * 8);
 
-	lv_mbox_set_text(mbox, "#C7EA46 Sandisk Device Report#");
+	lv_mbox_set_text(mbox, "#C7EA46 Sandisk 장치 리포트#");
 
 	u8 *buf = zalloc(EMMC_BLOCKSIZE);
 	char *txt_buf = (char *)malloc(SZ_32K);
@@ -1436,7 +1436,7 @@ static lv_res_t _create_mbox_emmc_sandisk_report(lv_obj_t * btn)
 
 	if (emmc_initialize(false))
 	{
-		lv_label_set_text(lb_desc, "#FFDD00 Failed to init eMMC!#");
+		lv_label_set_text(lb_desc, "#FFDD00 eMMC 초기화 실패!#");
 
 		goto out;
 	}
@@ -1446,7 +1446,7 @@ static lv_res_t _create_mbox_emmc_sandisk_report(lv_obj_t * btn)
 
 	if (res)
 	{
-		lv_label_set_text(lb_desc, "#FFDD00 Device Report not supported!#");
+		lv_label_set_text(lb_desc, "#FFDD00 장치 리포트를 지원하지 않습니다!#");
 		lv_label_set_text(lb_desc2, " ");
 
 		goto out;
@@ -1460,7 +1460,7 @@ static lv_res_t _create_mbox_emmc_sandisk_report(lv_obj_t * btn)
 	memcpy(fw_update_time, rpt->fw_update_time, sizeof(rpt->fw_update_time));
 
 	s_printf(txt_buf,
-		"#00DDFF Device report#\n"
+		"#00DDFF 장치 리포트#\n"
 		//"#FF8000 Average Erases SYS:#    %d\n"
 		"#FF8000 Average Erases SLC:#    %d\n"
 		"#FF8000 Average Erases MLC:#    %d\n"
@@ -1513,7 +1513,7 @@ static lv_res_t _create_mbox_emmc_sandisk_report(lv_obj_t * btn)
 	if (advanced_report)
 	{
 		s_printf(txt_buf2,
-			"#00DDFF Advanced Health Status#\n"
+			"#00DDFF 상세 상태 정보#\n"
 			"#FF8000 Power ups:#             %d\n"
 			//"#FF8000 Maximum Erases SYS:#    %d\n"
 			"#FF8000 Maximum Erases SLC:#    %d\n"
@@ -1561,7 +1561,7 @@ static lv_res_t _create_mbox_emmc_sandisk_report(lv_obj_t * btn)
 			rpt->advanced.health_pct_mlc ? 101 - rpt->advanced.health_pct_mlc : 0);
 	}
 	else
-		strcpy(txt_buf2, "#00DDFF Advanced Health Status#\n#FFDD00 Empty!#");
+		strcpy(txt_buf2, "#00DDFF 상세 상태 정보#\n#FFDD00 비어 있음!#");
 
 	lv_label_set_text(lb_desc, txt_buf);
 	lv_label_set_text(lb_desc2, txt_buf2);
@@ -1584,12 +1584,12 @@ static lv_res_t _create_mbox_sd_vendor_info(lv_obj_t * btn)
 	lv_obj_set_style(dark_bg, &mbox_darken);
 	lv_obj_set_size(dark_bg, LV_HOR_RES, LV_VER_RES);
 
-	static const char * mbox_btn_map[] = { "\251", "\222Close", "\251", "" };
+	static const char * mbox_btn_map[] = { "\251", "\222닫기", "\251", "" };
 	lv_obj_t * mbox = lv_mbox_create(dark_bg, NULL);
 	lv_mbox_set_recolor_text(mbox, true);
 	lv_obj_set_width(mbox, LV_HOR_RES / 9 * 5);
 
-	lv_mbox_set_text(mbox, "#C7EA46 SD Vendor/Reserved Data#\nPlease wait..");
+	lv_mbox_set_text(mbox, "#C7EA46 SD 제조사/예약 데이터#\n잠시 기다려 주세요..");
 	manual_system_maintenance(true);
 
 	u8 *buf = zalloc(EMMC_BLOCKSIZE);
@@ -1621,7 +1621,7 @@ static lv_res_t _create_mbox_sd_vendor_info(lv_obj_t * btn)
 
 	if (sd_mount())
 	{
-		lv_label_set_text(lb_desc, "#FFDD00 Failed to init SD!#");
+		lv_label_set_text(lb_desc, "#FFDD00 SD 초기화 실패!#");
 		goto out;
 	}
 
@@ -1629,7 +1629,7 @@ static lv_res_t _create_mbox_sd_vendor_info(lv_obj_t * btn)
 	sd_storage_get_vendor_info(&sd_storage, &sd_info);
 
 	s_printf(txt_buf,
-		"#00DDFF Vendor/Reserved Registers#\n"
+		"#00DDFF 제조사/예약 레지스터#\n"
 		"#FF8000 CID[023:020]:# %X\n\n"
 
 		"#FF8000 CSD[009:008]:# %X\n"
@@ -1704,7 +1704,7 @@ static lv_res_t _create_mbox_sd_vendor_info(lv_obj_t * btn)
 			// 0x00000021,
 		};
 
-		strcpy(txt_buf2 + strlen(txt_buf2), "#00DDFF Health Report Data#");
+		strcpy(txt_buf2 + strlen(txt_buf2), "#00DDFF 상태 리포트 데이터#");
 
 		for (u32 i = 0; i < ARRAY_SIZE(health_rpt_args); i++)
 		{
@@ -1714,15 +1714,15 @@ static lv_res_t _create_mbox_sd_vendor_info(lv_obj_t * btn)
 				test |= buf[i];
 
 			if (test)
-				s_printf(txt_buf2 + strlen(txt_buf2), "\n#FF8000 %08X:# Has data!", health_rpt_args[i]);
+				s_printf(txt_buf2 + strlen(txt_buf2), "\n#FF8000 %08X:# 데이터 있음!", health_rpt_args[i]);
 			else
-				s_printf(txt_buf2 + strlen(txt_buf2), "\n#FF8000 %08X:# Empty", health_rpt_args[i]);
+				s_printf(txt_buf2 + strlen(txt_buf2), "\n#FF8000 %08X:# 비어 있음", health_rpt_args[i]);
 		}
 	}
 	else
-		strcpy(txt_buf2 + strlen(txt_buf2), "#00DDFF Health Report Data#\n#FFDD00 Not supported!#");
+		strcpy(txt_buf2 + strlen(txt_buf2), "#00DDFF 상태 리포트 데이터#\n#FFDD00 지원하지 않음!#");
 
-	lv_mbox_set_text(mbox, "#C7EA46 SD Vendor/Reserved Data#");
+	lv_mbox_set_text(mbox, "#C7EA46 SD 제조사/예약 데이터#");
 
 	lv_label_set_text(lb_desc, txt_buf);
 	lv_label_set_text(lb_desc2, txt_buf2);
@@ -1751,14 +1751,14 @@ static lv_res_t _create_mbox_benchmark(bool sd_bench)
 	lv_obj_set_style(dark_bg, &mbox_darken);
 	lv_obj_set_size(dark_bg, LV_HOR_RES, LV_VER_RES);
 
-	static const char * mbox_btn_map[] = { "\251", "\222OK", "\251", "" };
+	static const char * mbox_btn_map[] = { "\251", "\222확인", "\251", "" };
 	lv_obj_t * mbox = lv_mbox_create(dark_bg, NULL);
 	lv_mbox_set_recolor_text(mbox, true);
 	lv_obj_set_width(mbox, LV_HOR_RES * 3 / 7);
 
 	char *txt_buf = (char *)malloc(SZ_16K);
 
-	s_printf(txt_buf, "#FF8000 %s Benchmark#\n[Raw Reads] Abort: VOL- & VOL+", sd_bench ? "SD Card" : "eMMC");
+	s_printf(txt_buf, "#FF8000 %s 벤치마크#\n[Raw 읽기] 중단: VOL- & VOL+", sd_bench ? "SD 카드" : "eMMC");
 
 	lv_mbox_set_text(mbox, txt_buf);
 	txt_buf[0] = 0;
@@ -1803,7 +1803,7 @@ static lv_res_t _create_mbox_benchmark(bool sd_bench)
 
 	if (res)
 	{
-		lv_mbox_set_text(mbox, "#FFDD00 Failed to init Storage!#");
+		lv_mbox_set_text(mbox, "#FFDD00 저장장치 초기화 실패!#");
 		goto out;
 	}
 
@@ -2042,9 +2042,9 @@ error:
 	if (error)
 	{
 		if (error == -1)
-			s_printf(txt_buf + strlen(txt_buf), "\n#FFDD00                      Aborted!                     #");
+			s_printf(txt_buf + strlen(txt_buf), "\n#FFDD00                      중단됨!                      #");
 		else
-			s_printf(txt_buf + strlen(txt_buf), "\n#FFDD00                 IO Error occurred!                #");
+			s_printf(txt_buf + strlen(txt_buf), "\n#FFDD00                 입출력 오류 발생!                 #");
 
 		lv_label_set_text(lbl_status, txt_buf);
 		lv_obj_align(lbl_status, NULL, LV_ALIGN_CENTER, 0, 0);
@@ -2065,7 +2065,7 @@ error:
 		emmc_end();
 
 out:
-	s_printf(txt_buf, "#FF8000 %s Benchmark#\n[Raw Reads]", sd_bench ? "SD Card" : "eMMC");
+	s_printf(txt_buf, "#FF8000 %s 벤치마크#\n[Raw 읽기]", sd_bench ? "SD 카드" : "eMMC");
 	lv_mbox_set_text(mbox, txt_buf);
 
 	// Update SDMMC error info in case it changed.
@@ -2103,8 +2103,8 @@ static lv_res_t _create_mbox_sd_bench(lv_obj_t * btn)
 
 static lv_res_t _create_window_emmc_info_status(lv_obj_t *btn)
 {
-	lv_obj_t *win = nyx_create_standard_window(SYMBOL_CHIP" Internal eMMC Info", NULL);
-	lv_win_add_btn(win, NULL, SYMBOL_CHIP" Benchmark", _create_mbox_emmc_bench);
+	lv_obj_t *win = nyx_create_standard_window(SYMBOL_CHIP" 내장 eMMC 정보", NULL);
+	lv_win_add_btn(win, NULL, SYMBOL_CHIP" 벤치마크", _create_mbox_emmc_bench);
 
 	lv_obj_t *desc = lv_cont_create(win, NULL);
 	lv_obj_set_size(desc, LV_HOR_RES / 2 / 6 * 2, LV_VER_RES - (LV_DPI * 11 / 7) - 5);
@@ -2120,7 +2120,7 @@ static lv_res_t _create_window_emmc_info_status(lv_obj_t *btn)
 
 	if (emmc_initialize(false))
 	{
-		lv_label_set_text(lb_desc, "#FFDD00 Failed to init eMMC!#");
+		lv_label_set_text(lb_desc, "#FFDD00 eMMC 초기화 실패!#");
 		lv_obj_set_width(lb_desc, lv_obj_get_width(desc));
 		emmc_errors = emmc_get_error_count();
 
@@ -2149,7 +2149,7 @@ static lv_res_t _create_window_emmc_info_status(lv_obj_t *btn)
 		break;
 	case 0x45: // Unofficial.
 		strcat(txt_buf, "SanDisk ");
-		lv_win_add_btn(win, NULL, SYMBOL_FILE_ALT" Device Report", _create_mbox_emmc_sandisk_report);
+		lv_win_add_btn(win, NULL, SYMBOL_FILE_ALT" 장치 리포트", _create_mbox_emmc_sandisk_report);
 		break;
 	case 0x89: // Unofficial.
 		strcat(txt_buf, "Silicon Motion ");
@@ -2158,7 +2158,7 @@ static lv_res_t _create_window_emmc_info_status(lv_obj_t *btn)
 		strcat(txt_buf, "SK Hynix ");
 		break;
 	default:
-		strcat(txt_buf, "Unknown ");
+		strcat(txt_buf, "알 수 없음 ");
 		break;
 	}
 
@@ -2191,12 +2191,12 @@ static lv_res_t _create_window_emmc_info_status(lv_obj_t *btn)
 	{
 		if (emmc_storage.ext_csd.bkops_en & EXT_CSD_BKOPS_AUTO)
 		{
-			strcpy(bkops, "Auto");
+			strcpy(bkops, "자동");
 			if (emmc_storage.ext_csd.bkops_en & EXT_CSD_BKOPS_MANUAL)
-				strcat(bkops, " + Manual");
+				strcat(bkops, " + 수동");
 		}
 		else
-			strcpy(bkops, "Off");
+			strcpy(bkops, "끔");
 		strcat(bkops, ": ");
 
 		switch (emmc_storage.raw_ext_csd[EXT_CSD_BKOPS_STATUS])
@@ -2205,13 +2205,13 @@ static lv_res_t _create_window_emmc_info_status(lv_obj_t *btn)
 			strcat(bkops, "OK");
 			break;
 		case 1:
-			strcat(bkops, "Minor");
+			strcat(bkops, "경미");
 			break;
 		case 2:
-			strcat(bkops, "#FFDD00 Degraded#");
+			strcat(bkops, "#FFDD00 저하#");
 			break;
 		case 3:
-			strcat(bkops, "#FFDD00 Critical#");
+			strcat(bkops, "#FFDD00 위험#");
 			break;
 		}
 	}
@@ -2236,16 +2236,16 @@ static lv_res_t _create_window_emmc_info_status(lv_obj_t *btn)
 	switch (emmc_storage.ext_csd.pre_eol_info)
 	{
 	case 1:
-		rsvd_blocks = "Normal (< 80%)";
+		rsvd_blocks = "정상 (< 80%)";
 		break;
 	case 2:
-		rsvd_blocks = "Warning (> 80%)";
+		rsvd_blocks = "경고 (> 80%)";
 		break;
 	case 3:
-		rsvd_blocks = "Critical (> 90%)";
+		rsvd_blocks = "위험 (> 90%)";
 		break;
 	default:
-		rsvd_blocks = "#FF8000 Unknown#";
+		rsvd_blocks = "#FF8000 알 수 없음#";
 		break;
 	}
 
@@ -2261,20 +2261,20 @@ static lv_res_t _create_window_emmc_info_status(lv_obj_t *btn)
 
 	lv_label_set_static_text(lb_desc,
 		"#00DDFF CID:#\n"
-		"Vendor ID:\n"
-		"Model:\n"
-		"Prod Rev:\n"
+		"제조사 ID:\n"
+		"모델:\n"
+		"제품 리비전:\n"
 		"S/N:\n"
-		"Month/Year:\n\n"
+		"제조 월/년:\n\n"
 		"#00DDFF Ext CSD:#\n"
-		"Cmd Classes:\n"
-		"Max Bus Rate:\n"
-		"Current Rate:\n"
-		"Enhanced Area:\n"
-		"Write Cache:\n\n"
-		"Maintenance:\n"
-		"Estimated Life:\n"
-		"Reserved Used:"
+		"명령 클래스:\n"
+		"최대 버스 속도:\n"
+		"현재 속도:\n"
+		"확장 영역:\n"
+		"쓰기 캐시:\n\n"
+		"유지 관리:\n"
+		"예상 수명:\n"
+		"예비 블록 사용:"
 	);
 	lv_obj_set_width(lb_desc, lv_obj_get_width(desc));
 
@@ -2296,12 +2296,12 @@ static lv_res_t _create_window_emmc_info_status(lv_obj_t *btn)
 
 	u32 boot_size = emmc_storage.ext_csd.boot_mult << 17;
 	u32 rpmb_size = emmc_storage.ext_csd.rpmb_mult << 17;
-	strcpy(txt_buf, "#00DDFF eMMC Physical Partitions:#\n");
+	strcpy(txt_buf, "#00DDFF eMMC 물리 파티션:#\n");
 	s_printf(txt_buf + strlen(txt_buf), "1: #96FF00 BOOT0#  Size: %6d KiB  Sectors: 0x%08X\n", boot_size / 1024, boot_size / EMMC_BLOCKSIZE);
 	s_printf(txt_buf + strlen(txt_buf), "2: #96FF00 BOOT1#  Size: %6d KiB  Sectors: 0x%08X\n", boot_size / 1024, boot_size / EMMC_BLOCKSIZE);
 	s_printf(txt_buf + strlen(txt_buf), "3: #96FF00 RPMB#   Size: %6d KiB  Sectors: 0x%08X\n", rpmb_size / 1024, rpmb_size / EMMC_BLOCKSIZE);
 	s_printf(txt_buf + strlen(txt_buf), "0: #96FF00 GPP#    Size: %6d MiB  Sectors: 0x%08X\n", emmc_storage.sec_cnt >> SECTORS_TO_MIB_COEFF, emmc_storage.sec_cnt);
-	strcat(txt_buf, "\n#00DDFF GPP (eMMC USER) Partition Table:#\n");
+	strcat(txt_buf, "\n#00DDFF GPP (eMMC USER) 파티션 테이블:#\n");
 
 	emmc_set_partition(EMMC_GPP);
 	LIST_INIT(gpt);
@@ -2315,7 +2315,7 @@ static lv_res_t _create_window_emmc_info_status(lv_obj_t *btn)
 		int lines = strlen(part->name) > 25 ? 2 : 1;
 		if ((lines_left - lines) <= 0)
 		{
-			strcat(txt_buf, "#FFDD00 Table does not fit on screen...#");
+			strcat(txt_buf, "#FFDD00 표가 화면에 다 들어가지 않습니다...#");
 			break;
 		}
 
@@ -2336,7 +2336,7 @@ static lv_res_t _create_window_emmc_info_status(lv_obj_t *btn)
 		idx++;
 	}
 	if (!idx)
-		strcat(txt_buf, "#FFDD00 Partition table is empty!#");
+		strcat(txt_buf, "#FFDD00 파티션 테이블이 비어 있습니다!#");
 
 	emmc_gpt_free(&gpt);
 
@@ -2355,20 +2355,20 @@ out_error:
 		lv_obj_set_style(dark_bg, &mbox_darken);
 		lv_obj_set_size(dark_bg, LV_HOR_RES, LV_VER_RES);
 
-		static const char * mbox_btn_map[] = { "\251", "\222OK", "\251", "" };
+		static const char * mbox_btn_map[] = { "\251", "\222확인", "\251", "" };
 		lv_obj_t * mbox = lv_mbox_create(dark_bg, NULL);
 		lv_mbox_set_recolor_text(mbox, true);
 
 		s_printf(txt_buf,
-			"#FF8000 eMMC Issues Warning#\n\n"
-			"#FFDD00 Your eMMC is initialized in a slower mode,#\n"
-			"#FFDD00 or init/read/write errors occurred!#\n"
-			"#FFDD00 This might mean hardware issues!#\n\n"
-			"#00DDFF Bus Speed:# %d MB/s\n\n"
-			"#00DDFF SDMMC4 Errors:#\n"
-			"Init fails: %d\n"
-			"Read/Write fails: %d\n"
-			"Read/Write errors: %d",
+			"#FF8000 eMMC 문제 경고#\n\n"
+			"#FFDD00 eMMC가 느린 모드로 초기화되었거나,#\n"
+			"#FFDD00 초기화/읽기/쓰기 오류가 발생했습니다!#\n"
+			"#FFDD00 하드웨어 문제일 수 있습니다!#\n\n"
+			"#00DDFF 버스 속도:# %d MB/s\n\n"
+			"#00DDFF SDMMC4 오류:#\n"
+			"초기화 실패: %d\n"
+			"읽기/쓰기 실패: %d\n"
+			"읽기/쓰기 오류: %d",
 			emmc_storage.csd.busspeed,
 			emmc_errors[EMMC_ERROR_INIT_FAIL],
 			emmc_errors[EMMC_ERROR_RW_FAIL],
@@ -2389,9 +2389,9 @@ out_error:
 
 static lv_res_t _create_window_sdcard_info_status(lv_obj_t *btn)
 {
-	lv_obj_t *win = nyx_create_standard_window(SYMBOL_SD" microSD Card Info", NULL);
-	lv_win_add_btn(win, NULL, SYMBOL_SD" Benchmark", _create_mbox_sd_bench);
-	lv_win_add_btn(win, NULL, SYMBOL_FILE_ALT" Vendor Registers", _create_mbox_sd_vendor_info);
+	lv_obj_t *win = nyx_create_standard_window(SYMBOL_SD" microSD 카드 정보", NULL);
+	lv_win_add_btn(win, NULL, SYMBOL_SD" 벤치마크", _create_mbox_sd_bench);
+	lv_win_add_btn(win, NULL, SYMBOL_FILE_ALT" 제조사 레지스터", _create_mbox_sd_vendor_info);
 
 	lv_obj_t *desc = lv_cont_create(win, NULL);
 	lv_obj_set_size(desc, LV_HOR_RES / 2 / 6 * 2, LV_VER_RES - (LV_DPI * 11 / 8) * 5 / 2);
@@ -2400,7 +2400,7 @@ static lv_res_t _create_window_sdcard_info_status(lv_obj_t *btn)
 	lv_label_set_long_mode(lb_desc, LV_LABEL_LONG_BREAK);
 	lv_label_set_recolor(lb_desc, true);
 
-	lv_label_set_text(lb_desc, "#D4FF00 Please wait...#");
+	lv_label_set_text(lb_desc, "#D4FF00 잠시 기다려 주세요...#");
 	lv_obj_set_width(lb_desc, lv_obj_get_width(desc));
 
 	// Disable buttons.
@@ -2410,21 +2410,21 @@ static lv_res_t _create_window_sdcard_info_status(lv_obj_t *btn)
 
 	if (sd_mount())
 	{
-		lv_label_set_text(lb_desc, "#FFDD00 Failed to init SD!#");
+		lv_label_set_text(lb_desc, "#FFDD00 SD 초기화 실패!#");
 		goto failed;
 	}
 
 	lv_label_set_text(lb_desc,
-		"#00DDFF Card ID#\n"
-		"Vendor ID:\n"
-		"Model:\n"
+		"#00DDFF 카드 ID#\n"
+		"제조사 ID:\n"
+		"모델:\n"
 		"OEM ID:\n"
-		"HW rev:\n"
-		"FW rev:\n"
+		"HW 리비전:\n"
+		"FW 리비전:\n"
 		"S/N:\n"
-		"Month/Year:\n\n"
-		"Max Power:\n"
-		"Initial bus:"
+		"제조 월/년:\n\n"
+		"최대 전력:\n"
+		"초기 버스:"
 	);
 
 	lv_obj_t *val = lv_cont_create(win, NULL);
@@ -2439,7 +2439,7 @@ static lv_res_t _create_window_sdcard_info_status(lv_obj_t *btn)
 	switch (sd_storage.cid.manfid)
 	{
 	case 0x00:
-		strcat(txt_buf, "#FFDD00 Fake# ");
+		strcat(txt_buf, "#FFDD00 가품# ");
 		break;
 	case 0x01:
 		strcat(txt_buf, "Panasonic ");
@@ -2532,7 +2532,7 @@ static lv_res_t _create_window_sdcard_info_status(lv_obj_t *btn)
 		strcat(txt_buf, "Longsys "); // Lexar/FORESEE.
 		break;
 	default:
-		strcat(txt_buf, "Unknown ");
+		strcat(txt_buf, "알 수 없음 ");
 		break;
 	}
 
@@ -2570,7 +2570,7 @@ static lv_res_t _create_window_sdcard_info_status(lv_obj_t *btn)
 		(sd_storage.cid.oemid >> 8) & 0xFF, sd_storage.cid.oemid & 0xFF, sd_storage.cid.oemid,
 		sd_storage.cid.hwrev, sd_storage.cid.fwrev, sd_storage.cid.serial,
 		sd_storage.cid.month, sd_storage.cid.year,
-		secret_bits ? "#FF8000 Contact me#" : "",
+		secret_bits ? "#FF8000 개발자에게 알려주세요#" : "",
 		max_power_nominal * 3600 / 1000, sd_storage.max_power);
 
 	switch (nyx_str->info.sd_init)
@@ -2604,17 +2604,17 @@ static lv_res_t _create_window_sdcard_info_status(lv_obj_t *btn)
 	lv_obj_t * lb_desc2 = lv_label_create(desc2, lb_desc);
 
 	lv_label_set_static_text(lb_desc2,
-		"#00DDFF Card-Specific Data#\n"
-		"Cmd Classes:\n"
-		"Capacity:\n"
-		"Capacity (LBA):\n"
-		"Bus Width:\n"
-		"Current Rate:\n"
-		"Max Bus Speed:\n"
-		"Speed Class:\n"
-		"UHS Classes:\n"
-		"Write Protect:\n"
-		"Vendor Info:"
+		"#00DDFF 카드 상세 데이터 (CSD)#\n"
+		"명령 클래스:\n"
+		"용량:\n"
+		"용량 (LBA):\n"
+		"버스 폭:\n"
+		"현재 속도:\n"
+		"최대 버스 속도:\n"
+		"속도 등급:\n"
+		"UHS 등급:\n"
+		"쓰기 보호:\n"
+		"제조사 정보:"
 	);
 	lv_obj_set_width(lb_desc2, lv_obj_get_width(desc2));
 	lv_obj_align(desc2, val, LV_ALIGN_OUT_RIGHT_MID, LV_DPI / 5 * 3, 0);
@@ -2628,7 +2628,7 @@ static lv_res_t _create_window_sdcard_info_status(lv_obj_t *btn)
 	switch (sd_storage.csd.write_protect)
 	{
 	case 0:
-		wp_info = "Inactive";
+		wp_info = "비활성";
 		break;
 	case 1:
 		wp_info = "Temporary";
@@ -2740,7 +2740,7 @@ static lv_res_t _create_window_sdcard_info_status(lv_obj_t *btn)
 	lv_obj_set_size(desc3, LV_HOR_RES / 2 / 2 * 2, LV_VER_RES - (LV_DPI * 11 / 8) * 4);
 
 	lv_obj_t * lb_desc3 = lv_label_create(desc3, lb_desc);
-	lv_label_set_text(lb_desc3, "#D4FF00 Acquiring info...#");
+	lv_label_set_text(lb_desc3, "#D4FF00 정보 가져오는 중...#");
 	lv_obj_set_width(lb_desc3, lv_obj_get_width(desc3));
 
 	lv_obj_align(desc3, desc, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 2);
@@ -2766,10 +2766,10 @@ static lv_res_t _create_window_sdcard_info_status(lv_obj_t *btn)
 	lv_obj_set_width(lb_desc4, lv_obj_get_width(desc4));
 
 	lv_label_set_text(lb_desc4,
-		"#00DDFF SDMMC1 Errors:#\n"
-		"Init fails:\n"
-		"Read/Write fails:\n"
-		"Read/Write errors:"
+		"#00DDFF SDMMC1 오류:#\n"
+		"초기화 실패:\n"
+		"읽기/쓰기 실패:\n"
+		"읽기/쓰기 오류:"
 	);
 	lv_obj_set_size(desc4, LV_HOR_RES / 2 / 11 * 5, LV_VER_RES - (LV_DPI * 11 / 8) * 4);
 	lv_obj_set_width(lb_desc4, lv_obj_get_width(desc4));
@@ -2797,10 +2797,10 @@ static lv_res_t _create_window_sdcard_info_status(lv_obj_t *btn)
 	f_getfree("", &sd_fs.free_clst, NULL);
 
 	lv_label_set_text(lb_desc3,
-		"#00DDFF Found FAT FS:#\n"
-		"Filesystem:\n"
-		"Cluster:\n"
-		"Size free/total:"
+		"#00DDFF FAT 파일 시스템:#\n"
+		"파일 시스템:\n"
+		"클러스터:\n"
+		"남은/전체 용량:"
 	);
 
 	lv_obj_set_width(lb_desc3, lv_obj_get_width(desc3));
@@ -2827,8 +2827,8 @@ failed:
 
 static lv_res_t _create_window_battery_status(lv_obj_t *btn)
 {
-	lv_obj_t *win = nyx_create_standard_window(SYMBOL_BATTERY_FULL" Battery Info", NULL);
-	lv_win_add_btn(win, NULL, SYMBOL_DOWNLOAD" Dump Fuel Regs", _battery_dump_window_action);
+	lv_obj_t *win = nyx_create_standard_window(SYMBOL_BATTERY_FULL" 배터리 정보", NULL);
+	lv_win_add_btn(win, NULL, SYMBOL_DOWNLOAD" 연료 게이지 레지스터 덤프", _battery_dump_window_action);
 
 	lv_obj_t *desc = lv_cont_create(win, NULL);
 	lv_obj_set_size(desc, LV_HOR_RES / 2 / 4 * 2, LV_VER_RES - (LV_DPI * 11 / 7) - 5);
@@ -2838,20 +2838,20 @@ static lv_res_t _create_window_battery_status(lv_obj_t *btn)
 	lv_label_set_recolor(lb_desc, true);
 
 	lv_label_set_static_text(lb_desc,
-		"#00DDFF Fuel Gauge IC Info:#\n"
-		"Capacity now:\n"
-		"Capacity full:\n"
-		"Capacity (design):\n"
-		"Current now:\n"
-		"Current average:\n"
-		"Voltage now:\n"
-		"Voltage open-circuit:\n"
-		"Min voltage reached:\n"
-		"Max voltage reached:\n"
-		"Empty voltage:\n"
-		"Battery temp:\n\n"
-		"#00DDFF PMIC IC Info:#\n"
-		"Main PMIC:\n\n"
+		"#00DDFF 연료 게이지 IC 정보:#\n"
+		"현재 용량:\n"
+		"완충 용량:\n"
+		"설계 용량:\n"
+		"현재 전류:\n"
+		"평균 전류:\n"
+		"현재 전압:\n"
+		"개방 전압:\n"
+		"최저 도달 전압:\n"
+		"최고 도달 전압:\n"
+		"방전 기준 전압:\n"
+		"배터리 온도:\n\n"
+		"#00DDFF PMIC IC 정보:#\n"
+		"메인 PMIC:\n\n"
 		"CPU/GPU PMIC:\n"
 	);
 	lv_obj_set_width(lb_desc, lv_obj_get_width(desc));
@@ -2878,7 +2878,7 @@ static lv_res_t _create_window_battery_status(lv_obj_t *btn)
 		max17050_get_property(MAX17050_DesignCap, &value);
 		bool design_cap_init = value == 1000;
 		s_printf(txt_buf + strlen(txt_buf), "%s%d mAh%s\n",
-			design_cap_init ? "#FF8000 " : "", value,  design_cap_init ? " - Init "SYMBOL_WARNING"#" : "");
+			design_cap_init ? "#FF8000 " : "", value,  design_cap_init ? " - 초기값 "SYMBOL_WARNING"#" : "");
 
 		max17050_get_property(MAX17050_Current, &value);
 		s_printf(txt_buf + strlen(txt_buf), "%d mA\n", value / 1000);
@@ -2889,7 +2889,7 @@ static lv_res_t _create_window_battery_status(lv_obj_t *btn)
 		max17050_get_property(MAX17050_VCELL, &value);
 		bool voltage_empty = value < 3200;
 		s_printf(txt_buf + strlen(txt_buf), "%s%d mV%s\n",
-			voltage_empty ? "#FF8000 " : "", value,  voltage_empty ? " - Low "SYMBOL_WARNING"#" : "");
+			voltage_empty ? "#FF8000 " : "", value,  voltage_empty ? " - 낮음 "SYMBOL_WARNING"#" : "");
 
 		max17050_get_property(MAX17050_OCVInternal, &value);
 		s_printf(txt_buf + strlen(txt_buf), "%d mV\n", value);
@@ -2907,7 +2907,7 @@ static lv_res_t _create_window_battery_status(lv_obj_t *btn)
 		s_printf(txt_buf + strlen(txt_buf), "%d.%d oC\n\n\n", value / 10, (value >= 0 ? value : (~value + 1)) % 10);
 	}
 	else
-		strcpy(txt_buf, "\n#FF8000 "SYMBOL_WARNING" Error!#\n\n\n\n\n\n\n\n\n\n\n\n\n");
+		strcpy(txt_buf, "\n#FF8000 "SYMBOL_WARNING" 오류!#\n\n\n\n\n\n\n\n\n\n\n\n\n");
 
 	// Main Pmic IC info.
 	value = i2c_recv_byte(I2C_5, MAX77620_I2C_ADDR, MAX77620_REG_CID4);
@@ -2920,7 +2920,7 @@ static lv_res_t _create_window_battery_status(lv_obj_t *btn)
 	else if (value == 0x53)
 		strcat(txt_buf, "Mariko OTP\n");
 	else
-		s_printf(txt_buf + strlen(txt_buf), "#FF8000 Unknown OTP# (%02X)\n", value);
+		s_printf(txt_buf + strlen(txt_buf), "#FF8000 알 수 없는 OTP# (%02X)\n", value);
 
 	// CPU/GPU/DRAM Pmic IC info.
 	u32 cpu_gpu_pmic_type = h_cfg.t210b01 ? (FUSE(FUSE_RESERVED_ODM28_B01) & 1) + 1 : 0;
@@ -2954,17 +2954,17 @@ static lv_res_t _create_window_battery_status(lv_obj_t *btn)
 	lv_obj_t * lb_desc2 = lv_label_create(desc2, lb_desc);
 
 	lv_label_set_static_text(lb_desc2,
-		"#00DDFF Battery Charger IC Info:#\n"
-		"Input current limit:\n"
-		"System voltage limit:\n"
-		"Charge current limit:\n"
-		"Charge voltage limit:\n"
-		"Charge status:\n"
-		"Temperature status:\n\n"
-		"#00DDFF USB-PD IC Info:#\n"
-		"Connection status:\n"
-		"Input Wattage Limit:\n"
-		"USB-PD Profiles:"
+		"#00DDFF 배터리 충전 IC 정보:#\n"
+		"입력 전류 제한:\n"
+		"시스템 전압 제한:\n"
+		"충전 전류 제한:\n"
+		"충전 전압 제한:\n"
+		"충전 상태:\n"
+		"온도 상태:\n\n"
+		"#00DDFF USB-PD IC 정보:#\n"
+		"연결 상태:\n"
+		"입력 전력 제한:\n"
+		"USB-PD 프로파일:"
 	);
 	lv_obj_set_width(lb_desc2, lv_obj_get_width(desc2));
 	lv_obj_align(desc2, val, LV_ALIGN_OUT_RIGHT_MID, LV_DPI / 2, 0);
@@ -2994,19 +2994,19 @@ static lv_res_t _create_window_battery_status(lv_obj_t *btn)
 		switch (value)
 		{
 		case 0:
-			strcat(txt_buf, "Not charging\n");
+			strcat(txt_buf, "충전 안 함\n");
 			break;
 		case 1:
-			strcat(txt_buf, "Pre-charging\n");
+			strcat(txt_buf, "예비 충전 중\n");
 			break;
 		case 2:
-			strcat(txt_buf, "Fast charging\n");
+			strcat(txt_buf, "고속 충전 중\n");
 			break;
 		case 3:
-			strcat(txt_buf, "Charge terminated\n");
+			strcat(txt_buf, "충전 완료\n");
 			break;
 		default:
-			s_printf(txt_buf + strlen(txt_buf), "Unknown (%d)\n", value);
+			s_printf(txt_buf + strlen(txt_buf), "알 수 없음 (%d)\n", value);
 			break;
 		}
 
@@ -3023,18 +3023,18 @@ static lv_res_t _create_window_battery_status(lv_obj_t *btn)
 			strcat(txt_buf, "Cool");
 			break;
 		case 5:
-			strcat(txt_buf, "#FF8000 Cold#");
+			strcat(txt_buf, "#FF8000 저온#");
 			break;
 		case 6:
-			strcat(txt_buf, "#FF8000 Hot#");
+			strcat(txt_buf, "#FF8000 고온#");
 			break;
 		default:
-			s_printf(txt_buf + strlen(txt_buf), "Unknown (%d)", value);
+			s_printf(txt_buf + strlen(txt_buf), "알 수 없음 (%d)", value);
 			break;
 		}
 	}
 	else
-		strcpy(txt_buf, "\n#FF8000 "SYMBOL_WARNING" Error!#\n\n\n\n\n");
+		strcpy(txt_buf, "\n#FF8000 "SYMBOL_WARNING" 오류!#\n\n\n\n\n");
 
 	strcat(txt_buf, "\n\n\n");
 
@@ -3045,7 +3045,7 @@ static lv_res_t _create_window_battery_status(lv_obj_t *btn)
 		u32 wattage = 0;
 		usb_pd_objects_t usb_pd;
 		bm92t36_get_source_info(&inserted, &usb_pd);
-		strcat(txt_buf, inserted ? "Connected" : "Disconnected");
+		strcat(txt_buf, inserted ? "연결됨" : "연결 안 됨");
 
 		// Select 5V is no PD contract.
 		wattage = iinlim * (usb_pd.pdo_no ? usb_pd.selected_pdo.voltage : 5);
@@ -3069,7 +3069,7 @@ static lv_res_t _create_window_battery_status(lv_obj_t *btn)
 		}
 	}
 	else
-		strcat(txt_buf, "#FF8000 "SYMBOL_WARNING" Error!#");
+		strcat(txt_buf, "#FF8000 "SYMBOL_WARNING" 오류!#");
 
 	lv_label_set_text(lb_val2, txt_buf);
 
@@ -3142,7 +3142,7 @@ void create_tab_info(lv_theme_t *th, lv_obj_t *parent)
 	lv_label_set_static_text(label_sep, "");
 
 	lv_obj_t *label_txt = lv_label_create(h1, NULL);
-	lv_label_set_static_text(label_txt, "SoC & HW Info");
+	lv_label_set_static_text(label_txt, "SoC 및 하드웨어 정보");
 	lv_obj_set_style(label_txt, th->label.prim);
 	lv_obj_align(label_txt, label_sep, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI / 4, 0);
 
@@ -3183,14 +3183,14 @@ void create_tab_info(lv_theme_t *th, lv_obj_t *parent)
 	if (lockpick_found)
 	{
 		lv_label_set_static_text(label_txt2,
-			"View Ipatches and dump the unpatched and patched versions\nof BootROM.\n"
-			"Or dump every single key via #C7EA46 Lockpick RCM#.\n");
+			"Ipatch를 확인하고 패치 전/후 BootROM을\n덤프합니다.\n"
+			"또는 #C7EA46 Lockpick RCM#으로 모든 키를 덤프합니다.\n");
 	}
 	else
 	{
 		lv_label_set_static_text(label_txt2,
-			"View Ipatches and dump the unpatched and patched versions\nof BootROM. Or dump every single key via #C7EA46 Lockpick RCM#.\n"
-			"#FFDD00 bootloader/payloads/Lockpick_RCM.bin is missing or old!#\n");
+			"Ipatch를 확인하고 패치 전/후 BootROM을 덤프합니다.\n또는 #C7EA46 Lockpick RCM#으로 모든 키를 덤프합니다.\n"
+			"#FFDD00 bootloader/payloads/Lockpick_RCM.bin이 없거나 오래되었습니다!#\n");
 	}
 
 	lv_obj_set_style(label_txt2, &hint_small_style);
@@ -3208,7 +3208,7 @@ void create_tab_info(lv_theme_t *th, lv_obj_t *parent)
 	lv_obj_t *btn3 = lv_btn_create(h1, btn);
 	label_btn = lv_label_create(btn3, NULL);
 	lv_btn_set_fit(btn3, true, true);
-	lv_label_set_static_text(label_btn, SYMBOL_CIRCUIT"  HW & Fuses");
+	lv_label_set_static_text(label_btn, SYMBOL_CIRCUIT"  하드웨어 및 퓨즈");
 	lv_obj_align(btn3, line_sep, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI / 4, LV_DPI / 2);
 	lv_btn_set_action(btn3, LV_BTN_ACTION_CLICK, _create_window_hw_info_status);
 
@@ -3222,9 +3222,9 @@ void create_tab_info(lv_theme_t *th, lv_obj_t *parent)
 	lv_obj_t *label_txt4 = lv_label_create(h1, NULL);
 	lv_label_set_recolor(label_txt4, true);
 	lv_label_set_static_text(label_txt4,
-		"View and dump the cached #C7EA46 Fuses# and #C7EA46 KFuses#.\n"
-		"Fuses contain info about the SoC/SKU and KFuses HDCP keys.\n"
-		"You can also see info about #C7EA46 DRAM#, #C7EA46 Screen# and #C7EA46 Touch panel#.");
+		"캐시된 #C7EA46 퓨즈#와 #C7EA46 KFuse#를 보고 덤프합니다.\n"
+		"퓨즈에는 SoC/SKU 정보가, KFuse에는 HDCP 키가 들어 있습니다.\n"
+		"#C7EA46 DRAM#, #C7EA46 화면#, #C7EA46 터치 패널# 정보도 볼 수 있습니다.");
 	lv_obj_set_style(label_txt4, &hint_small_style);
 	lv_obj_align(label_txt4, btn3, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 3);
 
@@ -3241,7 +3241,7 @@ void create_tab_info(lv_theme_t *th, lv_obj_t *parent)
 	lv_label_set_static_text(label_sep, "");
 
 	lv_obj_t *label_txt3 = lv_label_create(h2, NULL);
-	lv_label_set_static_text(label_txt3, "Storage & Battery Info");
+	lv_label_set_static_text(label_txt3, "저장장치 및 배터리 정보");
 	lv_obj_set_style(label_txt3, th->label.prim);
 	lv_obj_align(label_txt3, label_sep, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI / 4, 0);
 
@@ -3272,8 +3272,8 @@ void create_tab_info(lv_theme_t *th, lv_obj_t *parent)
 	lv_obj_t *label_txt5 = lv_label_create(h2, NULL);
 	lv_label_set_recolor(label_txt5, true);
 	lv_label_set_static_text(label_txt5,
-		"View info about the eMMC or microSD and their partition list.\n"
-		"Additionally you can benchmark read speeds.");
+		"eMMC 또는 microSD 정보와 파티션 목록을 확인합니다.\n"
+		"읽기 속도 벤치마크도 할 수 있습니다.");
 	lv_obj_set_style(label_txt5, &hint_small_style);
 	lv_obj_align(label_txt5, btn5, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 3);
 
@@ -3290,15 +3290,15 @@ void create_tab_info(lv_theme_t *th, lv_obj_t *parent)
 	}
 	label_btn = lv_label_create(btn7, NULL);
 	lv_btn_set_fit(btn7, true, true);
-	lv_label_set_static_text(label_btn, SYMBOL_BATTERY_FULL"  Battery");
+	lv_label_set_static_text(label_btn, SYMBOL_BATTERY_FULL"  배터리");
 	lv_obj_align(btn7, line_sep, LV_ALIGN_OUT_BOTTOM_LEFT, LV_DPI / 4, LV_DPI / 2);
 	lv_btn_set_action(btn7, LV_BTN_ACTION_CLICK, _create_window_battery_status);
 
 	lv_obj_t *label_txt6 = lv_label_create(h2, NULL);
 	lv_label_set_recolor(label_txt6, true);
 	lv_label_set_static_text(label_txt6,
-		"View battery and battery charger related info.\n"
-		"Additionally you can dump battery charger's registers.\n");
+		"배터리 및 충전 관련 정보를 확인합니다.\n"
+		"충전 IC 레지스터도 덤프할 수 있습니다.\n");
 	lv_obj_set_style(label_txt6, &hint_small_style);
 	lv_obj_align(label_txt6, btn7, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 3);
 }

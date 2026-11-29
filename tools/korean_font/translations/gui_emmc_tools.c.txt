@@ -1,0 +1,47 @@
+# "  Backup eMMC" must match the button label created in gui_tools.c (strcmp in create_window_backup_restore_tool).
+<   Restore{SP}
+>   복원:{SP}
+<   Backup{SP}
+>   백업:{SP}
+<   Backup eMMC
+>   eMMC 백업
+<  Backup
+>  백업
+<  Restore
+>  복원
+< Allows you to backup the BOOT physical partitions.\n
+> BOOT 물리 파티션을 백업합니다.\n
+< They contain the BCT, keys and various package1.\n
+> BCT, 키, 여러 package1이 들어 있습니다.\n
+< #FF8000 These are paired with the RAW GPP backup.#
+> #FF8000 RAW GPP 백업과 한 쌍으로 사용됩니다.#
+< Allows you to restore the BOOT physical partitions.\n
+> BOOT 물리 파티션을 복원합니다.\n
+< #FF8000 These are paired with the RAW GPP restore.#
+> #FF8000 RAW GPP 복원과 한 쌍으로 사용됩니다.#
+< Allows you to backup the GPP physical partition.\n
+> GPP 물리 파티션을 백업합니다.\n
+< It contains, CAL0, various package2, SYSTEM, USER, etc.\n
+> CAL0, 여러 package2, SYSTEM, USER 등이 들어 있습니다.\n
+< #FF8000 This is paired with the BOOT0/1 backups.#
+> #FF8000 BOOT0/1 백업과 한 쌍으로 사용됩니다.#
+< Allows you to restore the GPP physical partition.\n
+> GPP 물리 파티션을 복원합니다.\n
+< #FF8000 This is paired with the BOOT0/1 restore.#
+> #FF8000 BOOT0/1 복원과 한 쌍으로 사용됩니다.#
+< GPP Partitions
+> GPP 파티션
+< Allows you to backup the partitions from RAW GPP except\n
+> RAW GPP에서 USER를 제외한 파티션을 백업합니다.\n
+< USER. It contains, CAL0, various package2, SYSTEM, etc.\n
+> CAL0, 여러 package2, SYSTEM 등이 들어 있습니다.\n
+< #FF8000 This is an incomplete backup.#
+> #FF8000 완전한 백업이 아닙니다.#
+< Allows you to restore ALL partitions from RAW GPP\n
+> RAW GPP의 모든 파티션을 복원합니다.\n
+< Allows you to backup the USER partition from RAW GPP.\n
+> RAW GPP에서 USER 파티션을 백업합니다.\n
+< #FF8000 This is an incomplete backup.#\n
+> #FF8000 완전한 백업이 아닙니다.#\n
+<  SD emuMMC Raw Partition
+>  SD emuMMC Raw 파티션

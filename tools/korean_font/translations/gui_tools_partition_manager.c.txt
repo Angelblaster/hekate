@@ -1,0 +1,255 @@
+# Paths, volume labels (SWITCH SD) and partition names stay English.
+< \222OK
+> \222확인
+< \223Delete Installation Files
+> \223설치 파일 삭제
+< \221OK
+> \221확인
+< #FF8000 Linux Flasher#
+> #FF8000 Linux 플래셔#
+< #C7EA46 Status:# Flashing Linux...
+> #C7EA46 상태:# Linux 플래시 중...
+< #FFDD00 Error:# Failed to open 1st part!
+> #FFDD00 오류:# 첫 번째 파트를 열지 못했습니다!
+< #FFDD00 Error:# Failed to open part %d#
+> #FFDD00 오류:# 파트 %d을(를) 열지 못했습니다#
+< #FFDD00 Error:# Reading from SD!
+> #FFDD00 오류:# SD 읽기 실패!
+< #FFDD00 Error:# Writing to SD!
+> #FFDD00 오류:# SD 쓰기 실패!
+< \222Continue
+> \222계속
+< \222Cancel
+> \222취소
+< #C7EA46 Status:# Searching for files and partitions...
+> #C7EA46 상태:# 파일과 파티션을 찾는 중...
+< #FFDD00 Error:# Installation files not found!
+> #FFDD00 오류:# 설치 파일을 찾지 못했습니다!
+< #FFDD00 Error:# No partition found!
+> #FFDD00 오류:# 파티션을 찾지 못했습니다!
+< #FFDD00 Error:# The image is not aligned to 4 MiB!
+> #FFDD00 오류:# 이미지가 4 MiB 단위로 정렬되어 있지 않습니다!
+< #FFDD00 Error:# The image is bigger than the partition!
+> #FFDD00 오류:# 이미지가 파티션보다 큽니다!
+< #C7EA46 Status:# Found installation files and partition.\n
+> #C7EA46 상태:# 설치 파일과 파티션을 찾았습니다.\n
+< #00DDFF Offset:# %08x, #00DDFF Size:# %X, #00DDFF Image size:# %d MiB\n
+> #00DDFF 오프셋:# %08x, #00DDFF 크기:# %X, #00DDFF 이미지 크기:# %d MiB\n
+< \nDo you want to continue?
+> \n계속하시겠습니까?
+< \222No
+> \222아니요
+< #FF8000 Android Flasher#
+> #FF8000 Android 플래셔#
+< #FFDD00 Error:# No Android GPT was found!
+> #FFDD00 오류:# Android GPT를 찾지 못했습니다!
+< #FF8000 Warning:# Kernel image not found!\n
+> #FF8000 경고:# 커널 이미지를 찾지 못했습니다!\n
+< #FF8000 Warning:# Kernel image too big!\n
+> #FF8000 경고:# 커널 이미지가 너무 큽니다!\n
+< #C7EA46 Success:# Kernel image flashed!\n
+> #C7EA46 성공:# 커널 이미지를 플래시했습니다!\n
+< #FF8000 Warning:# Kernel partition not found!\n
+> #FF8000 경고:# 커널 파티션을 찾지 못했습니다!\n
+< #FF8000 Warning:# Recovery image not found!\n
+> #FF8000 경고:# 리커버리 이미지를 찾지 못했습니다!\n
+< #FF8000 Warning:# Recovery image too big!\n
+> #FF8000 경고:# 리커버리 이미지가 너무 큽니다!\n
+< #C7EA46 Success:# Recovery image flashed!\n
+> #C7EA46 성공:# 리커버리 이미지를 플래시했습니다!\n
+< #FF8000 Warning:# Recovery partition not found!\n
+> #FF8000 경고:# 리커버리 파티션을 찾지 못했습니다!\n
+< #FF8000 Warning:# DTB image not found!
+> #FF8000 경고:# DTB 이미지를 찾지 못했습니다!
+< #FF8000 Warning:# DTB image too big!
+> #FF8000 경고:# DTB 이미지가 너무 큽니다!
+< #C7EA46 Success:# DTB image flashed!
+> #C7EA46 성공:# DTB 이미지를 플래시했습니다!
+< #FF8000 Warning:# DTB partition not found!
+> #FF8000 경고:# DTB 파티션을 찾지 못했습니다!
+< \n\nDo you want to reboot into Recovery\nto finish Android installation?
+> \n\nAndroid 설치를 마치기 위해\n리커버리로 재부팅하시겠습니까?
+< This will flash #C7EA46 Kernel#, #C7EA46 DTB# and #C7EA46 Recovery# if found.\n
+> 찾은 경우 #C7EA46 커널#, #C7EA46 DTB#, #C7EA46 리커버리#를 플래시합니다.\n
+< These will be deleted after a successful flash.\n
+> 플래시에 성공하면 해당 파일은 삭제됩니다.\n
+< Do you want to continue?
+> 계속하시겠습니까?
+< \222Flash Linux
+> \222Linux 플래시
+< \222Flash Android
+> \222Android 플래시
+< #FF8000 SD Partition Manager#
+> #FF8000 SD 파티션 관리자#
+< #FF8000 SD Partition Manager#\n\nSafety wait ends in{SP}
+> #FF8000 SD 파티션 관리자#\n\n안전 대기 남은 시간:{SP}
+< %d seconds...
+> %d초...
+< #FF8000 SD Partition Manager#\n\n
+> #FF8000 SD 파티션 관리자#\n\n
+< #FFDD00 Warning: Do you really want to continue?!#\n\n
+> #FFDD00 경고: 정말 계속하시겠습니까?!#\n\n
+< Press #FF8000 POWER# to Continue.\nPress #FF8000 VOL# to abort.
+> 계속하려면 #FF8000 전원#을 누르세요.\n취소하려면 #FF8000 볼륨#을 누르세요.
+< #00DDFF Status:# Initializing Ramdisk...
+> #00DDFF 상태:# 램디스크 초기화 중...
+< Please wait...
+> 잠시 기다려 주세요...
+< #FFDD00 Error:# Failed to initialize Ramdisk!
+> #FFDD00 오류:# 램디스크 초기화 실패!
+< #00DDFF Status:# Backing up files...
+> #00DDFF 상태:# 파일 백업 중...
+< #FFDD00 Error:# Failed to back up files!
+> #FFDD00 오류:# 파일 백업 실패!
+< #FFDD00 Error:# Failed to back up files!\nBootloader folder exceeds 1.2GB or corrupt!
+> #FFDD00 오류:# 파일 백업 실패!\nbootloader 폴더가 1.2GB를 넘거나 손상되었습니다!
+< #00DDFF Status:# Formatting FAT32 partition...
+> #00DDFF 상태:# FAT32 파티션 포맷 중...
+< #FFDD00 Error:# Failed to format disk (%d)!\n\n
+> #FFDD00 오류:# 디스크 포맷 실패 (%d)!\n\n
+< Remove the SD card and check that is OK.\nIf not, format it, reinsert it and\npress #FF8000 POWER#!
+> SD 카드를 빼서 정상인지 확인하세요.\n문제가 있으면 포맷 후 다시 넣고\n#FF8000 전원#을 누르세요!
+< #00DDFF Status:# Restoring files...
+> #00DDFF 상태:# 파일 복원 중...
+< #FFDD00 Error:# Failed to restore files!
+> #FFDD00 오류:# 파일 복원 실패!
+< #00DDFF Status:# Restored files but the operation failed!
+> #00DDFF 상태:# 파일은 복원했지만 작업에 실패했습니다!
+< #00DDFF Status:# Flashing partition table...
+> #00DDFF 상태:# 파티션 테이블 쓰는 중...
+< #00DDFF Status:# Done!
+> #00DDFF 상태:# 완료!
+< #FF8000 eMMC Partition Manager#
+> #FF8000 eMMC 파티션 관리자#
+< #FF8000 eMMC Partition Manager#\n\nSafety wait ends in{SP}
+> #FF8000 eMMC 파티션 관리자#\n\n안전 대기 남은 시간:{SP}
+< #FF8000 eMMC Partition Manager#\n\n
+> #FF8000 eMMC 파티션 관리자#\n\n
+< #00DDFF Status:# Initializing...
+> #00DDFF 상태:# 초기화 중...
+< #FFDD00 Failed to init eMMC!#
+> #FFDD00 eMMC 초기화 실패!#
+< #FFDD00 For formatting USER partition,#\n#FFDD00 BIS keys are needed!#
+> #FFDD00 USER 파티션을 포맷하려면#\n#FFDD00 BIS 키가 필요합니다!#
+< #00DDFF Status:# Formatting USER partition...
+> #00DDFF 상태:# USER 파티션 포맷 중...
+< #FF0000 HOS USER partition doesn't exist!#\nRestore HOS backup first...
+> #FF0000 HOS USER 파티션이 없습니다!#\n먼저 HOS 백업을 복원하세요...
+< #FF0000 Failed (%d)!#\nPlease try again...\n
+> #FF0000 실패 (%d)!#\n다시 시도해 주세요...\n
+< \222Start
+> \222시작
+< #FF8000 Partition Manager#
+> #FF8000 파티션 관리자#
+< #FFDD00 Warning: This will partition the SD Card!#\n\n
+> #FFDD00 경고: SD 카드 파티션을 새로 나눕니다!#\n\n
+< #C7EA46 Your files will be backed up and restored!#\n
+> #C7EA46 파일은 자동으로 백업 후 복원됩니다!#\n
+< #FFDD00 Any other partition will be wiped!#
+> #FFDD00 다른 파티션은 모두 지워집니다!#
+< #FFDD00 Your files will be wiped!#\n
+> #FFDD00 파일이 모두 지워집니다!#\n
+< #FFDD00 Any other partition will be also wiped!#\n
+> #FFDD00 다른 파티션도 모두 지워집니다!#\n
+< #FFDD00 Use USB UMS to copy them over!#
+> #FFDD00 USB UMS로 미리 복사해 두세요!#
+< #FFDD00 Warning: This will partition the eMMC!#\n\n
+> #FFDD00 경고: eMMC 파티션을 새로 나눕니다!#\n\n
+< #FFDD00 The USER partition will also be formatted!#
+> #FFDD00 USER 파티션도 포맷됩니다!#
+< \222Legacy
+> \222레거시
+< \222Dynamic
+> \222다이내믹
+< #FF8000 Android Partitioning#
+> #FF8000 Android 파티션 구성#
+< Please select a partition scheme:\n\n
+> 파티션 구성 방식을 선택하세요:\n\n
+< #C7EA46 Dynamic:# Android 13+ (Preferred)\n
+> #C7EA46 다이내믹:# Android 13+ (권장)\n
+< #C7EA46 Legacy:# Android 11\n
+> #C7EA46 레거시:# Android 11\n
+< #FF3C28 %d FULL#
+> #FF3C28 %d 전체#
+< \222Don't Backup
+> \222백업 안 함
+< Analyzing SD card usage. This might take a while...
+> SD 카드 사용량을 분석 중입니다. 시간이 걸릴 수 있습니다...
+< #96FF00 The SD Card files will be backed up automatically!#\n
+> #96FF00 SD 카드 파일은 자동으로 백업됩니다!#\n
+< #FFDD00 Any other partition will be wiped!#\n
+> #FFDD00 다른 파티션은 모두 지워집니다!#\n
+< #00DDFF Total files:# %d, #00DDFF Total size:# %d MiB
+> #00DDFF 전체 파일:# %d개, #00DDFF 전체 크기:# %d MiB
+< #FFDD00 The SD Card cannot be backed up automatically!#\n
+> #FFDD00 SD 카드를 자동으로 백업할 수 없습니다!#\n
+< #FFDD00 Any other partition will be also wiped!#\n\n
+> #FFDD00 다른 파티션도 모두 지워집니다!#\n\n
+< You will be asked to back up your files later via UMS.
+> 다음 단계에서 UMS로 파일을 백업하라는 안내가 나옵니다.
+< #00DDFF Current MBR partition layout:#
+> #00DDFF 현재 MBR 파티션 구성:#
+< Partition 0 - Type: %02x, Start: %08x, Size: %08x\n
+> 파티션 0 - 타입: %02x, 시작: %08x, 크기: %08x\n
+< Partition 1 - Type: %02x, Start: %08x, Size: %08x\n
+> 파티션 1 - 타입: %02x, 시작: %08x, 크기: %08x\n
+< Partition 2 - Type: %02x, Start: %08x, Size: %08x\n
+> 파티션 2 - 타입: %02x, 시작: %08x, 크기: %08x\n
+< Partition 3 - Type: %02x, Start: %08x, Size: %08x
+> 파티션 3 - 타입: %02x, 시작: %08x, 크기: %08x
+< #FF8000 Fix Hybrid MBR#
+> #FF8000 Hybrid MBR 수정#
+< #FFDD00 Failed to init SD!#
+> #FFDD00 SD 초기화 실패!#
+< #FFDD00 Warning:# No valid GPT was found!
+> #FFDD00 경고:# 올바른 GPT를 찾지 못했습니다!
+< #96FF00 Warning:# The Hybrid MBR needs no change!#
+> #96FF00 알림:# Hybrid MBR은 변경할 필요가 없습니다!#
+< #00DDFF Current MBR Layout:#\n
+> #00DDFF 현재 MBR 구성:#\n
+< Partition 3 - Type: %02x, Start: %08x, Size: %08x\n\n
+> 파티션 3 - 타입: %02x, 시작: %08x, 크기: %08x\n\n
+< #00DDFF New MBR Layout:#\n
+> #00DDFF 새 MBR 구성:#\n
+< #00DDFF The following need to be corrected:#\n
+> #00DDFF 다음 항목을 수정해야 합니다:#\n
+< - MBR attributes\n
+> - MBR 속성\n
+< - emuMMC GPT Partition address and size\n
+> - emuMMC GPT 파티션 주소와 크기\n
+< - GPT OOB/Empty Partitions (removal)\n
+> - GPT 범위 초과/빈 파티션 (제거)\n
+< #FF8000 Warning: Do you really want to continue?!#\n\n
+> #FF8000 경고: 정말 계속하시겠습니까?!#\n\n
+< #96FF00 The new Hybrid MBR was written successfully!#
+> #96FF00 새 Hybrid MBR을 기록했습니다!#
+< #FFDD00 Warning: The Hybrid MBR Fix was canceled!#
+> #FFDD00 경고: Hybrid MBR 수정이 취소되었습니다!#
+<  SD Partition Manager
+>  SD 파티션 관리자
+<  Fix Hybrid MBR/GPT
+>  Hybrid MBR/GPT 수정
+<  eMMC Partition Manager
+>  eMMC 파티션 관리자
+< Choose #FFDD00 new# partition layout:
+> #FFDD00 새# 파티션 구성을 선택하세요:
+< Note 1: Only up to #C7EA46 1.2GB# can be backed up. If more, you will be asked to back them manually at the next step.\n
+> 참고 1: 최대 #C7EA46 1.2GB#까지만 자동 백업됩니다. 초과하면 다음 단계에서 직접 백업하라는 안내가 나옵니다.\n
+< Note 2: Resized emuMMC formats the USER partition. A save data manager can be used to move them over.\n
+> 참고 2: emuMMC 크기를 바꾸면 USER 파티션이 포맷됩니다. 세이브 데이터 관리 앱으로 옮길 수 있습니다.\n
+< Note 3: The #C7EA46 Flash Linux# and #C7EA46 Flash Android# will flash files if suitable partitions and installer files are found.\n
+> 참고 3: 알맞은 파티션과 설치 파일이 있으면 #C7EA46 Linux 플래시#와 #C7EA46 Android 플래시#가 설치를 진행합니다.\n
+< Note 1: Any partition existing after the selected ones gets removed from the table.\n
+> 참고 1: 선택한 파티션 뒤에 있는 파티션은 테이블에서 제거됩니다.\n
+< Note 2: The HOS USER partition gets formatted. A save data manager can be used to move them over.\n
+> 참고 2: HOS USER 파티션이 포맷됩니다. 세이브 데이터 관리 앱으로 옮길 수 있습니다.\n
+<   Flash Linux
+>   Linux 플래시
+<   Flash Android
+>   Android 플래시
+<   Flash Android 11
+>   Android 11 플래시
+<   Flash Android 13+
+>   Android 13+ 플래시
+<   Next Step
+>   다음 단계

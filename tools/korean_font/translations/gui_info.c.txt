@@ -1,0 +1,416 @@
+# Console Info. Register dumps, vendor/model names and benchmark tables stay English.
+# Left "name" columns must keep the same number of \n as the value column next to them.
+< \222OK
+> \222확인
+< #FFDD00 Failed to dump to# %s#FFDD00 !#\nError: %d
+> #FFDD00 덤프 실패:# %s#FFDD00 !#\n오류: %d
+< Dumping to SD card finished!\nFiles: #C7EA46 backup/%s/dumps/#\n%s
+> SD 카드로 덤프를 마쳤습니다!\n파일 위치: #C7EA46 backup/%s/dumps/#\n%s
+< \222Dump
+> \222덤프
+< \222Close
+> \222닫기
+< #C7EA46 CAL0 Info#
+> #C7EA46 CAL0 정보#
+< #FFDD00 Failed to init eMMC!#
+> #FFDD00 eMMC 초기화 실패!#
+< #FFDD00 CAL0 is corrupt or wrong keys!#\n
+> #FFDD00 CAL0이 손상되었거나 키가 잘못되었습니다!#\n
+< #FF8000 CAL0 Version:#      %d\n
+> #FF8000 CAL0 버전:#        %d\n
+< #FF8000 Update Count:#      %d\n
+> #FF8000 업데이트 횟수:#    %d\n
+< #FF8000 Serial Number:#     %s\n
+> #FF8000 시리얼 번호:#      %s\n
+< #FF8000 Battery LOT:#       %s (%d)\n
+> #FF8000 배터리 LOT:#       %s (%d)\n
+< #FF8000 LCD Vendor:#{SP}{SP}{SP}{SP}{SP}{SP}{SP}{SP}
+> #FF8000 LCD 제조사:#{SP}{SP}{SP}{SP}{SP}{SP}{SP}{SP}
+<  (%06X)\n#FF8000 Touch Vendor:#      %d\n
+>  (%06X)\n#FF8000 터치 제조사:#      %d\n
+< #FF8000 IMU Type/Mount:#    %d / %d\n
+> #FF8000 IMU 종류/장착:#    %d / %d\n
+< #FF8000 Stick L/R Type:#    %02X / %02X\n
+> #FF8000 스틱 L/R 종류:#    %02X / %02X\n
+< #FF8000 SHA256 Hash Match:# %s
+> #FF8000 SHA256 해시 일치:# %s
+<  HW & Fuses Info
+>  하드웨어 및 퓨즈 정보
+<  Dump fuses
+>  퓨즈 덤프
+<  CAL0 Info
+>  CAL0 정보
+< #FF8000 Burnt Fuses (ODM 7/6):#\n
+> #FF8000 소모된 퓨즈 (ODM 7/6):#\n
+< ODM Fields (4/6/7):\n
+> ODM 필드 (4/6/7):\n
+< Secure Boot Key (SBK):\n
+> 보안 부팅 키 (SBK):\n
+< Device Key (DK):\n
+> 디바이스 키 (DK):\n
+< Public Key (PK SHA256):\n\n
+> 공개 키 (PK SHA256):\n\n
+< HOS Keygen Revision:\n
+> HOS 키 생성 리비전:\n
+< USB Controller (BROM):\n
+> USB 컨트롤러 (BROM):\n
+< Final Test Revision:\n
+> 최종 테스트 리비전:\n
+< Chip Probing Revision:\n
+> 칩 프로빙 리비전:\n
+< BootROM Revision:\n\n
+> BootROM 리비전:\n\n
+< Product Code:\n
+> 제품 코드:\n
+< Vendor Code:\n
+> 제조사 코드:\n
+< FAB/LOT Code:\n
+> FAB/LOT 코드:\n
+< Wafer ID:\n
+> 웨이퍼 ID:\n
+< X Coordinate:\n
+> X 좌표:\n
+< Y Coordinate:\n\n
+> Y 좌표:\n\n
+< Uptime:
+> 가동 시간:
+< #FF8000 Unknown#
+> #FF8000 알 수 없음#
+< #FF8000 Contact me!#
+> #FF8000 개발자에게 알려주세요!#
+< #FF8000 Forced DRAM Config 8GB#
+> #FF8000 DRAM 8GB 강제 설정#
+< #96FF00 Golden#
+> #96FF00 골든#
+< #FFD000 Overburnt#
+> #FFD000 과다 소모#
+< Can't be read (locked out)
+> 읽을 수 없음 (잠김)
+< #FF8000 Unknown# (%d)
+> #FF8000 알 수 없음# (%d)
+< #00DDFF Display Panel:#\n#FF8000 Model:#{SP}
+> #00DDFF 디스플레이 패널:#\n#FF8000 모델:#{SP}
+<  #FFDD00 Contact me!#
+>  #FFDD00 개발자에게 알려주세요!#
+< #FFDD00 Failed to get info!#
+> #FFDD00 정보를 가져오지 못했습니다!#
+< Unknown #FFDD00 Contact me!#
+> 알 수 없음 #FFDD00 개발자에게 알려주세요!#
+< \n\n#00DDFF Touch Panel:#\n#FF8000 Model:#{SP}
+> \n\n#00DDFF 터치 패널:#\n#FF8000 모델:#{SP}
+< %2X%2X%2X #FFDD00 Contact me!#
+> %2X%2X%2X #FFDD00 개발자에게 알려주세요!#
+< #FFDD00 Error!#
+> #FFDD00 오류!#
+< #FF8000 Contact me#
+> #FF8000 개발자에게 알려주세요#
+< #FFDD00 Error#
+> #FFDD00 오류#
+< \n\n#FFDD00 Failed to get touch info!#
+> \n\n#FFDD00 터치 정보를 가져오지 못했습니다!#
+< \n\n#96FF00 This unit is exploitable#\n#96FF00 to the RCM bug!#
+> \n\n#96FF00 이 기기는 RCM 버그를#\n#96FF00 이용할 수 있습니다!#
+< \n\n#FF8000 This unit is patched#\n#FF8000 to the RCM bug!#
+> \n\n#FF8000 이 기기는 RCM 버그가#\n#FF8000 패치되었습니다!#
+<  Bootrom Info
+>  Bootrom 정보
+<  Dump Bootrom
+>  Bootrom 덤프
+< #FFDD00 Failed to read ipatches. Error: %d#
+> #FFDD00 ipatch를 읽지 못했습니다. 오류: %d#
+< \222Continue
+> \222계속
+< #FF8000 Lockpick RCM#\n\nThis will launch Lockpick RCM.\nDo you want to continue?\n\n
+> #FF8000 Lockpick RCM#\n\nLockpick RCM을 실행합니다.\n계속하시겠습니까?\n\n
+< To return back from lockpick use\n#96FF00 Reboot to hekate#.
+> Lockpick에서 돌아오려면\n#96FF00 Reboot to hekate#를 사용하세요.
+< #C7EA46 Sandisk Device Report#
+> #C7EA46 Sandisk 장치 리포트#
+< #FFDD00 Device Report not supported!#
+> #FFDD00 장치 리포트를 지원하지 않습니다!#
+< #00DDFF Device report#\n
+> #00DDFF 장치 리포트#\n
+< #00DDFF Advanced Health Status#\n
+> #00DDFF 상세 상태 정보#\n
+< #00DDFF Advanced Health Status#\n#FFDD00 Empty!#
+> #00DDFF 상세 상태 정보#\n#FFDD00 비어 있음!#
+< #C7EA46 SD Vendor/Reserved Data#\nPlease wait..
+> #C7EA46 SD 제조사/예약 데이터#\n잠시 기다려 주세요..
+< #FFDD00 Failed to init SD!#
+> #FFDD00 SD 초기화 실패!#
+< #00DDFF Vendor/Reserved Registers#\n
+> #00DDFF 제조사/예약 레지스터#\n
+< #00DDFF Health Report Data#
+> #00DDFF 상태 리포트 데이터#
+< \n#FF8000 %08X:# Has data!
+> \n#FF8000 %08X:# 데이터 있음!
+< \n#FF8000 %08X:# Empty
+> \n#FF8000 %08X:# 비어 있음
+< #00DDFF Health Report Data#\n#FFDD00 Not supported!#
+> #00DDFF 상태 리포트 데이터#\n#FFDD00 지원하지 않음!#
+< #C7EA46 SD Vendor/Reserved Data#
+> #C7EA46 SD 제조사/예약 데이터#
+< #FF8000 %s Benchmark#\n[Raw Reads] Abort: VOL- & VOL+
+> #FF8000 %s 벤치마크#\n[Raw 읽기] 중단: VOL- & VOL+
+< SD Card
+> SD 카드
+< #FFDD00 Failed to init Storage!#
+> #FFDD00 저장장치 초기화 실패!#
+< \n#FFDD00                      Aborted!                     #
+> \n#FFDD00                      중단됨!                      #
+< \n#FFDD00                 IO Error occurred!                #
+> \n#FFDD00                 입출력 오류 발생!                 #
+< #FF8000 %s Benchmark#\n[Raw Reads]
+> #FF8000 %s 벤치마크#\n[Raw 읽기]
+<  Internal eMMC Info
+>  내장 eMMC 정보
+<  Benchmark
+>  벤치마크
+<  Device Report
+>  장치 리포트
+< Unknown{SP}
+> 알 수 없음{SP}
+< Auto
+> 자동
+<  + Manual
+>  + 수동
+< Off
+> 끔
+< Minor
+> 경미
+< #FFDD00 Degraded#
+> #FFDD00 저하#
+< #FFDD00 Critical#
+> #FFDD00 위험#
+< Normal (< 80%)
+> 정상 (< 80%)
+< Warning (> 80%)
+> 경고 (> 80%)
+< Critical (> 90%)
+> 위험 (> 90%)
+< Vendor ID:\n
+> 제조사 ID:\n
+< Model:\n
+> 모델:\n
+< Prod Rev:\n
+> 제품 리비전:\n
+< Month/Year:\n\n
+> 제조 월/년:\n\n
+< Cmd Classes:\n
+> 명령 클래스:\n
+< Max Bus Rate:\n
+> 최대 버스 속도:\n
+< Current Rate:\n
+> 현재 속도:\n
+< Enhanced Area:\n
+> 확장 영역:\n
+< Write Cache:\n\n
+> 쓰기 캐시:\n\n
+< Maintenance:\n
+> 유지 관리:\n
+< Estimated Life:\n
+> 예상 수명:\n
+< Reserved Used:
+> 예비 블록 사용:
+< #00DDFF eMMC Physical Partitions:#\n
+> #00DDFF eMMC 물리 파티션:#\n
+< \n#00DDFF GPP (eMMC USER) Partition Table:#\n
+> \n#00DDFF GPP (eMMC USER) 파티션 테이블:#\n
+< #FFDD00 Table does not fit on screen...#
+> #FFDD00 표가 화면에 다 들어가지 않습니다...#
+< #FFDD00 Partition table is empty!#
+> #FFDD00 파티션 테이블이 비어 있습니다!#
+< #FF8000 eMMC Issues Warning#\n\n
+> #FF8000 eMMC 문제 경고#\n\n
+< #FFDD00 Your eMMC is initialized in a slower mode,#\n
+> #FFDD00 eMMC가 느린 모드로 초기화되었거나,#\n
+< #FFDD00 or init/read/write errors occurred!#\n
+> #FFDD00 초기화/읽기/쓰기 오류가 발생했습니다!#\n
+< #FFDD00 This might mean hardware issues!#\n\n
+> #FFDD00 하드웨어 문제일 수 있습니다!#\n\n
+< #00DDFF Bus Speed:# %d MB/s\n\n
+> #00DDFF 버스 속도:# %d MB/s\n\n
+< #00DDFF SDMMC4 Errors:#\n
+> #00DDFF SDMMC4 오류:#\n
+< Init fails: %d\n
+> 초기화 실패: %d\n
+< Read/Write fails: %d\n
+> 읽기/쓰기 실패: %d\n
+< Read/Write errors: %d
+> 읽기/쓰기 오류: %d
+<  microSD Card Info
+>  microSD 카드 정보
+<  Vendor Registers
+>  제조사 레지스터
+< #D4FF00 Please wait...#
+> #D4FF00 잠시 기다려 주세요...#
+< #00DDFF Card ID#\n
+> #00DDFF 카드 ID#\n
+< OEM ID:\n
+> OEM ID:\n
+< HW rev:\n
+> HW 리비전:\n
+< FW rev:\n
+> FW 리비전:\n
+< Max Power:\n
+> 최대 전력:\n
+< Initial bus:
+> 초기 버스:
+< #FFDD00 Fake#{SP}
+> #FFDD00 가품#{SP}
+< #00DDFF Card-Specific Data#\n
+> #00DDFF 카드 상세 데이터 (CSD)#\n
+< Capacity:\n
+> 용량:\n
+< Capacity (LBA):\n
+> 용량 (LBA):\n
+< Bus Width:\n
+> 버스 폭:\n
+< Max Bus Speed:\n
+> 최대 버스 속도:\n
+< Speed Class:\n
+> 속도 등급:\n
+< UHS Classes:\n
+> UHS 등급:\n
+< Write Protect:\n
+> 쓰기 보호:\n
+< Vendor Info:
+> 제조사 정보:
+< #D4FF00 Acquiring info...#
+> #D4FF00 정보 가져오는 중...#
+< #00DDFF SDMMC1 Errors:#\n
+> #00DDFF SDMMC1 오류:#\n
+< Init fails:\n
+> 초기화 실패:\n
+< Read/Write fails:\n
+> 읽기/쓰기 실패:\n
+< Read/Write errors:
+> 읽기/쓰기 오류:
+< #00DDFF Found FAT FS:#\n
+> #00DDFF FAT 파일 시스템:#\n
+< Filesystem:\n
+> 파일 시스템:\n
+< Cluster:\n
+> 클러스터:\n
+< Size free/total:
+> 남은/전체 용량:
+<  Battery Info
+>  배터리 정보
+<  Dump Fuel Regs
+>  연료 게이지 레지스터 덤프
+< #00DDFF Fuel Gauge IC Info:#\n
+> #00DDFF 연료 게이지 IC 정보:#\n
+< Capacity now:\n
+> 현재 용량:\n
+< Capacity full:\n
+> 완충 용량:\n
+< Capacity (design):\n
+> 설계 용량:\n
+< Current now:\n
+> 현재 전류:\n
+< Current average:\n
+> 평균 전류:\n
+< Voltage now:\n
+> 현재 전압:\n
+< Voltage open-circuit:\n
+> 개방 전압:\n
+< Min voltage reached:\n
+> 최저 도달 전압:\n
+< Max voltage reached:\n
+> 최고 도달 전압:\n
+< Empty voltage:\n
+> 방전 기준 전압:\n
+< Battery temp:\n\n
+> 배터리 온도:\n\n
+< #00DDFF PMIC IC Info:#\n
+> #00DDFF PMIC IC 정보:#\n
+< Main PMIC:\n\n
+> 메인 PMIC:\n\n
+<  - Init{SP}
+>  - 초기값{SP}
+<  - Low{SP}
+>  - 낮음{SP}
+<  Error!#\n\n\n\n\n\n\n\n\n\n\n\n\n
+>  오류!#\n\n\n\n\n\n\n\n\n\n\n\n\n
+< #FF8000 Unknown OTP# (%02X)\n
+> #FF8000 알 수 없는 OTP# (%02X)\n
+< #00DDFF Battery Charger IC Info:#\n
+> #00DDFF 배터리 충전 IC 정보:#\n
+< Input current limit:\n
+> 입력 전류 제한:\n
+< System voltage limit:\n
+> 시스템 전압 제한:\n
+< Charge current limit:\n
+> 충전 전류 제한:\n
+< Charge voltage limit:\n
+> 충전 전압 제한:\n
+< Charge status:\n
+> 충전 상태:\n
+< Temperature status:\n\n
+> 온도 상태:\n\n
+< #00DDFF USB-PD IC Info:#\n
+> #00DDFF USB-PD IC 정보:#\n
+< Connection status:\n
+> 연결 상태:\n
+< Input Wattage Limit:\n
+> 입력 전력 제한:\n
+< USB-PD Profiles:
+> USB-PD 프로파일:
+< Not charging\n
+> 충전 안 함\n
+< Pre-charging\n
+> 예비 충전 중\n
+< Fast charging\n
+> 고속 충전 중\n
+< Charge terminated\n
+> 충전 완료\n
+< Unknown (%d)\n
+> 알 수 없음 (%d)\n
+< #FF8000 Cold#
+> #FF8000 저온#
+< #FF8000 Hot#
+> #FF8000 고온#
+< Unknown (%d)
+> 알 수 없음 (%d)
+<  Error!#\n\n\n\n\n
+>  오류!#\n\n\n\n\n
+<  Error!#
+>  오류!#
+< SoC & HW Info
+> SoC 및 하드웨어 정보
+< View Ipatches and dump the unpatched and patched versions\nof BootROM.\n
+> Ipatch를 확인하고 패치 전/후 BootROM을\n덤프합니다.\n
+< Or dump every single key via #C7EA46 Lockpick RCM#.\n
+> 또는 #C7EA46 Lockpick RCM#으로 모든 키를 덤프합니다.\n
+< View Ipatches and dump the unpatched and patched versions\nof BootROM. Or dump every single key via #C7EA46 Lockpick RCM#.\n
+> Ipatch를 확인하고 패치 전/후 BootROM을 덤프합니다.\n또는 #C7EA46 Lockpick RCM#으로 모든 키를 덤프합니다.\n
+< #FFDD00 bootloader/payloads/Lockpick_RCM.bin is missing or old!#\n
+> #FFDD00 bootloader/payloads/Lockpick_RCM.bin이 없거나 오래되었습니다!#\n
+<   HW & Fuses
+>   하드웨어 및 퓨즈
+< View and dump the cached #C7EA46 Fuses# and #C7EA46 KFuses#.\n
+> 캐시된 #C7EA46 퓨즈#와 #C7EA46 KFuse#를 보고 덤프합니다.\n
+< Fuses contain info about the SoC/SKU and KFuses HDCP keys.\n
+> 퓨즈에는 SoC/SKU 정보가, KFuse에는 HDCP 키가 들어 있습니다.\n
+< You can also see info about #C7EA46 DRAM#, #C7EA46 Screen# and #C7EA46 Touch panel#.
+> #C7EA46 DRAM#, #C7EA46 화면#, #C7EA46 터치 패널# 정보도 볼 수 있습니다.
+< Storage & Battery Info
+> 저장장치 및 배터리 정보
+< View info about the eMMC or microSD and their partition list.\n
+> eMMC 또는 microSD 정보와 파티션 목록을 확인합니다.\n
+< Additionally you can benchmark read speeds.
+> 읽기 속도 벤치마크도 할 수 있습니다.
+<   Battery
+>   배터리
+< View battery and battery charger related info.\n
+> 배터리 및 충전 관련 정보를 확인합니다.\n
+< Additionally you can dump battery charger's registers.\n
+> 충전 IC 레지스터도 덤프할 수 있습니다.\n
+< Connected
+> 연결됨
+< Disconnected
+> 연결 안 됨
+< Inactive
+> 비활성
+< Paired
+> 페어링됨

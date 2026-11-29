@@ -1,0 +1,159 @@
+# Text written into files (.sha256sums, ini) stays English.
+< \222OK
+> \222확인
+< \n#FF0000 Hash file could not be written (error %d)!#\n
+> \n#FF0000 해시 파일을 쓰지 못했습니다 (오류 %d)!#\n
+< #FF0000 Aborting..#\n
+> #FF0000 중단합니다..#\n
+< \n#FF0000 Failed to read %d blocks (@LBA %08X),#\n
+> \n#FF0000 %d개 블록 읽기 실패 (@LBA %08X),#\n
+< #FF0000 from eMMC! Verification failed..#\n
+> #FF0000 eMMC에서! 검증 실패..#\n
+< #FF0000 from SD card! Verification failed..#\n
+> #FF0000 SD 카드에서! 검증 실패..#\n
+< \n#FF0000 SD & eMMC data (@LBA %08X) do not match!#\n
+> \n#FF0000 SD와 eMMC 데이터가 일치하지 않습니다 (@LBA %08X)!#\n
+< \n#FF0000 Verification failed..#\n
+> \n#FF0000 검증 실패..#\n
+< #FFDD00 Verification was cancelled!#\n
+> #FFDD00 검증이 취소되었습니다!#\n
+< \n#FFDD00 File not found or could not be loaded!#\n#FFDD00 Verification failed..#\n
+> \n#FFDD00 파일이 없거나 불러오지 못했습니다!#\n#FFDD00 검증 실패..#\n
+< \n#FFDD00 Failed to find a partition...#\n
+> \n#FFDD00 파티션을 찾지 못했습니다...#\n
+< #96FF00 SD Card free space:# %d MiB\n#96FF00 Total backup size:# %d MiB\n\n
+> #96FF00 SD 카드 남은 공간:# %d MiB\n#96FF00 전체 백업 크기:# %d MiB\n\n
+< \n#FFBA00 Free space is smaller than backup size.#\n
+> \n#FFBA00 남은 공간이 백업 크기보다 작습니다.#\n
+< #FFDD00 Not enough free space for Partial Backup!#\n
+> #FFDD00 분할 백업을 위한 공간이 부족합니다!#\n
+< \n#AEFD14 Partial Backup in progress. Continuing...#\n
+> \n#AEFD14 분할 백업 진행 중. 계속합니다...#\n
+< \n#FFDD00 Not enough free space for Partial Backup!#\n
+> \n#FFDD00 분할 백업을 위한 공간이 부족합니다!#\n
+< \n#FFBA00 Partial Backup enabled (%d MiB parts)...#\n
+> \n#FFBA00 분할 백업 사용 (%d MiB 단위)...#\n
+< #FFDD00 An existing backup has been detected!#\n\n
+> #FFDD00 기존 백업이 발견되었습니다!#\n\n
+< Press #FF8000 POWER# to Continue.\nPress #FF8000 VOL# to abort.
+> 계속하려면 #FF8000 전원#을 누르세요.\n취소하려면 #FF8000 볼륨#을 누르세요.
+< #96FF00 Filepath:#\n%s\n#96FF00 Filename:# #FF8000 %s#
+> #96FF00 경로:#\n%s\n#96FF00 파일 이름:# #FF8000 %s#
+< \n#FF0000 Error (%d) while creating#\n#FFDD00 %s#\n
+> \n#FF0000 생성 중 오류 (%d)#\n#FFDD00 %s#\n
+< \n#FFDD00 Please try again...#\n
+> \n#FFDD00 다시 시도해 주세요...#\n
+< \n#FF0000 Error creating partial.idx file!#\n
+> \n#FF0000 partial.idx 파일 생성 오류!#\n
+< #96FF00 Partial Backup in progress!#\n\n
+> #96FF00 분할 백업 진행 중!#\n\n
+< #96FF00 1.# Press OK to unmount SD Card.\n
+> #96FF00 1.# 확인을 눌러 SD 카드를 마운트 해제합니다.\n
+< #96FF00 2.# Remove SD Card and move files to free space.\n
+> #96FF00 2.# SD 카드를 빼서 파일을 옮겨 공간을 확보합니다.\n
+< #FFDD00 Don\'t move the partial.idx file!#\n
+> #FFDD00 partial.idx 파일은 옮기지 마세요!#\n
+< #96FF00 3.# Re-insert SD Card.\n
+> #96FF00 3.# SD 카드를 다시 넣습니다.\n
+< #96FF00 4.# Select the SAME option again to continue.
+> #96FF00 4.# 계속하려면 같은 옵션을 다시 선택합니다.
+< \n#FFDD00 Error reading %d blocks @ LBA %08X,#\n
+> \n#FFDD00 %d개 블록 읽기 오류 @ LBA %08X,#\n
+< #FFDD00 from eMMC (try %d). #
+> #FFDD00 eMMC (시도 %d). #
+< #FFDD00 from emuMMC @ %08X (try %d). #
+> #FFDD00 emuMMC @ %08X (시도 %d). #
+< #FF0000 Aborting...#\nPlease try again...\n
+> #FF0000 중단합니다...#\n다시 시도해 주세요...\n
+< #FFDD00 Retrying...#\n
+> #FFDD00 다시 시도 중...#\n
+< \n#FF0000 Fatal error (%d) when writing to SD Card#\nPlease try again...\n
+> \n#FF0000 SD 카드 쓰기 중 치명적 오류 (%d)#\n다시 시도해 주세요...\n
+< \n#FFDD00 The backup was cancelled!#\n
+> \n#FFDD00 백업이 취소되었습니다!#\n
+< #96FF00 Partial Backup done!#\n\n
+> #96FF00 분할 백업 완료!#\n\n
+< You can now join the files if needed\nand get the complete eMMC RAW GPP backup.
+> 필요하면 파일을 합쳐서\n완전한 eMMC RAW GPP 백업을 만들 수 있습니다.
+< Checking for available free space...
+> 남은 공간 확인 중...
+< #FFDD00 Failed to init SD!#
+> #FFDD00 SD 초기화 실패!#
+< #FFDD00 Failed to init eMMC!#
+> #FFDD00 eMMC 초기화 실패!#
+< #00DDFF %02d: %s#\n#00DDFF Range: 0x%08X - 0x%08X#\n\n
+> #00DDFF %02d: %s#\n#00DDFF 범위: 0x%08X - 0x%08X#\n\n
+< #FFDD00 Failed!#\n
+> #FFDD00 실패!#\n
+< Done!\n
+> 완료!\n
+< Time taken: %dm %ds.\n#96FF00 Finished and verified!#
+> 소요 시간: %d분 %d초.\n#96FF00 완료 및 검증 성공!#
+< Time taken: %dm %ds.\nFinished!
+> 소요 시간: %d분 %d초.\n완료!
+< Time taken: %dm %ds.
+> 소요 시간: %d분 %d초.
+< \nNo single file, checking for part files...\n
+> \n단일 파일이 없어 분할 파일을 확인합니다...\n
+< \n#FF8000 Size of SD Card split backup exceeds#\n#FF8000 eMMC's selected part size!#\n#FFDD00 Aborting...#
+> \n#FF8000 SD 카드 분할 백업 크기가#\n#FF8000 선택한 eMMC 파티션보다 큽니다!#\n#FFDD00 중단합니다...#
+< \n#FFDD00 Error file not found#\n#FFDD00 %s.#\n\n
+> \n#FFDD00 오류: 파일 없음#\n#FFDD00 %s.#\n\n
+< \n#FFDD00 Restore folder is empty.#\n\n
+> \n#FFDD00 복원 폴더가 비어 있습니다.#\n\n
+< \n#FFDD00 The split file must be a#\n#FFDD00 multiple of 4 MiB.#\n#FFDD00 Aborting...#
+> \n#FFDD00 분할 파일 크기는#\n#FFDD00 4 MiB의 배수여야 합니다.#\n#FFDD00 중단합니다...#
+< %X sectors total.\n
+> 총 %X 섹터.\n
+< #FF8000 Size of SD Card split backup does not match#\n#FF8000 eMMC's selected part size!#\n\n
+> #FF8000 SD 카드 분할 백업 크기가#\n#FF8000 선택한 eMMC 파티션과 다릅니다!#\n\n
+< #FFDD00 The backup might be corrupted,#\n#FFDD00 or missing files!#\n#FFDD00 Aborting is suggested!#\n\n
+> #FFDD00 백업이 손상되었거나#\n#FFDD00 파일이 빠졌을 수 있습니다!#\n#FFDD00 중단을 권장합니다!#\n\n
+< \n#FF0000 Size of SD Card split backup does not match#\n#FF0000 eMMC's selected part size!#\n
+> \n#FF0000 SD 카드 분할 백업 크기가#\n#FF0000 선택한 eMMC 파티션과 다릅니다!#\n
+< \n#FF0000 Error (%d) while opening file. Continuing...#\n
+> \n#FF0000 파일 열기 오류 (%d). 계속합니다...#\n
+< \n#FFDD00 Error (%d) file not found. Continuing...#\n
+> \n#FFDD00 파일 없음 오류 (%d). 계속합니다...#\n
+< \n#FF8000 Size of SD Card backup exceeds#\n#FF8000 eMMC's selected part size!#\n#FFDD00 Aborting...#
+> \n#FF8000 SD 카드 백업 크기가#\n#FF8000 선택한 eMMC 파티션보다 큽니다!#\n#FFDD00 중단합니다...#
+< #FF8000 Size of the SD Card backup does not match#\n#FF8000 eMMC's selected part size!#\n\n
+> #FF8000 SD 카드 백업 크기가#\n#FF8000 선택한 eMMC 파티션과 다릅니다!#\n\n
+< #FFDD00 The backup might be corrupted!#\n#FFDD00 Aborting is suggested!#\n\n
+> #FFDD00 백업이 손상되었을 수 있습니다!#\n#FFDD00 중단을 권장합니다!#\n\n
+< \n#FF0000 Size of the SD Card backup does not match#\n#FF0000 eMMC's selected part size.#\n
+> \n#FF0000 SD 카드 백업 크기가#\n#FF0000 선택한 eMMC 파티션과 다릅니다.#\n
+< \nTotal restore size: %d MiB.\n
+> \n전체 복원 크기: %d MiB.\n
+< \n#FF0000 Error (%d) while opening file#\n#FFDD00 %s!#\n
+> \n#FF0000 파일 열기 오류 (%d)#\n#FFDD00 %s!#\n
+< \n#FF0000 Fatal error (%d) when reading from SD!#\n
+> \n#FF0000 SD 읽기 중 치명적 오류 (%d)!#\n
+< #FF0000 This device may be in an inoperative state!#\n
+> #FF0000 기기가 동작 불가 상태일 수 있습니다!#\n
+< #FFDD00 Please try again now!#\n
+> #FFDD00 지금 바로 다시 시도하세요!#\n
+< \n#FFDD00 Error writing %d blocks @ LBA %08X,#\n
+> \n#FFDD00 %d개 블록 쓰기 오류 @ LBA %08X,#\n
+< #FF0000 Aborting...#\n
+> #FF0000 중단합니다...#\n
+< #FFDD00 This may render the device inoperative!#
+> #FFDD00 기기가 동작하지 않게 될 수 있습니다!#
+< #FFDD00 This may render the emuMMC inoperative!#
+> #FFDD00 emuMMC가 동작하지 않게 될 수 있습니다!#
+< \n\n#FFDD00 Are you really sure?#
+> \n\n#FFDD00 정말 진행하시겠습니까?#
+< \n\nOnly the 1st emuMMC found can be restored!
+> \n\n처음 발견된 emuMMC 하나만 복원할 수 있습니다!
+< \n\nThe mode you selected will only restore\nthe partitions that it can find.\n
+> \n\n선택한 모드는 찾을 수 있는\n파티션만 복원합니다.\n
+< If it is not found, it will be skipped\nand continue with the next.
+> 찾지 못한 파티션은 건너뛰고\n다음 파티션을 계속 진행합니다.
+< \n\n#888888 Wait... (%ds)#
+> \n\n#888888 잠시 기다려 주세요... (%d초)#
+< \n\nPress #FF8000 POWER# to Continue.\nPress #FF8000 VOL# to abort.
+> \n\n계속하려면 #FF8000 전원#을 누르세요.\n취소하려면 #FF8000 볼륨#을 누르세요.
+< #FFDD00 Restore operation was aborted!#
+> #FFDD00 복원 작업이 중단되었습니다!#
+< #00DDFF %02d: %s#\n#00DDFF Range: 0x%08X - 0x%08X#\n\n\n\n\n
+> #00DDFF %02d: %s#\n#00DDFF 범위: 0x%08X - 0x%08X#\n\n\n\n\n

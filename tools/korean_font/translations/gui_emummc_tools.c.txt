@@ -1,0 +1,108 @@
+<   Create SD File emuMMC
+>   SD 파일 emuMMC 만들기
+<   Create SD Partition emuMMC
+>   SD 파티션 emuMMC 만들기
+< \222Continue
+> \222계속
+< \222Cancel
+> \222취소
+< \262Part 1
+> \262파티션 1
+< \262Part 2
+> \262파티션 2
+< \262Part 3
+> \262파티션 3
+< #C7EA46 Found applicable partition(s)!#\n
+> #C7EA46 사용 가능한 파티션을 찾았습니다!#\n
+< #FF8000 Choose a partition to continue:#\n\n
+> #FF8000 계속할 파티션을 선택하세요:#\n\n
+< #FFDD00 Failed to find applicable partition!#\n\n
+> #FFDD00 사용 가능한 파티션을 찾지 못했습니다!#\n\n
+< Partition table:\n
+> 파티션 테이블:\n
+< \n\n#FFDD00 Note:# Yellow entries have USER partition resized.
+> \n\n#FFDD00 참고:# 노란색 항목은 USER 파티션 크기가 조정된 것입니다.
+< \n#FF8000 Do you want to partition the SD card?#\n
+> \n#FF8000 SD 카드 파티션을 나누시겠습니까?#\n
+< #FF8000 (You will be asked on how to proceed)#
+> #FF8000 (진행 방법은 다음 단계에서 묻습니다)#
+< \222SD File
+> \222SD 파일
+< \222SD Partition
+> \222SD 파티션
+< Welcome to #C7EA46 emuMMC# creation tool!\n\n
+> #C7EA46 emuMMC# 생성 도구입니다!\n\n
+< Please choose what type of emuMMC you want to create.\n
+> 만들 emuMMC 종류를 선택하세요.\n
+< #FF8000 SD File# is saved as files in the FAT partition.\n
+> #FF8000 SD 파일#: FAT 파티션에 파일로 저장합니다.\n
+< #FF8000 SD Partition# is saved as raw image in an available partition.
+> #FF8000 SD 파티션#: 빈 파티션에 RAW 이미지로 저장합니다.
+< #FF8000 emuMMC Configuration#\n\n
+> #FF8000 emuMMC 설정#\n\n
+< #96FF00 The emuMMC configuration#\n#96FF00 was saved to sd card!#
+> #96FF00 emuMMC 설정이#\n#96FF00 SD 카드에 저장되었습니다!#
+< #C7EA46 Found suitable eMMC backup!#\n\n
+> #C7EA46 사용 가능한 eMMC 백업을 찾았습니다!#\n\n
+< #FF8000 Do you want to migrate it?#\n
+> #FF8000 이전(마이그레이션)하시겠습니까?#\n
+< #C7EA46 Found suitable emuMMC backup!#\n\n
+> #C7EA46 사용 가능한 emuMMC 백업을 찾았습니다!#\n\n
+< #C7EA46 Found SD Partition based emuMMC!#\n\n
+> #C7EA46 SD 파티션 방식 emuMMC를 찾았습니다!#\n\n
+< #FF8000 Do you want to repair the config and partition type for it?#\n
+> #FF8000 설정과 파티션 타입을 복구하시겠습니까?#\n
+< No emuMMC found!\n
+> emuMMC를 찾지 못했습니다!\n
+< \262Backup
+> \262백업
+< \262Fix RAW
+> \262RAW 복구
+< Welcome to #C7EA46 emuMMC# migration tool!\n\n
+> #C7EA46 emuMMC# 이전(마이그레이션) 도구입니다!\n\n
+< Please choose what type of migration you want to do.\n
+> 진행할 이전 방식을 선택하세요.\n
+< Anything that was not found will have the button disabled.
+> 찾지 못한 항목의 버튼은 비활성화됩니다.
+<   Change emuMMC
+>   emuMMC 변경
+<   Disable
+>   사용 안 함
+< SD Raw Partitions
+> SD RAW 파티션
+< Sector start: 0x%08X\nFolder: %s
+> 시작 섹터: 0x%08X\n폴더: %s
+< SD File Based
+> SD 파일 방식
+<   emuMMC Manage
+>   emuMMC 관리
+< emuMMC Info & Selection
+> emuMMC 정보 및 선택
+<   Enabled!#
+>   활성화됨!#
+<   Disabled!#
+>   비활성화됨!#
+< #00DDFF Type:# SD Raw Partition\n#00DDFF Sector:# 0x%08X\n#00DDFF Nintendo folder:# %s\n
+> #00DDFF 종류:# SD RAW 파티션\n#00DDFF 섹터:# 0x%08X\n#00DDFF Nintendo 폴더:# %s\n
+< #00DDFF Type:# SD File\n#00DDFF Base folder:# %s\n#00DDFF Nintendo folder:# %s\n
+> #00DDFF 종류:# SD 파일\n#00DDFF 기본 폴더:# %s\n#00DDFF Nintendo 폴더:# %s\n
+< emuMMC is disabled and eMMC will be used for boot.\n\n\n
+> emuMMC가 꺼져 있어 부팅 시 eMMC를 사용합니다.\n\n\n
+< Choose between images created in the emuMMC folder\n
+> emuMMC 폴더에 만든 이미지나 SD 카드 파티션 중에서\n
+< or in SD card partitions. You can have at most 3 partition\n
+> 선택하세요. 파티션 방식은 최대 3개,\n
+< based and countless file based.
+> 파일 방식은 개수 제한 없이 만들 수 있습니다.
+< emuMMC Tools
+> emuMMC 도구
+<   Create emuMMC
+>   emuMMC 만들기
+< Allows you to create a new #C7EA46 SD File# or #C7EA46 SD Raw Partition#\n
+> 새 #C7EA46 SD 파일# 또는 #C7EA46 SD RAW 파티션# emuMMC를\n
+< emuMMC. You can create it from eMMC or a eMMC Backup.\n
+> 만듭니다. eMMC 또는 eMMC 백업으로부터 만들 수 있습니다.\n
+<   Migrate emuMMC
+>   emuMMC 이전
+< Migrate a backup to a #C7EA46 SD File emuMMC# or repair an existing\n#C7EA46 SD Raw Partition emuMMC#.\n
+> 백업을 #C7EA46 SD 파일 emuMMC#로 이전하거나 기존\n#C7EA46 SD RAW 파티션 emuMMC#를 복구합니다.\n

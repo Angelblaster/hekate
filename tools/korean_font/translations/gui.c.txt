@@ -1,0 +1,149 @@
+# NOTE: ON/OFF toggle suffixes are cut by byte length in nyx_generic_onoff_toggle()/logs_onoff_toggle(),
+# so they must stay English and byte-identical.
+# Format: "< original C literal (as in source)" then "> Korean". Lines starting with # are comments.
+<   #FFDD00 Saving screenshot...#
+>   #FFDD00 스크린샷 저장 중...#
+<   #96FF00 Screenshot saved!#
+>   #96FF00 스크린샷 저장 완료!#
+<   #FFDD00 Screenshot failed!#
+>   #FFDD00 스크린샷 저장 실패!#
+< \222OK
+> \222확인
+< #FF8000 Battery Check#\n\n
+> #FF8000 배터리 확인#\n\n
+< #FFDD00 Battery is not enough to carry on#\n
+> #FFDD00 선택한 작업을 진행하기에#\n
+< #FFDD00 with selected operation!#\n\n
+> #FFDD00 배터리가 부족합니다!#\n\n
+< Charge to at least #C7EA46 3650 mV#, and try again!
+> 최소 #C7EA46 3650 mV# 이상 충전 후 다시 시도하세요!
+< #FF8000 SD Card Issues Warning#\n\n
+> #FF8000 SD 카드 문제 경고#\n\n
+< #FFDD00 The SD Card is initialized in 1-bit mode!#\n
+> #FFDD00 SD 카드가 1비트 모드로 초기화되었습니다!#\n
+< #FFDD00 This might mean detached or broken connector!#\n\n
+> #FFDD00 커넥터가 분리되었거나 손상되었을 수 있습니다!#\n\n
+< You might want to check\n#C7EA46 Console Info# -> #C7EA46 microSD#
+> 다음 메뉴를 확인해 보세요.\n#C7EA46 기기 정보# -> #C7EA46 microSD#
+<  Close
+>  닫기
+< \221Reboot (RCM)
+> \221재부팅 (RCM)
+< \221Power Off
+> \221전원 끄기
+< \221Do not reload
+> \221다시 불러오지 않음
+< \221Reboot
+> \221재부팅
+< \n#FF8000 SD card was removed!#\n\n#96FF00 Nyx will reload after inserting it.#\n\nReminder that you can use UMS instead of removing it.\n
+> \n#FF8000 SD 카드가 제거되었습니다!#\n\n#96FF00 다시 넣으면 Nyx가 재시작됩니다.#\n\nSD 카드를 빼는 대신 UMS를 사용할 수 있습니다.\n
+< #FF8000 eMMC Issues Warning#\n\n
+> #FF8000 eMMC 문제 경고#\n\n
+< #FFDD00 Your eMMC is initialized in a slower mode!#\n
+> #FFDD00 eMMC가 느린 모드로 초기화되었습니다!#\n
+< #FFDD00 This might mean hardware issues!#\n\n
+> #FFDD00 하드웨어 문제일 수 있습니다!#\n\n
+< You might want to check\n#C7EA46 Console Info# -> #C7EA46 eMMC#
+> 다음 메뉴를 확인해 보세요.\n#C7EA46 기기 정보# -> #C7EA46 eMMC#
+< \221OK
+> \221확인
+< \221Cancel
+> \221취소
+< #FF8000 Warning#\n\n
+> #FF8000 경고#\n\n
+< #FFDD00 Your real DRAM ID does not match your RAM!#\n
+> #FFDD00 실제 DRAM ID가 RAM과 일치하지 않습니다!#\n
+< #FFDD00 Density and rank differ!#\n\n
+> #FFDD00 용량(Density)과 랭크가 다릅니다!#\n\n
+< #FFDD00 Choosing to boot that way will cause #\n
+> #FFDD00 이대로 부팅하면 성능 저하나 #\n
+< #FFDD00 performance degradation or even crashes.#\n\n
+> #FFDD00 충돌이 발생할 수 있습니다.#\n\n
+< Do you really want to boot via OFW method?#
+> 정말 OFW 방식으로 부팅하시겠습니까?#
+< \221Reload
+> \221다시 불러오기
+< #FF8000 Do you really want#\n#FF8000 to reload hekate & Nyx?#\n\n
+> #FF8000 hekate와 Nyx를#\n#FF8000 다시 불러오시겠습니까?#\n\n
+< This also checks\n#96FF00 bootloader/update.bin#\nfor hekate updates
+> 이때 hekate 업데이트를 위해\n#96FF00 bootloader/update.bin#\n파일도 확인합니다.
+< \221Normal
+> \221일반
+< #FF8000 Choose where to reboot:#
+> #FF8000 재부팅 방식을 선택하세요:#
+< #FF8000 Do you really want#\n#FF8000 to power off?#
+> #FF8000 정말 전원을#\n#FF8000 끄시겠습니까?#
+< \221Unlock
+> \221잠금 해제
+< This switch is #96FF00 password locked#.\nTo unlock it, please enter the password.
+> 이 스위치는 #96FF00 비밀번호로 잠겨# 있습니다.\n잠금을 해제하려면 비밀번호를 입력하세요.
+< \222Cancel
+> \222취소
+< Select a payload to launch:
+> 실행할 페이로드를 선택하세요:
+< #FFDD00 Failed to init SD!#
+> #FFDD00 SD 초기화 실패!#
+< Launch#
+> 실행#
+<  hekate - Launch
+>  hekate - 실행
+<  Launch
+>  실행
+<  More Configurations
+>  추가 설정 목록
+<  Logs #D0D0D0 OFF#
+>  로그 #D0D0D0 OFF#
+< #FFDD00 No main boot entries found...#\n
+> #FFDD00 메인 부팅 항목이 없습니다...#\n
+< Check that #96FF00 bootloader/hekate_ipl.ini# has boot entries\n
+> #96FF00 bootloader/hekate_ipl.ini#에 부팅 항목이 있는지 확인하거나\n
+< or use #C7EA46 More configs# button for more boot entries.
+> #C7EA46 추가 설정# 버튼으로 다른 부팅 항목을 사용하세요.
+< #FFDD00 No .ini or boot entries found...#\n
+> #FFDD00 .ini 파일이나 부팅 항목이 없습니다...#\n
+< Check that a .ini file exists in #96FF00 bootloader/ini/#\n
+> #96FF00 bootloader/ini/# 폴더에 .ini 파일이 있고\n
+< and that it contains at least one entry.
+> 항목이 하나 이상 들어 있는지 확인하세요.
+< THE ALL IN ONE BOOTLOADER FOR ALL YOUR NEEDS
+> 필요한 모든 것을 담은 올인원 부트로더
+<  Launch#
+>  실행#
+<  More Configs#
+>  추가 설정#
+<  Nyx Settings
+>  Nyx 설정
+<  Payloads#
+>  페이로드#
+<  Power Off
+>  전원 끄기
+<  Reboot
+>  재부팅
+<  Reload
+>  다시 불러오기
+< \222OK!
+> \222확인
+< #FF8000 hekate Configuration#\n\n#96FF00 The configuration was saved to sd card!#
+> #FF8000 hekate 설정#\n\n#96FF00 설정이 SD 카드에 저장되었습니다!#
+< #FF8000 hekate Configuration#\n\n#FFDD00 Failed to save the configuration#\n#FFDD00 to sd card!#
+> #FF8000 hekate 설정#\n\n#FFDD00 설정을 SD 카드에#\n#FFDD00 저장하지 못했습니다!#
+< Save Options
+> 옵션 저장
+< \222Save
+> \222저장
+< #FF8000 Main configuration#\n\n
+> #FF8000 기본 설정#\n\n
+< You changed the configuration!\n\n
+> 설정이 변경되었습니다!\n\n
+< Do you want to save it?
+> 저장하시겠습니까?
+<  Home
+>  홈
+<  Tools
+>  도구
+<  Files
+>  파일
+<  Console Info
+>  기기 정보
+<  Options
+>  옵션

@@ -1,0 +1,30 @@
+name: Build Korean Nyx (hocate)
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: devkitpro/devkitarm:latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Host tools
+        run: |
+          command -v gcc >/dev/null || (apt-get update && apt-get install -y --no-install-recommends build-essential)
+
+      - name: Build hocate + Nyx
+        run: make -j"$(nproc)"
+
+      - name: Collect SD files
+        run: |
+          mkdir -p sd/bootloader/sys
+          cp output/nyx.bin sd/bootloader/sys/nyx.bin
+          cp prebuilt/bootloader/sys/res.pak sd/bootloader/sys/res.pak
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hocate-korean-sd
+          path: sd/

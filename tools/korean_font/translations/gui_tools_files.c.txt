@@ -1,0 +1,88 @@
+< \222OK
+> \222확인
+< Move:
+> 이동:
+< Copy:
+> 복사:
+< Clipboard empty
+> 클립보드 비어 있음
+< #C7EA46 Selected:# %s%s   #888888 |#   %s
+> #C7EA46 선택됨:# %s%s   #888888 |#   %s
+< No selection   #888888 |#   %s
+> 선택 없음   #888888 |#   %s
+< #96FF00 File saved.#
+> #96FF00 파일을 저장했습니다.#
+< #FFDD00 Save failed!#
+> #FFDD00 저장 실패!#
+< #FFDD00 File too large to edit.#
+> #FFDD00 파일이 너무 커서 편집할 수 없습니다.#
+< #FFDD00 Failed to init SD!#
+> #FFDD00 SD 초기화 실패!#
+< #FFDD00 Failed to open file!#
+> #FFDD00 파일을 열지 못했습니다!#
+< \n\n[... file truncated ...]
+> \n\n[... 파일 일부만 표시됨 ...]
+<  Edit
+>  편집
+< #FFDD00 Invalid name.#
+> #FFDD00 잘못된 이름입니다.#
+< #FFDD00 Operation failed!#
+> #FFDD00 작업 실패!#
+< #FFDD00 Nothing selected.#
+> #FFDD00 선택된 항목이 없습니다.#
+< #FFDD00 Not a folder or text file.#
+> #FFDD00 폴더나 텍스트 파일이 아닙니다.#
+<   Enter new folder name:
+>   새 폴더 이름 입력:
+<   Enter new name:
+>   새 이름 입력:
+< #FFDD00 Clipboard is empty.#
+> #FFDD00 클립보드가 비어 있습니다.#
+< #FFDD00 Source and destination are the same.#
+> #FFDD00 원본과 대상이 같습니다.#
+< #FFDD00 Cannot paste a folder into itself.#
+> #FFDD00 폴더를 자기 자신 안에 붙여넣을 수 없습니다.#
+< #FFDD00 Target already exists.#
+> #FFDD00 대상이 이미 있습니다.#
+< #FFDD00 Delete failed!#
+> #FFDD00 삭제 실패!#
+< \222Delete
+> \222삭제
+< \222Cancel
+> \222취소
+< Delete #FF8000 %s#%s?\n#FFDD00 This cannot be undone.#
+> #FF8000 %s#%s 삭제할까요?\n#FFDD00 되돌릴 수 없습니다.#
+<  and all of its contents
+>  (안의 모든 내용 포함)
+<   File Tools
+>   파일 도구
+< #C7EA46 Selected:# %s%s\n#888888 Folder:# %s
+> #C7EA46 선택됨:# %s%s\n#888888 폴더:# %s
+< #FFDD00 No file selected.# Long-press an item to pick one.\n#888888 Folder:# %s
+> #FFDD00 선택된 파일 없음.# 항목을 길게 눌러 선택하세요.\n#888888 폴더:# %s
+<   Select
+>   선택
+<   Open
+>   열기
+<   New Folder
+>   새 폴더
+<   Copy
+>   복사
+<   Cut
+>   잘라내기
+<   Paste
+>   붙여넣기
+<   Rename
+>   이름 변경
+<   Delete
+>   삭제
+<   Refresh
+>   새로 고침
+< #888888 Tap a folder or text file to open{SP}
+> #888888 폴더나 텍스트 파일을 눌러 열기{SP}
+<  Long-press an item for tools#
+>  길게 누르면 도구 메뉴#
+< \n\nFile\nTools\n\n
+> \n\n파일\n도구\n\n
+< No selection
+> 선택 없음

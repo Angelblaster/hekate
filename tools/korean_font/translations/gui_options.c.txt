@@ -1,0 +1,292 @@
+# Toggle labels keep their byte-exact " #00FFC9   ON #" suffix (cut by length in nyx_generic_onoff_toggle).
+# Drop-down padding spaces are kept so list widths stay similar.
+<  Close
+>  닫기
+<  Auto Boot
+>  자동 부팅
+<  Disable
+>  사용 안 함
+< Main configurations
+> 메인 설정
+< Ini folder configurations
+> Ini 폴더 설정
+< \222OK!
+> \222확인
+< #FF8000 Nyx Configuration#\n\n#96FF00 The configuration was saved to sd card!#
+> #FF8000 Nyx 설정#\n\n#96FF00 설정이 SD 카드에 저장되었습니다!#
+< #FF8000 Nyx Configuration#\n\n#FFDD00 Failed to save the configuration#\n#FFDD00 to sd card!#
+> #FF8000 Nyx 설정#\n\n#FFDD00 설정을 SD 카드에#\n#FFDD00 저장하지 못했습니다!#
+<  Nyx Color Theme
+>  Nyx 색상 테마
+<  Save & Reload
+>  저장 후 다시 불러오기
+< Accent color:
+> 강조 색상:
+< Theme color:
+> 테마 색상:
+<  Grey
+>  회색
+<  Black
+>  검정
+<  Custom Color
+>  사용자 색상
+< Accent sample:
+> 강조 색상 미리보기:
+< \222Done
+> \222완료
+< \222Cancel
+> \222취소
+< Enter #C7EA46 Date# and #C7EA46 Time# for Nyx\n
+> Nyx에서 사용할 #C7EA46 날짜#와 #C7EA46 시간#을 입력하세요.\n
+< Used in all file operations and menu.\n
+> 모든 파일 작업과 메뉴에 사용됩니다.\n
+< This doesn't alter the actual HW clock!
+> 실제 하드웨어 시계는 바뀌지 않습니다!
+< January\n
+> 1월\n
+< February\n
+> 2월\n
+< March\n
+> 3월\n
+< April\n
+> 4월\n
+< May\n
+> 5월\n
+< June\n
+> 6월\n
+< July\n
+> 7월\n
+< August\n
+> 8월\n
+< September\n
+> 9월\n
+< October\n
+> 10월\n
+< November\n
+> 11월\n
+< December
+> 12월
+<  Auto Daylight Saving Time
+>  일광 절약 시간 자동 적용
+< \222OK
+> \222확인
+< Dumping to SD card finished!\n
+> SD 카드로 덤프를 마쳤습니다!\n
+< Saved to: #C7EA46 switchroot/joycon_mac.[bin/ini]#\n\n
+> 저장 위치: #C7EA46 switchroot/joycon_mac.[bin/ini]#\n\n
+< #C7EA46 Success!#\n#C7EA46 Found 2 out of 2 Joy-Con pairing data!#\n
+> #C7EA46 성공!#\n#C7EA46 조이콘 페어링 정보 2개 중 2개를 찾았습니다!#\n
+< #FF8000 Failed!#\n#FF8000 Warning:# Found #FFDD00 %d out of 2# pairing data!\n
+> #FF8000 실패!#\n#FF8000 경고:# 페어링 정보를 #FFDD00 2개 중 %d개# 찾았습니다!\n
+< #C7EA46 Both pairing data are HOS based!#
+> #C7EA46 두 페어링 정보 모두 HOS 기반입니다!#
+< #FF8000 Warning:# #FFDD00 Left# pairing data is not HOS based!
+> #FF8000 경고:# #FFDD00 왼쪽# 페어링 정보가 HOS 기반이 아닙니다!
+< #FF8000 Warning:# #FFDD00 Right# pairing data is not HOS based!
+> #FF8000 경고:# #FFDD00 오른쪽# 페어링 정보가 HOS 기반이 아닙니다!
+< #FF8000 Warning:# #FFDD00 No# pairing data is HOS based!
+> #FF8000 경고:# #FFDD00 HOS 기반# 페어링 정보가 없습니다!
+< \n\n#FFDD00 Make sure that both Joy-Con are connected,#\n
+> \n\n#FFDD00 조이콘 두 개가 모두 연결되어 있고,#\n
+< #FFDD00 and that you paired them in HOS!#
+> #FFDD00 HOS에서 페어링했는지 확인하세요!#
+< \n\n#FF8000 Warning: Failed (%d) to get IMU calibration!#
+> \n\n#FF8000 경고: IMU 보정값을 가져오지 못했습니다 (%d)!#
+< Saved to: #C7EA46 switchroot/switch.cal#\n\n
+> 저장 위치: #C7EA46 switchroot/switch.cal#\n\n
+< #C7EA46 Success!#\n#C7EA46 Found Lite Gamepad data!#\n
+> #C7EA46 성공!#\n#C7EA46 Lite 게임패드 정보를 찾았습니다!#\n
+< #FFDD00 Failed to dump Joy-Con pairing info!#\n#FFDD00 Error: %d#
+> #FFDD00 조이콘 페어링 정보 덤프 실패!#\n#FFDD00 오류: %d#
+< #FFDD00 Failed to get Lite Gamepad info!#\n#FFDD00 Error: %d#
+> #FFDD00 Lite 게임패드 정보를 가져오지 못했습니다!#\n#FFDD00 오류: %d#
+< #FF8000 Display Timing#\n\nMeasuring...
+> #FF8000 디스플레이 타이밍#\n\n측정 중...
+< #FF8000 Display Timing#\n\n
+> #FF8000 디스플레이 타이밍#\n\n
+< Set: #C7EA46 %d Hz# - %d kHz pclk\n
+> 설정값: #C7EA46 %d Hz# - %d kHz pclk\n
+< Measured: #C7EA46 %d.%03d Hz# (%d/%d)\n
+> 측정값: #C7EA46 %d.%03d Hz# (%d/%d)\n
+< Frame: %d us nominal\n
+> 프레임: 기준 %d us\n
+< %d min / %d max\n
+> 최소 %d / 최대 %d\n
+< \n#FF8000 Frames stopped.#
+> \n#FF8000 프레임이 멈췄습니다.#
+< \n#FF8000 Late: %d#
+> \n#FF8000 지연: %d#
+< \n#C7EA46 No late frames.#
+> \n#C7EA46 지연된 프레임이 없습니다.#
+< Display refresh rate in #C7EA46 Hz#.\n
+> 화면 주사율 (#C7EA46 Hz#).\n
+< #FF8000 45# to #FF8000 65#. Applied on next boot.
+> #FF8000 45# ~ #FF8000 65#. 다음 부팅 시 적용됩니다.
+< \222Save
+> \222저장
+< #FF8000 Nyx configuration#\n\n
+> #FF8000 Nyx 설정#\n\n
+< You changed the configuration!\n\n
+> 설정이 변경되었습니다!\n\n
+< Do you want to save it?
+> 저장하시겠습니까?
+< \221Save
+> \221저장
+< \221Disable
+> \221해제
+< \221Cancel
+> \221취소
+< Set a (#FF8000 max 8 digit#) password\nto lock hocate on boot.\nThe password is stored in plain-text\non the microSD card!
+> 부팅 시 hocate를 잠글 비밀번호를\n설정하세요 (#FF8000 최대 8자리#).\n비밀번호는 microSD 카드에\n평문으로 저장됩니다!
+<  Nyx Settings
+>  Nyx 설정
+<  Password
+>  비밀번호
+<  Color Theme
+>  색상 테마
+< Customize #C7EA46 Theme# and #C7EA46 Accent# colors in Nyx.\n
+> Nyx의 #C7EA46 테마# 및 #C7EA46 강조# 색상을 변경합니다.\n
+<  Home Screen
+>  홈 화면
+< Main menu       \n
+> 메인 메뉴       \n
+< All Configs\n
+> 모든 설정\n
+< Launch\n
+> 실행\n
+< More Configs
+> 추가 설정
+< Select what screen to show on Nyx boot.\n
+> Nyx 시작 시 표시할 화면을 선택합니다.\n
+< #FF8000 All Configs:# #C7EA46 Combines More configs into Launch empty slots.#\n
+> #FF8000 모든 설정:# #C7EA46 추가 설정을 실행 화면의 빈 칸에 합쳐 표시합니다.#\n
+< #FF8000 Launch / More Configs:# #C7EA46 Uses the classic divided view.#
+> #FF8000 실행 / 추가 설정:# #C7EA46 기존처럼 나뉜 화면을 사용합니다.#
+<  Extended Boot Entries
+>  부팅 항목 확장
+< Sets the boot entries per line to 5. (Default is 4)\n
+> 한 줄당 부팅 항목 수를 5개로 설정합니다. (기본값 4개)\n
+< #C7EA46 This allows a total of 10 boot entries to be shown in Launch#\n
+> #C7EA46 실행 및 추가 설정 화면에 부팅 항목을 최대 10개까지#\n
+< #C7EA46 and More Configs sections.#\n\n\n
+> #C7EA46 표시할 수 있습니다.#\n\n\n
+<  Dump Joy-Con BT
+>  조이콘 BT 정보 덤프
+< Allows you to save the Switch and Joy-Con MAC addresses\n
+> 스위치와 조이콘의 MAC 주소 및 연결된 LTK를\n
+< and the LTKs associated with them. For #C7EA46 Android# and #C7EA46 Linux#.
+> 저장합니다. #C7EA46 Android# 및 #C7EA46 Linux#용입니다.
+<  Data Verification
+>  데이터 검증
+< Off (Fastest)\n
+> 끄기 (가장 빠름)\n
+< Sparse (Fast)    \n
+> 부분 (빠름)    \n
+< Full (Slow)\n
+> 전체 (느림)\n
+< Full (Hashes)
+> 전체 (해시)
+< Set the type of data verification done for backup and restore.\n
+> 백업 및 복원 시 수행할 데이터 검증 방식을 설정합니다.\n
+< Can be canceled without losing the backup/restore.\n
+> 검증을 취소해도 백업/복원 결과는 유지됩니다.\n
+<  Clock (Offset)
+>  시계 (오프셋)
+< Change clock offset manually.\n
+> 시계 오프셋을 직접 변경합니다.\n
+< #C7EA46 The entered Date and Time will be converted to an offset#\n
+> #C7EA46 입력한 날짜와 시간은 자동으로 오프셋으로 변환되며#\n
+< #C7EA46 automatically. This will be also used for FatFS operations.#
+> #C7EA46 FatFS 작업에도 사용됩니다.#
+<  Auto Boot #00FFC9   ON #
+>  자동 부팅 #00FFC9   ON #
+< Choose which boot entry or payload to automatically boot\nwhen injecting.
+> 페이로드 주입 시 자동으로 부팅할\n부팅 항목이나 페이로드를 선택합니다.
+<  Boot Time Delay{SP}{SP}
+>  부팅 대기 시간{SP}{SP}
+< No bootlogo    \n
+> 부트로고 없음    \n
+< 1 second\n
+> 1초\n
+< 2 seconds\n
+> 2초\n
+< 3 seconds\n
+> 3초\n
+< 4 seconds\n
+> 4초\n
+< 5 seconds\n
+> 5초\n
+< 6 seconds
+> 6초
+< Set how long to show bootlogo when autoboot is enabled.\n
+> 자동 부팅 사용 시 부트로고를 표시할 시간을 설정합니다.\n
+< #C7EA46 You can press# #FF8000 VOL-# #C7EA46 during that time to enter hekate's menu.#\n
+> #C7EA46 이 시간 동안# #FF8000 VOL-# #C7EA46 를 누르면 hekate 메뉴로 들어갑니다.#\n
+<  Auto NoGC
+>  NoGC 자동 적용
+< It checks fuses and applies the patch automatically\n
+> 퓨즈를 확인하여 상위 펌웨어인 경우 패치를 자동으로\n
+< if higher firmware. It is now a global config and set\n
+> 적용합니다. 이제 전역 설정이며 기본값은\n
+< at auto by default. (ON: Auto)\n\n\n
+> 자동입니다. (ON: 자동)\n\n\n
+<  Auto HOS Power Off
+>  HOS 종료 시 자동 전원 끄기
+< When Shutdown is used from HOS, the device wakes up after\n
+> HOS에서 시스템 종료를 하면 15초 뒤 기기가 다시 켜집니다.\n
+< 15s. Enable this to automatically power off on the next\npayload injection.
+> 켜 두면 다음 페이로드 주입 시\n자동으로 전원을 끕니다.
+<  Backlight
+>  화면 밝기
+< Set backlight brightness.\n\n
+> 화면 백라이트 밝기를 설정합니다.\n\n
+<  Update Reboot 2 Payload
+>  Reboot 2 Payload 업데이트
+< If #FF8000 FSS0# is used in the selected boot entry, the reboot 2 payload\n
+> 선택한 부팅 항목에서 #FF8000 FSS0#을 사용하면 reboot 2 payload\n
+< binary will be checked and forced to be updated to hekate.\n\n\n\n
+> 바이너리를 확인하여 hekate로 강제 업데이트합니다.\n\n\n\n
+<  DRAM Training
+>  DRAM 트레이닝
+< Trains DRAM to 1600 MHz on Nyx boot.\n
+> Nyx 시작 시 DRAM을 1600 MHz로 트레이닝합니다.\n
+< #FF8000 Disable only if your console hangs or fails to boot.#
+> #FF8000 기기가 멈추거나 부팅에 실패할 때만 끄세요.#
+< #C7EA46 DRAM is trained automatically by Minerva on this console.#
+> #C7EA46 이 기기에서는 Minerva가 DRAM을 자동으로 트레이닝합니다.#
+<  BPMP Clock
+>  BPMP 클럭
+< 408 MHz (Normal)   \n
+> 408 MHz (기본)   \n
+< 544 MHz (High)   \n
+> 544 MHz (높음)   \n
+< 563 MHz (High2)   \n
+> 563 MHz (높음2)   \n
+< 576 MHz (Super)   \n
+> 576 MHz (매우 높음)   \n
+< 589 MHz (Hyper)   \n
+> 589 MHz (최고)   \n
+< 608 MHz (Unsafe!){SP}{SP}{SP}
+> 608 MHz (위험!){SP}{SP}{SP}
+< BPMP clock applied on Nyx boot.\n
+> Nyx 시작 시 적용되는 BPMP 클럭입니다.\n
+< #FF8000 608 MHz may be unstable, use at your own risk.#
+> #FF8000 608 MHz는 불안정할 수 있으니 사용에 주의하세요.#
+< Refresh Rate
+> 주사율
+< Panel refresh rate, 60 Hz is stock.\n
+> 패널 주사율입니다. 기본값은 60 Hz입니다.\n
+< #FF8000 Above 60 Hz is not supported by every console.#
+> #FF8000 60 Hz 초과는 모든 기기에서 지원되지 않습니다.#
+<  Display Timing
+>  디스플레이 타이밍
+< Times the display controller's frames.\n
+> 디스플레이 컨트롤러의 프레임 시간을 측정합니다.\n
+< #C7EA46 Measures the controller, not the panel.#
+> #C7EA46 패널이 아닌 컨트롤러를 측정합니다.#
+< Advanced
+> 고급
+< General
+> 일반
+< Tests
+> 테스트

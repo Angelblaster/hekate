@@ -88,6 +88,12 @@ LV_FONT_DECLARE(ubuntu_mono);
 LV_FONT_DECLARE(hekate_symbol_120);
 #endif
 
+#if USE_KOREAN_FONT
+LV_FONT_DECLARE(korean_20);
+LV_FONT_DECLARE(korean_30);
+bool lv_font_korean_available(void);
+#endif
+
 #ifdef __cplusplus
 } /* extern "C" */
 #endif

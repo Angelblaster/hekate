@@ -769,17 +769,17 @@ static lv_res_t _action_flash_linux_data(lv_obj_t * btns, const char * txt)
 	lv_obj_set_style(dark_bg, &mbox_darken);
 	lv_obj_set_size(dark_bg, LV_HOR_RES, LV_VER_RES);
 
-	static const char *mbox_btn_map[] = { "\251", "\222OK", "\251", "" };
-	static const char *mbox_btn_map2[] = { "\223Delete Installation Files", "\221OK", "" };
+	static const char *mbox_btn_map[] = { "\251", "\222확인", "\251", "" };
+	static const char *mbox_btn_map2[] = { "\223설치 파일 삭제", "\221확인", "" };
 	lv_obj_t *mbox = lv_mbox_create(dark_bg, NULL);
 	lv_mbox_set_recolor_text(mbox, true);
 	lv_obj_set_width(mbox, LV_HOR_RES / 10 * 5);
 
-	lv_mbox_set_text(mbox, "#FF8000 Linux Flasher#");
+	lv_mbox_set_text(mbox, "#FF8000 Linux 플래셔#");
 
 	lv_obj_t *lbl_status = lv_label_create(mbox, NULL);
 	lv_label_set_recolor(lbl_status, true);
-	lv_label_set_text(lbl_status, "#C7EA46 Status:# Flashing Linux...");
+	lv_label_set_text(lbl_status, "#C7EA46 상태:# Linux 플래시 중...");
 
 	// Create container to keep content inside.
 	lv_obj_t *h1 = lv_cont_create(mbox, NULL);
@@ -815,7 +815,7 @@ static lv_res_t _action_flash_linux_data(lv_obj_t * btns, const char * txt)
 	res = f_open(&fp, path, FA_READ);
 	if (res)
 	{
-		lv_label_set_text(lbl_status, "#FFDD00 Error:# Failed to open 1st part!");
+		lv_label_set_text(lbl_status, "#FFDD00 오류:# 첫 번째 파트를 열지 못했습니다!");
 
 		goto exit;
 	}
@@ -858,7 +858,7 @@ static lv_res_t _action_flash_linux_data(lv_obj_t * btns, const char * txt)
 			res = f_open(&fp, path, FA_READ);
 			if (res)
 			{
-				s_printf(txt_buf, "#FFDD00 Error:# Failed to open part %d#", currPartIdx);
+				s_printf(txt_buf, "#FFDD00 오류:# 파트 %d을(를) 열지 못했습니다#", currPartIdx);
 				lv_label_set_text(lbl_status, txt_buf);
 				manual_system_maintenance(true);
 
@@ -878,7 +878,7 @@ static lv_res_t _action_flash_linux_data(lv_obj_t * btns, const char * txt)
 
 		if (res)
 		{
-			lv_label_set_text(lbl_status, "#FFDD00 Error:# Reading from SD!");
+			lv_label_set_text(lbl_status, "#FFDD00 오류:# SD 읽기 실패!");
 			manual_system_maintenance(true);
 
 			f_close(&fp);
@@ -899,7 +899,7 @@ static lv_res_t _action_flash_linux_data(lv_obj_t * btns, const char * txt)
 
 			if (retryCount >= 3)
 			{
-				lv_label_set_text(lbl_status, "#FFDD00 Error:# Writing to SD!");
+				lv_label_set_text(lbl_status, "#FFDD00 오류:# SD 쓰기 실패!");
 				manual_system_maintenance(true);
 
 				f_close(&fp);
@@ -1041,17 +1041,17 @@ static lv_res_t _action_check_flash_linux(lv_obj_t *btn)
 	lv_obj_set_style(dark_bg, &mbox_darken);
 	lv_obj_set_size(dark_bg, LV_HOR_RES, LV_VER_RES);
 
-	static const char *mbox_btn_map[] = { "\251", "\222OK", "\251", "" };
-	static const char *mbox_btn_map2[] = { "\222Continue", "\222Cancel", "" };
+	static const char *mbox_btn_map[] = { "\251", "\222확인", "\251", "" };
+	static const char *mbox_btn_map2[] = { "\222계속", "\222취소", "" };
 	lv_obj_t *mbox = lv_mbox_create(dark_bg, NULL);
 	lv_mbox_set_recolor_text(mbox, true);
 	lv_obj_set_width(mbox, LV_HOR_RES / 9 * 6);
 
-	lv_mbox_set_text(mbox, "#FF8000 Linux Flasher#");
+	lv_mbox_set_text(mbox, "#FF8000 Linux 플래셔#");
 
 	lv_obj_t *lbl_status = lv_label_create(mbox, NULL);
 	lv_label_set_recolor(lbl_status, true);
-	lv_label_set_text(lbl_status, "#C7EA46 Status:# Searching for files and partitions...");
+	lv_label_set_text(lbl_status, "#C7EA46 상태:# 파일과 파티션을 찾는 중...");
 
 	lv_obj_align(mbox, NULL, LV_ALIGN_CENTER, 0, 0);
 	lv_obj_set_top(mbox, true);
@@ -1066,7 +1066,7 @@ static lv_res_t _action_check_flash_linux(lv_obj_t *btn)
 	strcpy(path, "switchroot/install/l4t.00");
 	if (f_stat(path, NULL))
 	{
-		lv_label_set_text(lbl_status, "#FFDD00 Error:# Installation files not found!");
+		lv_label_set_text(lbl_status, "#FFDD00 오류:# 설치 파일을 찾지 못했습니다!");
 		goto error;
 	}
 
@@ -1074,7 +1074,7 @@ static lv_res_t _action_check_flash_linux(lv_obj_t *btn)
 	u32 size_sct = _get_available_l4t_partition();
 	if (!l4t_flash_ctxt.offset_sct || size_sct < 0x800000)
 	{
-		lv_label_set_text(lbl_status, "#FFDD00 Error:# No partition found!");
+		lv_label_set_text(lbl_status, "#FFDD00 오류:# 파티션을 찾지 못했습니다!");
 		goto error;
 	}
 
@@ -1112,7 +1112,7 @@ static lv_res_t _action_check_flash_linux(lv_obj_t *btn)
 			// If it exists, unaligned size for current part is not permitted.
 			if (!f_stat(path, NULL)) // NULL: Don't override current part fs info.
 			{
-				lv_label_set_text(lbl_status, "#FFDD00 Error:# The image is not aligned to 4 MiB!");
+				lv_label_set_text(lbl_status, "#FFDD00 오류:# 이미지가 4 MiB 단위로 정렬되어 있지 않습니다!");
 				goto error;
 			}
 
@@ -1128,15 +1128,15 @@ static lv_res_t _action_check_flash_linux(lv_obj_t *btn)
 	// Check if image size is bigger than the partition available.
 	if (l4t_flash_ctxt.image_size_sct > size_sct)
 	{
-		lv_label_set_text(lbl_status, "#FFDD00 Error:# The image is bigger than the partition!");
+		lv_label_set_text(lbl_status, "#FFDD00 오류:# 이미지가 파티션보다 큽니다!");
 		goto error;
 	}
 
 	char *txt_buf = malloc(SZ_4K);
 	s_printf(txt_buf,
-		"#C7EA46 Status:# Found installation files and partition.\n"
-		"#00DDFF Offset:# %08x, #00DDFF Size:# %X, #00DDFF Image size:# %d MiB\n"
-		"\nDo you want to continue?", l4t_flash_ctxt.offset_sct, size_sct, l4t_flash_ctxt.image_size_sct >> 11);
+		"#C7EA46 상태:# 설치 파일과 파티션을 찾았습니다.\n"
+		"#00DDFF 오프셋:# %08x, #00DDFF 크기:# %X, #00DDFF 이미지 크기:# %d MiB\n"
+		"\n계속하시겠습니까?", l4t_flash_ctxt.offset_sct, size_sct, l4t_flash_ctxt.image_size_sct >> 11);
 	lv_label_set_text(lbl_status, txt_buf);
 	free(txt_buf);
 	lv_mbox_add_btns(mbox, mbox_btn_map2, _action_flash_linux_data);
@@ -1206,17 +1206,17 @@ static lv_res_t _action_flash_android_data(lv_obj_t * btns, const char * txt)
 	lv_obj_set_style(dark_bg, &mbox_darken);
 	lv_obj_set_size(dark_bg, LV_HOR_RES, LV_VER_RES);
 
-	static const char *mbox_btn_map[] = { "\251", "\222OK", "\251", "" };
-	static const char *mbox_btn_map2[] = { "\222Continue", "\222No", "" };
+	static const char *mbox_btn_map[] = { "\251", "\222확인", "\251", "" };
+	static const char *mbox_btn_map2[] = { "\222계속", "\222아니요", "" };
 	lv_obj_t *mbox = lv_mbox_create(dark_bg, NULL);
 	lv_mbox_set_recolor_text(mbox, true);
 	lv_obj_set_width(mbox, LV_HOR_RES / 9 * 6);
 
-	lv_mbox_set_text(mbox, "#FF8000 Android Flasher#");
+	lv_mbox_set_text(mbox, "#FF8000 Android 플래셔#");
 
 	lv_obj_t *lbl_status = lv_label_create(mbox, NULL);
 	lv_label_set_recolor(lbl_status, true);
-	lv_label_set_text(lbl_status, "#C7EA46 Status:# Searching for files and partitions...");
+	lv_label_set_text(lbl_status, "#C7EA46 상태:# 파일과 파티션을 찾는 중...");
 
 	lv_obj_align(mbox, NULL, LV_ALIGN_CENTER, 0, 0);
 	lv_obj_set_top(mbox, true);
@@ -1233,7 +1233,7 @@ static lv_res_t _action_flash_android_data(lv_obj_t * btns, const char * txt)
 	// Validate GPT header.
 	if (memcmp(&gpt->header.signature, "EFI PART", 8) || gpt->header.num_part_ents > 128)
 	{
-		lv_label_set_text(lbl_status, "#FFDD00 Error:# No Android GPT was found!");
+		lv_label_set_text(lbl_status, "#FFDD00 오류:# Android GPT를 찾지 못했습니다!");
 		goto error;
 	}
 
@@ -1244,7 +1244,7 @@ static lv_res_t _action_flash_android_data(lv_obj_t * btns, const char * txt)
 	strcpy(path, "switchroot/install/boot.img");
 	if (f_stat(path, NULL))
 	{
-		s_printf(txt_buf, "#FF8000 Warning:# Kernel image not found!\n");
+		s_printf(txt_buf, "#FF8000 경고:# 커널 이미지를 찾지 못했습니다!\n");
 		goto boot_img_not_found;
 	}
 
@@ -1276,19 +1276,19 @@ static lv_res_t _action_flash_android_data(lv_obj_t * btns, const char * txt)
 		}
 
 		if ((file_size >> 9) > size_sct)
-			s_printf(txt_buf, "#FF8000 Warning:# Kernel image too big!\n");
+			s_printf(txt_buf, "#FF8000 경고:# 커널 이미지가 너무 큽니다!\n");
 		else
 		{
 			sdmmc_storage_write(part_info.storage, offset_sct, file_size >> 9, buf);
 
-			s_printf(txt_buf, "#C7EA46 Success:# Kernel image flashed!\n");
+			s_printf(txt_buf, "#C7EA46 성공:# 커널 이미지를 플래시했습니다!\n");
 			f_unlink(path);
 		}
 
 		free(buf);
 	}
 	else
-		s_printf(txt_buf, "#FF8000 Warning:# Kernel partition not found!\n");
+		s_printf(txt_buf, "#FF8000 경고:# 커널 파티션을 찾지 못했습니다!\n");
 
 boot_img_not_found:
 	lv_label_set_text(lbl_status, txt_buf);
@@ -1302,7 +1302,7 @@ boot_img_not_found:
 		strcpy(path, "switchroot/install/twrp.img");
 		if (f_stat(path, NULL))
 		{
-			strcat(txt_buf, "#FF8000 Warning:# Recovery image not found!\n");
+			strcat(txt_buf, "#FF8000 경고:# 리커버리 이미지를 찾지 못했습니다!\n");
 			goto recovery_not_found;
 		}
 	}
@@ -1338,18 +1338,18 @@ boot_img_not_found:
 		}
 
 		if ((file_size >> 9) > size_sct)
-			strcat(txt_buf, "#FF8000 Warning:# Recovery image too big!\n");
+			strcat(txt_buf, "#FF8000 경고:# 리커버리 이미지가 너무 큽니다!\n");
 		else
 		{
 			sdmmc_storage_write(part_info.storage, offset_sct, file_size >> 9, buf);
-			strcat(txt_buf, "#C7EA46 Success:# Recovery image flashed!\n");
+			strcat(txt_buf, "#C7EA46 성공:# 리커버리 이미지를 플래시했습니다!\n");
 			f_unlink(path);
 		}
 
 		free(buf);
 	}
 	else
-		strcat(txt_buf, "#FF8000 Warning:# Recovery partition not found!\n");
+		strcat(txt_buf, "#FF8000 경고:# 리커버리 파티션을 찾지 못했습니다!\n");
 
 recovery_not_found:
 	lv_label_set_text(lbl_status, txt_buf);
@@ -1362,7 +1362,7 @@ recovery_not_found:
 		strcpy(path, "switchroot/install/tegra210-icosa.dtb");
 		if (f_stat(path, NULL))
 		{
-			strcat(txt_buf, "#FF8000 Warning:# DTB image not found!");
+			strcat(txt_buf, "#FF8000 경고:# DTB 이미지를 찾지 못했습니다!");
 			goto dtb_not_found;
 		}
 	}
@@ -1398,18 +1398,18 @@ recovery_not_found:
 		}
 
 		if ((file_size >> 9) > size_sct)
-			strcat(txt_buf, "#FF8000 Warning:# DTB image too big!");
+			strcat(txt_buf, "#FF8000 경고:# DTB 이미지가 너무 큽니다!");
 		else
 		{
 			sdmmc_storage_write(part_info.storage, offset_sct, file_size >> 9, buf);
-			strcat(txt_buf, "#C7EA46 Success:# DTB image flashed!");
+			strcat(txt_buf, "#C7EA46 성공:# DTB 이미지를 플래시했습니다!");
 			f_unlink(path);
 		}
 
 		free(buf);
 	}
 	else
-		strcat(txt_buf, "#FF8000 Warning:# DTB partition not found!");
+		strcat(txt_buf, "#FF8000 경고:# DTB 파티션을 찾지 못했습니다!");
 
 dtb_not_found:
 	lv_label_set_text(lbl_status, txt_buf);
@@ -1433,7 +1433,7 @@ error:
 	if (boot_recovery)
 	{
 		// If a Recovery partition was found, ask user if rebooting into it is wanted.
-		strcat(txt_buf,"\n\nDo you want to reboot into Recovery\nto finish Android installation?");
+		strcat(txt_buf,"\n\nAndroid 설치를 마치기 위해\n리커버리로 재부팅하시겠습니까?");
 		lv_label_set_text(lbl_status, txt_buf);
 		lv_mbox_add_btns(mbox, mbox_btn_map2, _action_reboot_recovery);
 	}
@@ -1458,19 +1458,19 @@ static lv_res_t _action_flash_android(lv_obj_t *btn)
 	lv_obj_set_style(dark_bg, &mbox_darken);
 	lv_obj_set_size(dark_bg, LV_HOR_RES, LV_VER_RES);
 
-	static const char *mbox_btn_map[] = { "\222Continue", "\222Cancel", "" };
+	static const char *mbox_btn_map[] = { "\222계속", "\222취소", "" };
 	lv_obj_t *mbox = lv_mbox_create(dark_bg, NULL);
 	lv_mbox_set_recolor_text(mbox, true);
 	lv_obj_set_width(mbox, LV_HOR_RES / 9 * 6);
 
-	lv_mbox_set_text(mbox, "#FF8000 Android Flasher#");
+	lv_mbox_set_text(mbox, "#FF8000 Android 플래셔#");
 
 	lv_obj_t *lbl_status = lv_label_create(mbox, NULL);
 	lv_label_set_recolor(lbl_status, true);
 	lv_label_set_text(lbl_status,
-		"This will flash #C7EA46 Kernel#, #C7EA46 DTB# and #C7EA46 Recovery# if found.\n"
-		"These will be deleted after a successful flash.\n"
-		"Do you want to continue?");
+		"찾은 경우 #C7EA46 커널#, #C7EA46 DTB#, #C7EA46 리커버리#를 플래시합니다.\n"
+		"플래시에 성공하면 해당 파일은 삭제됩니다.\n"
+		"계속하시겠습니까?");
 
 	lv_mbox_add_btns(mbox, mbox_btn_map, _action_flash_android_data);
 	lv_obj_align(mbox, NULL, LV_ALIGN_CENTER, 0, 0);
@@ -1602,15 +1602,15 @@ static lv_res_t _sd_create_mbox_start_partitioning()
 	lv_obj_set_style(dark_bg, &mbox_darken);
 	lv_obj_set_size(dark_bg, LV_HOR_RES, LV_VER_RES);
 
-	static const char *mbox_btn_map[] =  { "\251", "\222OK", "\251", "" };
-	static const char *mbox_btn_map1[] = { "\222SD UMS", "\222Flash Linux", "\222Flash Android", "\221OK", "" };
-	static const char *mbox_btn_map2[] = { "\222SD UMS", "\222Flash Linux", "\221OK", "" };
-	static const char *mbox_btn_map3[] = { "\222SD UMS", "\222Flash Android", "\221OK", "" };
+	static const char *mbox_btn_map[] =  { "\251", "\222확인", "\251", "" };
+	static const char *mbox_btn_map1[] = { "\222SD UMS", "\222Linux 플래시", "\222Android 플래시", "\221확인", "" };
+	static const char *mbox_btn_map2[] = { "\222SD UMS", "\222Linux 플래시", "\221확인", "" };
+	static const char *mbox_btn_map3[] = { "\222SD UMS", "\222Android 플래시", "\221확인", "" };
 	lv_obj_t *mbox = lv_mbox_create(dark_bg, NULL);
 	lv_mbox_set_recolor_text(mbox, true);
 	lv_obj_set_width(mbox, LV_HOR_RES / 9 * 6);
 
-	lv_mbox_set_text(mbox, "#FF8000 SD Partition Manager#");
+	lv_mbox_set_text(mbox, "#FF8000 SD 파티션 관리자#");
 	lv_obj_align(mbox, NULL, LV_ALIGN_CENTER, 0, 0);
 	lv_obj_set_top(mbox, true);
 
@@ -1618,14 +1618,14 @@ static lv_res_t _sd_create_mbox_start_partitioning()
 
 	// Use safety wait if backup is not possible.
 	char *txt_buf = malloc(SZ_4K);
-	strcpy(txt_buf, "#FF8000 SD Partition Manager#\n\nSafety wait ends in ");
+	strcpy(txt_buf, "#FF8000 SD 파티션 관리자#\n\n안전 대기 남은 시간: ");
 	lv_mbox_set_text(mbox, txt_buf);
 
 	u32 seconds = 5;
 	u32 text_idx = strlen(txt_buf);
 	while (seconds)
 	{
-		s_printf(txt_buf + text_idx, "%d seconds...", seconds);
+		s_printf(txt_buf + text_idx, "%d초...", seconds);
 		lv_mbox_set_text(mbox, txt_buf);
 		manual_system_maintenance(true);
 		msleep(1000);
@@ -1633,9 +1633,9 @@ static lv_res_t _sd_create_mbox_start_partitioning()
 	}
 
 	lv_mbox_set_text(mbox,
-		"#FF8000 SD Partition Manager#\n\n"
-		"#FFDD00 Warning: Do you really want to continue?!#\n\n"
-		"Press #FF8000 POWER# to Continue.\nPress #FF8000 VOL# to abort.");
+		"#FF8000 SD 파티션 관리자#\n\n"
+		"#FFDD00 경고: 정말 계속하시겠습니까?!#\n\n"
+		"계속하려면 #FF8000 전원#을 누르세요.\n취소하려면 #FF8000 볼륨#을 누르세요.");
 	lv_obj_align(mbox, NULL, LV_ALIGN_CENTER, 0, 0);
 	manual_system_maintenance(true);
 
@@ -1645,7 +1645,7 @@ static lv_res_t _sd_create_mbox_start_partitioning()
 		goto exit;
 
 	// Start partitioning.
-	lv_mbox_set_text(mbox, "#FF8000 SD Partition Manager#");
+	lv_mbox_set_text(mbox, "#FF8000 SD 파티션 관리자#");
 	lv_obj_align(mbox, NULL, LV_ALIGN_CENTER, 0, 0);
 	manual_system_maintenance(true);
 
@@ -1675,36 +1675,36 @@ static lv_res_t _sd_create_mbox_start_partitioning()
 	// Read current MBR.
 	sdmmc_storage_read(part_info.storage, 0, 1, &part_info.mbr_old);
 
-	lv_label_set_text(lbl_status, "#00DDFF Status:# Initializing Ramdisk...");
-	lv_label_set_text(lbl_paths[0], "Please wait...");
+	lv_label_set_text(lbl_status, "#00DDFF 상태:# 램디스크 초기화 중...");
+	lv_label_set_text(lbl_paths[0], "잠시 기다려 주세요...");
 	lv_obj_align(mbox, NULL, LV_ALIGN_CENTER, 0, 0);
 	manual_system_maintenance(true);
 
 	// Initialize RAM disk.
 	if (ram_disk_init(&ram_fs, RAM_DISK_SZ))
 	{
-		lv_label_set_text(lbl_status, "#FFDD00 Error:# Failed to initialize Ramdisk!");
+		lv_label_set_text(lbl_status, "#FFDD00 오류:# 램디스크 초기화 실패!");
 		goto error;
 	}
 
-	lv_label_set_text(lbl_status, "#00DDFF Status:# Backing up files...");
+	lv_label_set_text(lbl_status, "#00DDFF 상태:# 파일 백업 중...");
 	manual_system_maintenance(true);
 
 	// Do full or hekate/Nyx backup.
 	if (_backup_and_restore_files(true, lbl_paths))
 	{
 		if (part_info.backup_possible)
-			lv_label_set_text(lbl_status, "#FFDD00 Error:# Failed to back up files!");
+			lv_label_set_text(lbl_status, "#FFDD00 오류:# 파일 백업 실패!");
 		else
-			lv_label_set_text(lbl_status, "#FFDD00 Error:# Failed to back up files!\nBootloader folder exceeds 1.2GB or corrupt!");
+			lv_label_set_text(lbl_status, "#FFDD00 오류:# 파일 백업 실패!\nbootloader 폴더가 1.2GB를 넘거나 손상되었습니다!");
 
 		goto error;
 	}
 
 	f_unmount("sd:"); // Unmount SD card.
 
-	lv_label_set_text(lbl_status, "#00DDFF Status:# Formatting FAT32 partition...");
-	lv_label_set_text(lbl_paths[0], "Please wait...");
+	lv_label_set_text(lbl_status, "#00DDFF 상태:# FAT32 파티션 포맷 중...");
+	lv_label_set_text(lbl_paths[0], "잠시 기다려 주세요...");
 	lv_label_set_text(lbl_paths[1], " ");
 	manual_system_maintenance(true);
 
@@ -1734,8 +1734,8 @@ static lv_res_t _sd_create_mbox_start_partitioning()
 	if (mkfs_error)
 	{
 		// Failed to format.
-		s_printf((char *)buf, "#FFDD00 Error:# Failed to format disk (%d)!\n\n"
-			"Remove the SD card and check that is OK.\nIf not, format it, reinsert it and\npress #FF8000 POWER#!", mkfs_error);
+		s_printf((char *)buf, "#FFDD00 오류:# 디스크 포맷 실패 (%d)!\n\n"
+			"SD 카드를 빼서 정상인지 확인하세요.\n문제가 있으면 포맷 후 다시 넣고\n#FF8000 전원#을 누르세요!", mkfs_error);
 
 		lv_label_set_text(lbl_status, (char *)buf);
 		lv_label_set_text(lbl_paths[0], " ");
@@ -1747,7 +1747,7 @@ static lv_res_t _sd_create_mbox_start_partitioning()
 
 		sd_mount();
 
-		lv_label_set_text(lbl_status, "#00DDFF Status:# Restoring files...");
+		lv_label_set_text(lbl_status, "#00DDFF 상태:# 파일 복원 중...");
 		manual_system_maintenance(true);
 
 		// Restore backed up files back to SD.
@@ -1756,13 +1756,13 @@ static lv_res_t _sd_create_mbox_start_partitioning()
 			// Failed to restore files. Try again once more.
 			if (_backup_and_restore_files(false, lbl_paths))
 			{
-				lv_label_set_text(lbl_status, "#FFDD00 Error:# Failed to restore files!");
+				lv_label_set_text(lbl_status, "#FFDD00 오류:# 파일 복원 실패!");
 				free(buf);
 				goto error;
 			}
 		}
 
-		lv_label_set_text(lbl_status, "#00DDFF Status:# Restored files but the operation failed!");
+		lv_label_set_text(lbl_status, "#00DDFF 상태:# 파일은 복원했지만 작업에 실패했습니다!");
 		f_unmount("ram:");
 		free(buf);
 		goto error;
@@ -1774,7 +1774,7 @@ mkfs_no_error:
 	// Remount sd card as it was unmounted from formatting it.
 	f_mount(&sd_fs, "sd:", 1); // Mount SD card.
 
-	lv_label_set_text(lbl_status, "#00DDFF Status:# Restoring files...");
+	lv_label_set_text(lbl_status, "#00DDFF 상태:# 파일 복원 중...");
 	manual_system_maintenance(true);
 
 	// Restore backed up files back to SD.
@@ -1783,7 +1783,7 @@ mkfs_no_error:
 		// Failed to restore files. Try again once more.
 		if (_backup_and_restore_files(false, lbl_paths))
 		{
-			lv_label_set_text(lbl_status, "#FFDD00 Error:# Failed to restore files!");
+			lv_label_set_text(lbl_status, "#FFDD00 오류:# 파일 복원 실패!");
 			goto error;
 		}
 	}
@@ -1795,8 +1795,8 @@ mkfs_no_error:
 	// Set Volume label.
 	f_setlabel("0:SWITCH SD");
 
-	lv_label_set_text(lbl_status, "#00DDFF Status:# Flashing partition table...");
-	lv_label_set_text(lbl_paths[0], "Please wait...");
+	lv_label_set_text(lbl_status, "#00DDFF 상태:# 파티션 테이블 쓰는 중...");
+	lv_label_set_text(lbl_paths[0], "잠시 기다려 주세요...");
 	lv_label_set_text(lbl_paths[1], " ");
 	manual_system_maintenance(true);
 
@@ -1828,7 +1828,7 @@ mkfs_no_error:
 	}
 
 	sd_unmount();
-	lv_label_set_text(lbl_status, "#00DDFF Status:# Done!");
+	lv_label_set_text(lbl_status, "#00DDFF 상태:# 완료!");
 	manual_system_maintenance(true);
 
 	// Set buttons depending on what user chose to create.
@@ -1869,15 +1869,15 @@ static lv_res_t _emmc_create_mbox_start_partitioning()
 	lv_obj_set_style(dark_bg, &mbox_darken);
 	lv_obj_set_size(dark_bg, LV_HOR_RES, LV_VER_RES);
 
-	static const char *mbox_btn_map[] =  { "\251", "\222OK", "\251", "" };
-	static const char *mbox_btn_map1[] = { "\222Flash Linux", "\222Flash Android", "\221OK", "" };
-	static const char *mbox_btn_map2[] = { "\222Flash Linux", "\221OK", "" };
-	static const char *mbox_btn_map3[] = { "\222Flash Android", "\221OK", "" };
+	static const char *mbox_btn_map[] =  { "\251", "\222확인", "\251", "" };
+	static const char *mbox_btn_map1[] = { "\222Linux 플래시", "\222Android 플래시", "\221확인", "" };
+	static const char *mbox_btn_map2[] = { "\222Linux 플래시", "\221확인", "" };
+	static const char *mbox_btn_map3[] = { "\222Android 플래시", "\221확인", "" };
 	lv_obj_t *mbox = lv_mbox_create(dark_bg, NULL);
 	lv_mbox_set_recolor_text(mbox, true);
 	lv_obj_set_width(mbox, LV_HOR_RES / 9 * 6);
 
-	lv_mbox_set_text(mbox, "#FF8000 eMMC Partition Manager#");
+	lv_mbox_set_text(mbox, "#FF8000 eMMC 파티션 관리자#");
 	lv_obj_align(mbox, NULL, LV_ALIGN_CENTER, 0, 0);
 	lv_obj_set_top(mbox, true);
 
@@ -1885,14 +1885,14 @@ static lv_res_t _emmc_create_mbox_start_partitioning()
 
 	// Use safety wait if backup is not possible.
 	char *txt_buf = malloc(SZ_4K);
-	strcpy(txt_buf, "#FF8000 eMMC Partition Manager#\n\nSafety wait ends in ");
+	strcpy(txt_buf, "#FF8000 eMMC 파티션 관리자#\n\n안전 대기 남은 시간: ");
 	lv_mbox_set_text(mbox, txt_buf);
 
 	u32 seconds = 5;
 	u32 text_idx = strlen(txt_buf);
 	while (seconds)
 	{
-		s_printf(txt_buf + text_idx, "%d seconds...", seconds);
+		s_printf(txt_buf + text_idx, "%d초...", seconds);
 		lv_mbox_set_text(mbox, txt_buf);
 		manual_system_maintenance(true);
 		msleep(1000);
@@ -1900,9 +1900,9 @@ static lv_res_t _emmc_create_mbox_start_partitioning()
 	}
 
 	lv_mbox_set_text(mbox,
-		"#FF8000 eMMC Partition Manager#\n\n"
-		"#FFDD00 Warning: Do you really want to continue?!#\n\n"
-		"Press #FF8000 POWER# to Continue.\nPress #FF8000 VOL# to abort.");
+		"#FF8000 eMMC 파티션 관리자#\n\n"
+		"#FFDD00 경고: 정말 계속하시겠습니까?!#\n\n"
+		"계속하려면 #FF8000 전원#을 누르세요.\n취소하려면 #FF8000 볼륨#을 누르세요.");
 	lv_obj_align(mbox, NULL, LV_ALIGN_CENTER, 0, 0);
 	manual_system_maintenance(true);
 
@@ -1910,7 +1910,7 @@ static lv_res_t _emmc_create_mbox_start_partitioning()
 		goto exit;
 
 	// Start partitioning.
-	lv_mbox_set_text(mbox, "#FF8000 eMMC Partition Manager#");
+	lv_mbox_set_text(mbox, "#FF8000 eMMC 파티션 관리자#");
 	lv_obj_align(mbox, NULL, LV_ALIGN_CENTER, 0, 0);
 	manual_system_maintenance(true);
 
@@ -1923,14 +1923,14 @@ static lv_res_t _emmc_create_mbox_start_partitioning()
 	lv_obj_set_width(lbl_extra, (LV_HOR_RES / 9 * 6) - LV_DPI / 2);
 	lv_label_set_align(lbl_extra, LV_LABEL_ALIGN_CENTER);
 
-	lv_label_set_text(lbl_status, "#00DDFF Status:# Initializing...");
-	lv_label_set_text(lbl_extra, "Please wait...");
+	lv_label_set_text(lbl_status, "#00DDFF 상태:# 초기화 중...");
+	lv_label_set_text(lbl_extra, "잠시 기다려 주세요...");
 	lv_obj_align(mbox, NULL, LV_ALIGN_CENTER, 0, 0);
 	manual_system_maintenance(true);
 
 	if (emmc_initialize(false))
 	{
-		lv_label_set_text(lbl_extra, "#FFDD00 Failed to init eMMC!#");
+		lv_label_set_text(lbl_extra, "#FFDD00 eMMC 초기화 실패!#");
 		goto exit;
 	}
 
@@ -1938,21 +1938,21 @@ static lv_res_t _emmc_create_mbox_start_partitioning()
 
 	if (!emummc_raw_derive_bis_keys())
 	{
-		lv_label_set_text(lbl_extra, "#FFDD00 For formatting USER partition,#\n#FFDD00 BIS keys are needed!#");
+		lv_label_set_text(lbl_extra, "#FFDD00 USER 파티션을 포맷하려면#\n#FFDD00 BIS 키가 필요합니다!#");
 		emmc_end();
 		goto exit;
 	}
 
-	lv_label_set_text(lbl_status, "#00DDFF Status:# Flashing partition table...");
-	lv_label_set_text(lbl_extra, "Please wait...");
+	lv_label_set_text(lbl_status, "#00DDFF 상태:# 파티션 테이블 쓰는 중...");
+	lv_label_set_text(lbl_extra, "잠시 기다려 주세요...");
 	manual_system_maintenance(true);
 
 	// Prepare MBR and GPT header and partition entries and flash them.
 	if (_emmc_prepare_and_flash_mbr_gpt())
 		goto no_hos_user_part;
 
-	lv_label_set_text(lbl_status, "#00DDFF Status:# Formatting USER partition...");
-	lv_label_set_text(lbl_extra, "Please wait...");
+	lv_label_set_text(lbl_status, "#00DDFF 상태:# USER 파티션 포맷 중...");
+	lv_label_set_text(lbl_extra, "잠시 기다려 주세요...");
 	manual_system_maintenance(true);
 
 	// Get USER partition and configure BIS and FatFS.
@@ -1963,7 +1963,7 @@ static lv_res_t _emmc_create_mbox_start_partitioning()
 	if (!user_part)
 	{
 no_hos_user_part:
-		s_printf(txt_buf, "#FF0000 HOS USER partition doesn't exist!#\nRestore HOS backup first...");
+		s_printf(txt_buf, "#FF0000 HOS USER 파티션이 없습니다!#\n먼저 HOS 백업을 복원하세요...");
 		lv_label_set_text(lbl_extra, txt_buf);
 
 		emmc_gpt_free(&gpt);
@@ -1989,7 +1989,7 @@ no_hos_user_part:
 
 	if (mkfs_error)
 	{
-		s_printf(txt_buf, "#FF0000 Failed (%d)!#\nPlease try again...\n", mkfs_error);
+		s_printf(txt_buf, "#FF0000 실패 (%d)!#\n다시 시도해 주세요...\n", mkfs_error);
 		lv_label_set_text(lbl_extra, txt_buf);
 
 		free(buff);
@@ -2032,7 +2032,7 @@ no_hos_user_part:
 		lv_btn_set_state(btn_flash_android, LV_BTN_STATE_INA);
 	}
 
-	lv_label_set_text(lbl_status, "#00DDFF Status:# Done!");
+	lv_label_set_text(lbl_status, "#00DDFF 상태:# 완료!");
 	manual_system_maintenance(true);
 
 	// Set buttons depending on what user chose to create.
@@ -2108,32 +2108,32 @@ static lv_res_t _create_mbox_partitioning_warn()
 	lv_obj_set_style(dark_bg, &mbox_darken);
 	lv_obj_set_size(dark_bg, LV_HOR_RES, LV_VER_RES);
 
-	static const char *mbox_btn_map[] = { "\222SD UMS", "\222Start", "\222Cancel", "" };
-	static const char *mbox_btn_map1[] = { "\222Start", "\222Cancel", "" };
+	static const char *mbox_btn_map[] = { "\222SD UMS", "\222시작", "\222취소", "" };
+	static const char *mbox_btn_map1[] = { "\222시작", "\222취소", "" };
 	lv_obj_t * mbox = lv_mbox_create(dark_bg, NULL);
 	lv_mbox_set_recolor_text(mbox, true);
 
 	char *txt_buf = malloc(SZ_4K);
 	lv_obj_set_width(mbox, LV_HOR_RES / 9 * 6);
-	lv_mbox_set_text(mbox, "#FF8000 Partition Manager#");
+	lv_mbox_set_text(mbox, "#FF8000 파티션 관리자#");
 
 	lv_obj_t *lbl_status = lv_label_create(mbox, NULL);
 	lv_label_set_recolor(lbl_status, true);
 
 	if (!part_info.emmc)
 	{
-		s_printf(txt_buf, "#FFDD00 Warning: This will partition the SD Card!#\n\n");
+		s_printf(txt_buf, "#FFDD00 경고: SD 카드 파티션을 새로 나눕니다!#\n\n");
 
 		if (part_info.backup_possible)
 		{
-			strcat(txt_buf, "#C7EA46 Your files will be backed up and restored!#\n"
-				"#FFDD00 Any other partition will be wiped!#");
+			strcat(txt_buf, "#C7EA46 파일은 자동으로 백업 후 복원됩니다!#\n"
+				"#FFDD00 다른 파티션은 모두 지워집니다!#");
 		}
 		else
 		{
-			strcat(txt_buf, "#FFDD00 Your files will be wiped!#\n"
-				"#FFDD00 Any other partition will be also wiped!#\n"
-				"#FFDD00 Use USB UMS to copy them over!#");
+			strcat(txt_buf, "#FFDD00 파일이 모두 지워집니다!#\n"
+				"#FFDD00 다른 파티션도 모두 지워집니다!#\n"
+				"#FFDD00 USB UMS로 미리 복사해 두세요!#");
 		}
 
 		lv_label_set_text(lbl_status, txt_buf);
@@ -2145,8 +2145,8 @@ static lv_res_t _create_mbox_partitioning_warn()
 	}
 	else
 	{
-		s_printf(txt_buf, "#FFDD00 Warning: This will partition the eMMC!#\n\n"
-						  "#FFDD00 The USER partition will also be formatted!#");
+		s_printf(txt_buf, "#FFDD00 경고: eMMC 파티션을 새로 나눕니다!#\n\n"
+						  "#FFDD00 USER 파티션도 포맷됩니다!#");
 		lv_label_set_text(lbl_status, txt_buf);
 		lv_mbox_add_btns(mbox, mbox_btn_map1, _create_mbox_partitioning_option1);
 	}
@@ -2176,20 +2176,20 @@ static lv_res_t _create_mbox_partitioning_andr_part()
 	lv_obj_set_style(dark_bg, &mbox_darken);
 	lv_obj_set_size(dark_bg, LV_HOR_RES, LV_VER_RES);
 
-	static const char *mbox_btn_map[] = { "\222Legacy", "\222Dynamic", "" };
+	static const char *mbox_btn_map[] = { "\222레거시", "\222다이내믹", "" };
 	lv_obj_t * mbox = lv_mbox_create(dark_bg, NULL);
 	lv_mbox_set_recolor_text(mbox, true);
 
 	lv_obj_set_width(mbox, LV_HOR_RES / 10 * 5);
-	lv_mbox_set_text(mbox, "#FF8000 Android Partitioning#");
+	lv_mbox_set_text(mbox, "#FF8000 Android 파티션 구성#");
 
 	lv_obj_t *lbl_status = lv_label_create(mbox, NULL);
 	lv_label_set_recolor(lbl_status, true);
 
 	lv_label_set_text(lbl_status,
-		"Please select a partition scheme:\n\n"
-		"#C7EA46 Dynamic:# Android 13+ (Preferred)\n"
-		"#C7EA46 Legacy:# Android 11\n");
+		"파티션 구성 방식을 선택하세요:\n\n"
+		"#C7EA46 다이내믹:# Android 13+ (권장)\n"
+		"#C7EA46 레거시:# Android 11\n");
 
 	lv_mbox_add_btns(mbox, mbox_btn_map, _create_mbox_partitioning_android);
 	lv_obj_align(mbox, NULL, LV_ALIGN_CENTER, 0, 0);
@@ -2316,7 +2316,7 @@ static lv_res_t _action_slider_emu(lv_obj_t *slider)
 			if (slide_val != EMU_SLIDER_1X_FULL)
 				s_printf(lbl_text, "#FF3C28 %4d GiB#", size >> 10);
 			else
-				s_printf(lbl_text, "#FF3C28 %d FULL#", size >> 10);
+				s_printf(lbl_text, "#FF3C28 %d 전체#", size >> 10);
 		}
 		else
 			s_printf(lbl_text, "#FFDD00 2x##FF3C28 %d GiB#", size >> 11);
@@ -2499,13 +2499,13 @@ static void _create_mbox_check_files_total_size()
 	lv_obj_set_style(dark_bg, &mbox_darken);
 	lv_obj_set_size(dark_bg, LV_HOR_RES, LV_VER_RES);
 
-	static const char *mbox_btn_map[] = { "\251", "\222OK", "\251", "" };
-	static const char *mbox_btn_map2[] = { "\222Don't Backup", "\222OK", "" };
+	static const char *mbox_btn_map[] = { "\251", "\222확인", "\251", "" };
+	static const char *mbox_btn_map2[] = { "\222백업 안 함", "\222확인", "" };
 	lv_obj_t *mbox = lv_mbox_create(dark_bg, NULL);
 	lv_mbox_set_recolor_text(mbox, true);
 	lv_obj_set_width(mbox, LV_HOR_RES / 9 * 6);
 
-	lv_mbox_set_text(mbox, "Analyzing SD card usage. This might take a while...");
+	lv_mbox_set_text(mbox, "SD 카드 사용량을 분석 중입니다. 시간이 걸릴 수 있습니다...");
 
 	lv_obj_align(mbox, NULL, LV_ALIGN_CENTER, 0, 0);
 	lv_obj_set_top(mbox, true);
@@ -2525,17 +2525,17 @@ static void _create_mbox_check_files_total_size()
 	if (part_info.backup_possible)
 	{
 		s_printf(txt_buf,
-			"#96FF00 The SD Card files will be backed up automatically!#\n"
-			"#FFDD00 Any other partition will be wiped!#\n"
-			"#00DDFF Total files:# %d, #00DDFF Total size:# %d MiB", total_files, total_size >> 20);
+			"#96FF00 SD 카드 파일은 자동으로 백업됩니다!#\n"
+			"#FFDD00 다른 파티션은 모두 지워집니다!#\n"
+			"#00DDFF 전체 파일:# %d개, #00DDFF 전체 크기:# %d MiB", total_files, total_size >> 20);
 		lv_mbox_set_text(mbox, txt_buf);
 	}
 	else
 	{
 		lv_mbox_set_text(mbox,
-			"#FFDD00 The SD Card cannot be backed up automatically!#\n"
-			"#FFDD00 Any other partition will be also wiped!#\n\n"
-			"You will be asked to back up your files later via UMS.");
+			"#FFDD00 SD 카드를 자동으로 백업할 수 없습니다!#\n"
+			"#FFDD00 다른 파티션도 모두 지워집니다!#\n\n"
+			"다음 단계에서 UMS로 파일을 백업하라는 안내가 나옵니다.");
 	}
 
 	// Create container to keep content inside.
@@ -2546,7 +2546,7 @@ static void _create_mbox_check_files_total_size()
 
 	lv_obj_t *lbl_part = lv_label_create(h1, NULL);
 	lv_label_set_recolor(lbl_part, true);
-	lv_label_set_text(lbl_part, "#00DDFF Current MBR partition layout:#");
+	lv_label_set_text(lbl_part, "#00DDFF 현재 MBR 파티션 구성:#");
 
 	// Read current MBR.
 	mbr_t mbr = { 0 };
@@ -2615,10 +2615,10 @@ static void _create_mbox_check_files_total_size()
 
 	// Print partition table info.
 	s_printf(txt_buf,
-		"Partition 0 - Type: %02x, Start: %08x, Size: %08x\n"
-		"Partition 1 - Type: %02x, Start: %08x, Size: %08x\n"
-		"Partition 2 - Type: %02x, Start: %08x, Size: %08x\n"
-		"Partition 3 - Type: %02x, Start: %08x, Size: %08x",
+		"파티션 0 - 타입: %02x, 시작: %08x, 크기: %08x\n"
+		"파티션 1 - 타입: %02x, 시작: %08x, 크기: %08x\n"
+		"파티션 2 - 타입: %02x, 시작: %08x, 크기: %08x\n"
+		"파티션 3 - 타입: %02x, 시작: %08x, 크기: %08x",
 		mbr.partitions[0].type, mbr.partitions[0].start_sct, mbr.partitions[0].size_sct,
 		mbr.partitions[1].type, mbr.partitions[1].start_sct, mbr.partitions[1].size_sct,
 		mbr.partitions[2].type, mbr.partitions[2].start_sct, mbr.partitions[2].size_sct,
@@ -2646,12 +2646,12 @@ static lv_res_t _action_fix_mbr_gpt(lv_obj_t *btn)
 	lv_obj_set_style(dark_bg, &mbox_darken);
 	lv_obj_set_size(dark_bg, LV_HOR_RES, LV_VER_RES);
 
-	static const char *mbox_btn_map[] = { "\251", "\222OK", "\251", "" };
+	static const char *mbox_btn_map[] = { "\251", "\222확인", "\251", "" };
 	lv_obj_t * mbox = lv_mbox_create(dark_bg, NULL);
 	lv_mbox_set_recolor_text(mbox, true);
 
 	lv_obj_set_width(mbox, LV_HOR_RES / 9 * 6);
-	lv_mbox_set_text(mbox, "#FF8000 Fix Hybrid MBR#");
+	lv_mbox_set_text(mbox, "#FF8000 Hybrid MBR 수정#");
 
 	lv_obj_t *lbl_status = lv_label_create(mbox, NULL);
 	lv_label_set_recolor(lbl_status, true);
@@ -2669,7 +2669,7 @@ static lv_res_t _action_fix_mbr_gpt(lv_obj_t *btn)
 	// Try to init sd card. No need for valid MBR.
 	if (sd_mount() && !sd_get_card_initialized())
 	{
-		lv_label_set_text(lbl_status, "#FFDD00 Failed to init SD!#");
+		lv_label_set_text(lbl_status, "#FFDD00 SD 초기화 실패!#");
 		goto out;
 	}
 
@@ -2694,7 +2694,7 @@ static lv_res_t _action_fix_mbr_gpt(lv_obj_t *btn)
 	// Check if GPT is valid.
 	if (!gpt_partition_exists || memcmp(&gpt->header.signature, "EFI PART", 8) || gpt->header.num_part_ents > 128)
 	{
-		lv_label_set_text(lbl_status, "#FFDD00 Warning:# No valid GPT was found!");
+		lv_label_set_text(lbl_status, "#FFDD00 경고:# 올바른 GPT를 찾지 못했습니다!");
 
 		gpt_partition_exists = false;
 
@@ -2804,7 +2804,7 @@ static lv_res_t _action_fix_mbr_gpt(lv_obj_t *btn)
 check_changes:
 	if (!hybrid_mbr_changed && !has_mbr_attributes && !gpt_emummc_migrate_no)
 	{
-		lv_label_set_text(lbl_status, "#96FF00 Warning:# The Hybrid MBR needs no change!#");
+		lv_label_set_text(lbl_status, "#96FF00 알림:# Hybrid MBR은 변경할 필요가 없습니다!#");
 		goto out;
 	}
 
@@ -2813,24 +2813,24 @@ check_changes:
 	if (hybrid_mbr_changed)
 	{
 		// Current MBR info.
-		s_printf(txt_buf, "#00DDFF Current MBR Layout:#\n");
+		s_printf(txt_buf, "#00DDFF 현재 MBR 구성:#\n");
 		s_printf(txt_buf + strlen(txt_buf),
-			"Partition 0 - Type: %02x, Start: %08x, Size: %08x\n"
-			"Partition 1 - Type: %02x, Start: %08x, Size: %08x\n"
-			"Partition 2 - Type: %02x, Start: %08x, Size: %08x\n"
-			"Partition 3 - Type: %02x, Start: %08x, Size: %08x\n\n",
+			"파티션 0 - 타입: %02x, 시작: %08x, 크기: %08x\n"
+			"파티션 1 - 타입: %02x, 시작: %08x, 크기: %08x\n"
+			"파티션 2 - 타입: %02x, 시작: %08x, 크기: %08x\n"
+			"파티션 3 - 타입: %02x, 시작: %08x, 크기: %08x\n\n",
 			mbr[0].partitions[0].type, mbr[0].partitions[0].start_sct, mbr[0].partitions[0].size_sct,
 			mbr[0].partitions[1].type, mbr[0].partitions[1].start_sct, mbr[0].partitions[1].size_sct,
 			mbr[0].partitions[2].type, mbr[0].partitions[2].start_sct, mbr[0].partitions[2].size_sct,
 			mbr[0].partitions[3].type, mbr[0].partitions[3].start_sct, mbr[0].partitions[3].size_sct);
 
 		// New MBR info.
-		s_printf(txt_buf + strlen(txt_buf), "#00DDFF New MBR Layout:#\n");
+		s_printf(txt_buf + strlen(txt_buf), "#00DDFF 새 MBR 구성:#\n");
 		s_printf(txt_buf + strlen(txt_buf),
-			"Partition 0 - Type: %02x, Start: %08x, Size: %08x\n"
-			"Partition 1 - Type: %02x, Start: %08x, Size: %08x\n"
-			"Partition 2 - Type: %02x, Start: %08x, Size: %08x\n"
-			"Partition 3 - Type: %02x, Start: %08x, Size: %08x",
+			"파티션 0 - 타입: %02x, 시작: %08x, 크기: %08x\n"
+			"파티션 1 - 타입: %02x, 시작: %08x, 크기: %08x\n"
+			"파티션 2 - 타입: %02x, 시작: %08x, 크기: %08x\n"
+			"파티션 3 - 타입: %02x, 시작: %08x, 크기: %08x",
 			mbr[1].partitions[0].type, mbr[1].partitions[0].start_sct, mbr[1].partitions[0].size_sct,
 			mbr[1].partitions[1].type, mbr[1].partitions[1].start_sct, mbr[1].partitions[1].size_sct,
 			mbr[1].partitions[2].type, mbr[1].partitions[2].start_sct, mbr[1].partitions[2].size_sct,
@@ -2838,13 +2838,13 @@ check_changes:
 	}
 	else if (has_mbr_attributes || gpt_emummc_migrate_no || gpt_oob_empty_part_no)
 	{
-		s_printf(txt_buf, "#00DDFF The following need to be corrected:#\n");
+		s_printf(txt_buf, "#00DDFF 다음 항목을 수정해야 합니다:#\n");
 		if (has_mbr_attributes)
-			s_printf(txt_buf + strlen(txt_buf), "- MBR attributes\n");
+			s_printf(txt_buf + strlen(txt_buf), "- MBR 속성\n");
 		if (gpt_emummc_migrate_no)
-			s_printf(txt_buf + strlen(txt_buf), "- emuMMC GPT Partition address and size\n");
+			s_printf(txt_buf + strlen(txt_buf), "- emuMMC GPT 파티션 주소와 크기\n");
 		if (gpt_oob_empty_part_no)
-			s_printf(txt_buf + strlen(txt_buf), "- GPT OOB/Empty Partitions (removal)\n");
+			s_printf(txt_buf + strlen(txt_buf), "- GPT 범위 초과/빈 파티션 (제거)\n");
 	}
 
 	lv_label_set_text(lbl_status, txt_buf);
@@ -2857,8 +2857,8 @@ check_changes:
 	lv_label_set_align(lbl_status, LV_LABEL_ALIGN_CENTER);
 
 	lv_label_set_text(lbl_status,
-		"#FF8000 Warning: Do you really want to continue?!#\n\n"
-		"Press #FF8000 POWER# to Continue.\nPress #FF8000 VOL# to abort.");
+		"#FF8000 경고: 정말 계속하시겠습니까?!#\n\n"
+		"계속하려면 #FF8000 전원#을 누르세요.\n취소하려면 #FF8000 볼륨#을 누르세요.");
 
 	lv_obj_align(mbox, NULL, LV_ALIGN_CENTER, 0, 0);
 	lv_obj_set_top(mbox, true);
@@ -2955,10 +2955,10 @@ check_changes:
 
 		sd_unmount();
 
-		lv_label_set_text(lbl_status, "#96FF00 The new Hybrid MBR was written successfully!#");
+		lv_label_set_text(lbl_status, "#96FF00 새 Hybrid MBR을 기록했습니다!#");
 	}
 	else
-		lv_label_set_text(lbl_status, "#FFDD00 Warning: The Hybrid MBR Fix was canceled!#");
+		lv_label_set_text(lbl_status, "#FFDD00 경고: Hybrid MBR 수정이 취소되었습니다!#");
 
 out:
 	free(gpt);
@@ -2977,11 +2977,11 @@ lv_res_t create_window_partition_manager(bool emmc)
 
 	if (!emmc)
 	{
-		win = nyx_create_standard_window(SYMBOL_SD" SD Partition Manager", NULL);
-		lv_win_add_btn(win, NULL, SYMBOL_MODULES_ALT" Fix Hybrid MBR/GPT", _action_fix_mbr_gpt);
+		win = nyx_create_standard_window(SYMBOL_SD" SD 파티션 관리자", NULL);
+		lv_win_add_btn(win, NULL, SYMBOL_MODULES_ALT" Hybrid MBR/GPT 수정", _action_fix_mbr_gpt);
 	}
 	else
-		win = nyx_create_standard_window(SYMBOL_CHIP" eMMC Partition Manager", NULL);
+		win = nyx_create_standard_window(SYMBOL_CHIP" eMMC 파티션 관리자", NULL);
 
 	static lv_style_t bar_hos_bg, bar_emu_bg, bar_l4t_bg, bar_and_bg;
 	static lv_style_t bar_hos_ind, bar_emu_ind, bar_l4t_ind, bar_and_ind;
@@ -3054,7 +3054,7 @@ lv_res_t create_window_partition_manager(bool emmc)
 		{
 			lv_obj_t *lbl = lv_label_create(h1, NULL);
 			lv_label_set_recolor(lbl, true);
-			lv_label_set_text(lbl, "#FFDD00 Failed to init SD!#");
+			lv_label_set_text(lbl, "#FFDD00 SD 초기화 실패!#");
 			return LV_RES_OK;
 		}
 
@@ -3071,7 +3071,7 @@ lv_res_t create_window_partition_manager(bool emmc)
 		{
 			lv_obj_t *lbl = lv_label_create(h1, NULL);
 			lv_label_set_recolor(lbl, true);
-			lv_label_set_text(lbl, "#FFDD00 Failed to init eMMC!#");
+			lv_label_set_text(lbl, "#FFDD00 eMMC 초기화 실패!#");
 			return LV_RES_OK;
 		}
 		emmc_set_partition(EMMC_GPP);
@@ -3118,7 +3118,7 @@ lv_res_t create_window_partition_manager(bool emmc)
 
 	lv_obj_t *lbl = lv_label_create(h1, NULL);
 	lv_label_set_recolor(lbl, true);
-	lv_label_set_text(lbl, "Choose #FFDD00 new# partition layout:");
+	lv_label_set_text(lbl, "#FFDD00 새# 파티션 구성을 선택하세요:");
 
 	// Create disk layout blocks.
 	// HOS partition block.
@@ -3289,17 +3289,17 @@ lv_res_t create_window_partition_manager(bool emmc)
 	if (!emmc)
 	{
 		lv_label_set_static_text(lbl_notes,
-			"Note 1: Only up to #C7EA46 1.2GB# can be backed up. If more, you will be asked to back them manually at the next step.\n"
-			"Note 2: Resized emuMMC formats the USER partition. A save data manager can be used to move them over.\n"
-			"Note 3: The #C7EA46 Flash Linux# and #C7EA46 Flash Android# will flash files if suitable partitions and installer files are found.\n");
+			"참고 1: 최대 #C7EA46 1.2GB#까지만 자동 백업됩니다. 초과하면 다음 단계에서 직접 백업하라는 안내가 나옵니다.\n"
+			"참고 2: emuMMC 크기를 바꾸면 USER 파티션이 포맷됩니다. 세이브 데이터 관리 앱으로 옮길 수 있습니다.\n"
+			"참고 3: 알맞은 파티션과 설치 파일이 있으면 #C7EA46 Linux 플래시#와 #C7EA46 Android 플래시#가 설치를 진행합니다.\n");
 		lv_obj_align(lbl_notes, lbl_and, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 6 * 2);
 	}
 	else
 	{
 		lv_label_set_static_text(lbl_notes,
-			"Note 1: Any partition existing after the selected ones gets removed from the table.\n"
-			"Note 2: The HOS USER partition gets formatted. A save data manager can be used to move them over.\n"
-			"Note 3: The #C7EA46 Flash Linux# and #C7EA46 Flash Android# will flash files if suitable partitions and installer files are found.\n");
+			"참고 1: 선택한 파티션 뒤에 있는 파티션은 테이블에서 제거됩니다.\n"
+			"참고 2: HOS USER 파티션이 포맷됩니다. 세이브 데이터 관리 앱으로 옮길 수 있습니다.\n"
+			"참고 3: 알맞은 파티션과 설치 파일이 있으면 #C7EA46 Linux 플래시#와 #C7EA46 Android 플래시#가 설치를 진행합니다.\n");
 		lv_obj_align(lbl_notes, lbl_and, LV_ALIGN_OUT_BOTTOM_LEFT, 0, LV_DPI / 6 * 4);
 	}
 
@@ -3320,7 +3320,7 @@ lv_res_t create_window_partition_manager(bool emmc)
 	btn_flash_l4t = lv_btn_create(h1, NULL);
 	label_btn = lv_label_create(btn_flash_l4t, NULL);
 	lv_btn_set_fit(btn_flash_l4t, true, true);
-	lv_label_set_static_text(label_btn, SYMBOL_DOWNLOAD"  Flash Linux");
+	lv_label_set_static_text(label_btn, SYMBOL_DOWNLOAD"  Linux 플래시");
 	if (!emmc)
 		lv_obj_align(btn_flash_l4t, btn1, LV_ALIGN_OUT_RIGHT_MID, LV_DPI / 3, 0);
 	else
@@ -3344,15 +3344,15 @@ lv_res_t create_window_partition_manager(bool emmc)
 	switch (part_type_and)
 	{
 	case 0: // Disable Flash Android button if partition not found.
-		lv_label_set_static_text(label_btn, SYMBOL_DOWNLOAD"  Flash Android");
+		lv_label_set_static_text(label_btn, SYMBOL_DOWNLOAD"  Android 플래시");
 		lv_obj_set_click(btn_flash_android, false);
 		lv_btn_set_state(btn_flash_android, LV_BTN_STATE_INA);
 		break;
 	case 1: // Android 11.
-		lv_label_set_static_text(label_btn, SYMBOL_DOWNLOAD"  Flash Android 11");
+		lv_label_set_static_text(label_btn, SYMBOL_DOWNLOAD"  Android 11 플래시");
 		break;
 	case 2: // Android 13+
-		lv_label_set_static_text(label_btn, SYMBOL_DOWNLOAD"  Flash Android 13+");
+		lv_label_set_static_text(label_btn, SYMBOL_DOWNLOAD"  Android 13+ 플래시");
 		break;
 	}
 	lv_obj_align(btn_flash_android, btn_flash_l4t, LV_ALIGN_OUT_RIGHT_MID, LV_DPI / 3, 0);
@@ -3362,7 +3362,7 @@ lv_res_t create_window_partition_manager(bool emmc)
 	btn1 = lv_btn_create(h1, NULL);
 	label_btn = lv_label_create(btn1, NULL);
 	lv_btn_set_fit(btn1, true, true);
-	lv_label_set_static_text(label_btn, SYMBOL_SD"  Next Step");
+	lv_label_set_static_text(label_btn, SYMBOL_SD"  다음 단계");
 	lv_obj_align(btn1, h1, LV_ALIGN_IN_TOP_RIGHT, 0, LV_DPI * 5);
 	lv_btn_set_action(btn1, LV_BTN_ACTION_CLICK, _create_mbox_partitioning_next);
 	part_info.partition_button = btn1;

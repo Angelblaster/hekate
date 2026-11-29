@@ -132,30 +132,30 @@ static void _l4t_format_field(u32 idx, char *buf) {
   switch (idx) {
   case L4T_IDX_FREQ:
     if (l4t_oc.freq)
-      s_printf(buf, SYMBOL_KEYBOARD " Frequency: %d", l4t_oc.freq);
+      s_printf(buf, SYMBOL_KEYBOARD " 주파수: %d", l4t_oc.freq);
     else
-      strcpy(buf, SYMBOL_KEYBOARD " Frequency: Auto");
+      strcpy(buf, SYMBOL_KEYBOARD " 주파수: 자동");
     break;
 
   case L4T_IDX_VDD2:
     if (l4t_oc.vdd2)
       s_printf(buf, SYMBOL_KEYBOARD " VDD2: %d mV", l4t_oc.vdd2);
     else
-      strcpy(buf, SYMBOL_KEYBOARD " VDD2: Auto");
+      strcpy(buf, SYMBOL_KEYBOARD " VDD2: 자동");
     break;
 
   case L4T_IDX_VDDQ:
     if (l4t_oc.vddq)
       s_printf(buf, SYMBOL_KEYBOARD " VDDQ: %d mV", l4t_oc.vddq);
     else
-      strcpy(buf, SYMBOL_KEYBOARD " VDDQ: Auto");
+      strcpy(buf, SYMBOL_KEYBOARD " VDDQ: 자동");
     break;
 
   case L4T_IDX_WRL:
     if (l4t_oc.wrl <= 1)
-      s_printf(buf, SYMBOL_KEYBOARD " W/R Latency: %d", l4t_oc.wrl);
+      s_printf(buf, SYMBOL_KEYBOARD " W/R 레이턴시: %d", l4t_oc.wrl);
     else
-      s_printf(buf, SYMBOL_KEYBOARD " W/R Latency: %d  #C7EA46 (-%d)#",
+      s_printf(buf, SYMBOL_KEYBOARD " W/R 레이턴시: %d  #C7EA46 (-%d)#",
                l4t_oc.wrl, l4t_oc.wrl - 1);
     break;
 
@@ -453,23 +453,23 @@ static lv_res_t _l4t_field_btn_action(lv_obj_t *btn) {
   u16 maxlen;
   switch (idx) {
   case L4T_IDX_FREQ:
-    strcpy(hint, "RAM Frequency in #C7EA46 kHz# (e.g. #FF8000 2131200#).\n"
-                 "#FF8000 0# = Auto.");
+    strcpy(hint, "RAM 주파수 (#C7EA46 kHz#, 예: #FF8000 2131200#).\n"
+                 "#FF8000 0# = 자동.");
     maxlen = 7;
     break;
   case L4T_IDX_VDD2:
     strcpy(hint,
-           "#C7EA46 VDD2# voltage in mV. #FF8000 0# = Auto.");
+           "#C7EA46 VDD2# 전압 (mV). #FF8000 0# = 자동.");
     maxlen = 4;
     break;
   case L4T_IDX_VDDQ:
-    strcpy(hint, "#C7EA46 VDDQ# voltage in mV. #FF8000 0# = Auto.");
+    strcpy(hint, "#C7EA46 VDDQ# 전압 (mV). #FF8000 0# = 자동.");
     maxlen = 4;
     break;
   default:
     strcpy(
         hint,
-        "Enter a value from #C7EA46 0# to #C7EA46 9#. #FF8000 0# = no change.");
+        "#C7EA46 0# ~ #C7EA46 9# 사이 값을 입력하세요. #FF8000 0# = 변경 없음.");
     maxlen = 1;
     break;
   }
@@ -621,22 +621,22 @@ void create_window_l4t_oc_editor(const char *entry_name) {
   s_printf(title, SYMBOL_CHIP " L4T RAM OC - %s", entry_name);
   lv_win_set_title(win, title);
   lv_obj_set_size(win, LV_HOR_RES, LV_VER_RES);
-  lv_win_add_btn(win, NULL, SYMBOL_SAVE " Save", _l4t_save_action);
-  lv_win_add_btn(win, NULL, SYMBOL_CLOSE " Close", _l4t_close_action);
+  lv_win_add_btn(win, NULL, SYMBOL_SAVE " 저장", _l4t_save_action);
+  lv_win_add_btn(win, NULL, SYMBOL_CLOSE " 닫기", _l4t_close_action);
   l4t_oc.win = win;
 
-  lv_obj_t *colA = _l4t_make_column(th, 20, "Frequency / Voltage");
+  lv_obj_t *colA = _l4t_make_column(th, 20, "주파수 / 전압");
   lv_obj_t *prev = _l4t_add_field(lv_obj_get_parent(colA), colA, L4T_IDX_FREQ);
   prev = _l4t_add_field(lv_obj_get_parent(colA), prev, L4T_IDX_VDD2);
   prev = _l4t_add_field(lv_obj_get_parent(colA), prev, L4T_IDX_VDDQ);
 
-  lv_obj_t *colB = _l4t_make_column(th, 445, "Options");
-  prev = _l4t_add_toggle(lv_obj_get_parent(colB), colB, "AC mode", l4t_oc.ac,
+  lv_obj_t *colB = _l4t_make_column(th, 445, "옵션");
+  prev = _l4t_add_toggle(lv_obj_get_parent(colB), colB, "AC 모드", l4t_oc.ac,
                          L4T_IDX_AC);
-  prev = _l4t_add_toggle(lv_obj_get_parent(colB), prev, "HP Mode", l4t_oc.hp,
+  prev = _l4t_add_toggle(lv_obj_get_parent(colB), prev, "HP 모드", l4t_oc.hp,
                          L4T_IDX_HP);
 
-  lv_obj_t *colC = _l4t_make_column(th, 870, "Timings");
+  lv_obj_t *colC = _l4t_make_column(th, 870, "타이밍");
   prev = _l4t_add_field(lv_obj_get_parent(colC), colC, L4T_IDX_WRL);
   prev = _l4t_add_field(lv_obj_get_parent(colC), prev, L4T_IDX_TRP);
   prev = _l4t_add_field(lv_obj_get_parent(colC), prev, L4T_IDX_TRAS);

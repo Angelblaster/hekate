@@ -1,0 +1,37 @@
+# ini keys (ram_oc, ...) and timing names (tRAS ...) stay English.
+<  Frequency: %d
+>  주파수: %d
+<  Frequency: Auto
+>  주파수: 자동
+<  VDD2: Auto
+>  VDD2: 자동
+<  VDDQ: Auto
+>  VDDQ: 자동
+<  W/R Latency: %d
+>  W/R 레이턴시: %d
+<  W/R Latency: %d  #C7EA46 (-%d)#
+>  W/R 레이턴시: %d  #C7EA46 (-%d)#
+< RAM Frequency in #C7EA46 kHz# (e.g. #FF8000 2131200#).\n
+> RAM 주파수 (#C7EA46 kHz#, 예: #FF8000 2131200#).\n
+< #FF8000 0# = Auto.
+> #FF8000 0# = 자동.
+< #C7EA46 VDD2# voltage in mV. #FF8000 0# = Auto.
+> #C7EA46 VDD2# 전압 (mV). #FF8000 0# = 자동.
+< #C7EA46 VDDQ# voltage in mV. #FF8000 0# = Auto.
+> #C7EA46 VDDQ# 전압 (mV). #FF8000 0# = 자동.
+< Enter a value from #C7EA46 0# to #C7EA46 9#. #FF8000 0# = no change.
+> #C7EA46 0# ~ #C7EA46 9# 사이 값을 입력하세요. #FF8000 0# = 변경 없음.
+<  Save
+>  저장
+<  Close
+>  닫기
+< Frequency / Voltage
+> 주파수 / 전압
+< AC mode
+> AC 모드
+< HP Mode
+> HP 모드
+< Options
+> 옵션
+< Timings
+> 타이밍

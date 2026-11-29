@@ -126,7 +126,7 @@
 #define LV_COLOR_TRANSP        LV_COLOR_LIME     /*Images pixels with this color will not be drawn (with chroma keying)*/
 
 /*Text settings*/
-#define LV_TXT_UTF8             0                /*Enable UTF-8 coded Unicode character usage */
+#define LV_TXT_UTF8             1                /*Enable UTF-8 coded Unicode character usage (Korean UI) */
 #define LV_TXT_BREAK_CHARS     " ,.;:-_"         /*Can break texts on these chars*/
 #define LV_TXT_LINE_BREAK_LONG_LEN 12            /* If a character is at least this long, will break wherever "prettiest" */
 #define LV_TXT_LINE_BREAK_LONG_PRE_MIN_LEN 3     /* Minimum number of characters of a word to put on a line before a break */
@@ -196,6 +196,9 @@
 #define USE_HEKATE_SYMBOL_20       USE_INTERUI_20
 #define USE_HEKATE_SYMBOL_30       USE_INTERUI_30
 #define USE_HEKATE_SYMBOL_120      LV_FONT_QUALITY
+
+/* Korean (Hangul) glyphs, data appended to res.pak (see tools/korean_font). */
+#define USE_KOREAN_FONT            1
 
 /* Optionally declare your custom fonts here.
  * You can use these fonts as default font too
