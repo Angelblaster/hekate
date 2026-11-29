@@ -122,7 +122,7 @@ hocate-ko/
 - **실기기 미검증:** 소스 문법 검사와 글꼴 데이터 검증(호스트 테스트)은 통과했지만, 이 환경에 ARM용 C 라이브러리가 없어 `nyx.bin` 빌드는 직접 해 주셔야 합니다.
 - **버튼·라벨 폭:** 한국어 문장이 영어보다 길거나 짧아, 일부 버튼이나 창에서 글자가 살짝 넘치거나 줄바꿈될 수 있습니다. 발견하시면 알려주세요. `translations/*.c.txt`에서 문구만 고쳐 다시 적용하면 됩니다.
 - **한글 범위:** 완성형 2,350자만 들어 있습니다. 그 밖의 글자(예: 일부 옛한글·드문 글자)는 빈칸으로 보입니다.
-- **파일 이름:** 파일 탐색기에서 UTF-8이 아닌 특수문자 파일명은 `?`로 표시됩니다(원래는 깨진 문자로 표시되던 부분).
+- **파일 이름:** 파일 탐색기에서 UTF-8이 아닌 특수문자는 표시되지 않습니다(원래는 깨진 문자로 표시되던 부분).
 - **버전:** hocate가 업데이트되어 `res.pak` 원본 크기가 바뀌면 글꼴 위치가 달라지므로 **8번 방법으로 다시 생성**해야 합니다.
 
 ---
@@ -163,6 +163,6 @@ python3 tools/korean_font/gen_korean_font.py \
 | `bdk/libs/lvgl/lv_fonts/lv_font_korean.c` (신규) | 한글 글꼴 정의, 이진 탐색, res.pak 표식 검사 |
 | `bdk/libs/lvgl/lv_fonts/lv_font_korean_data.h` (신규, 자동 생성) | res.pak 안의 글꼴 위치 |
 | `bdk/libs/lvgl/lv_fonts/lv_font_builtin.c/.h` | 한글 글꼴 연결 |
-| `bdk/libs/lvgl/lv_misc/lv_txt.c` | 잘못된 UTF-8을 만나면 문자열을 끊지 않고 `?` 표시 |
+| `bdk/libs/lvgl/lv_objx/lv_btnm.c` | 버튼·탭 이름 앞의 제어 바이트(`\221` 등)를 그리지 않도록 수정 (UTF-8에서 `?`로 보이던 문제) |
 | `nyx/Makefile` | `lv_font_korean` 오브젝트 추가 |
 | `nyx/nyx_gui/frontend/*.c` | 메뉴 문구 번역, UTF-8 글자 위치 보정 |
